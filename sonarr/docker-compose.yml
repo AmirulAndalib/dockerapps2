@@ -8,9 +8,9 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /root/dockerapps/configs/sonarr:/config
-      - /home/amirulandalib/downloads/media/tv:/tv #optional
-      - /home/amirulandalib/downloads/qbittorrent/sonarr:/downloads #optional
+      - /raspberrypi/dockerapps/configs/sonarr:/config
+      - /home/raspberrypi/Downloads/media/tv:/tv #optional
+      - /home/raspberrypi/Downloads/qbittorrent/sonarr:/downloads #optional
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 8989:8989

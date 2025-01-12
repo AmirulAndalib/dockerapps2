@@ -8,9 +8,9 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /root/dockerapps/configs/radarr:/config
-      - /home/amirulandalib/downloads/media/movies:/movies #optional
-      - /home/amirulandalib/downloads/qbittorrent/radarr:/downloads #optional
+      - /raspberrypi/dockerapps/configs/radarr:/config
+      - /home/raspberrypi/Downloads/media/movies:/movies #optional
+      - /home/raspberrypi/Downloads/qbittorrent/radarr:/downloads #optional
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 7878:7878
