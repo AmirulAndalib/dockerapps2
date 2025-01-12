@@ -3,7 +3,6 @@ services:
   adguardhome:
     image: adguard/adguardhome
     container_name: adguardhome
-    
     volumes:
       - /home/raspberrypi/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
       - /home/raspberrypi/dockerapps/configs/adguardhome/conf:/opt/adguardhome/conf
@@ -29,3 +28,8 @@ services:
       # - 8853:8853/udp # Commented out - DNS-over-QUIC server
       # - 5443:5443/tcp # Commented out - DNSCrypt server
       # - 5443:5443/udp # Commented out - DNSCrypt server
+    networks:
+      - nginx-network
+networks:
+  nginx-network:
+    external: true
