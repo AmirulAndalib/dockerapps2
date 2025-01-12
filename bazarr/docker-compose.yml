@@ -14,4 +14,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 6767:6767
-    
+    networks:
+      - nginx-network
+networks:
+  nginx-network:
+    external: true
