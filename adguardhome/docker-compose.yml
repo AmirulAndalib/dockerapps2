@@ -5,8 +5,8 @@ services:
     container_name: adguardhome
     
     volumes:
-      - /raspberrypi/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
-      - /raspberrypi/dockerapps/configs/adguardhome/conf:/opt/adguardhome/conf
+      - /home/raspberrypi/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
+      - /home/raspberrypi/dockerapps/configs/adguardhome/conf:/opt/adguardhome/conf
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - PUID=1000

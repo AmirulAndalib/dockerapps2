@@ -8,7 +8,7 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /raspberrypi/dockerapps/configs/bazarr:/config
+      - /home/raspberrypi/dockerapps/configs/bazarr:/config
       - /home/raspberrypi/Downloads/media/movies:/movies #optional
       - /home/raspberrypi/Downloads/media/tv:/tv #optional
       - /var/run/docker.sock:/var/run/docker.sock

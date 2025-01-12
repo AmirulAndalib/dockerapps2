@@ -16,7 +16,7 @@ services:
       - TZ=Pacific/Auckland
       - WEBUI_PORT=8080
     volumes:
-      - /raspberrypi/dockerapps/configs/qbittorrent:/config
+      - /home/raspberrypi/dockerapps/configs/qbittorrent:/config
       - /home/raspberrypi/Downloads/qbittorrent:/downloads
       - /var/run/docker.sock:/var/run/docker.sock
     

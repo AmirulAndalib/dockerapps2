@@ -9,7 +9,7 @@ services:
       - 6969:8080
     volumes:
       - /:/data
-      - /raspberrypi/dockerapps/configs/filebrowser:/config
+      - /home/raspberrypi/dockerapps/configs/filebrowser:/config
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - FB_BASEURL=/filebrowser

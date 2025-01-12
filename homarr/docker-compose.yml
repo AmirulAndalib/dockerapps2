@@ -8,8 +8,8 @@ services:
     image: ghcr.io/ajnart/homarr:latest
     
     volumes:
-      - /raspberrypi/dockerapps/configs/homarr:/app/data/configs
-      - /raspberrypi/dockerapps/configs/homarr:/app/public/icons
+      - /home/raspberrypi/dockerapps/configs/homarr:/app/data/configs
+      - /home/raspberrypi/dockerapps/configs/homarr:/app/public/icons
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland

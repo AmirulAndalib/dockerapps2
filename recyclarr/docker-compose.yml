@@ -5,7 +5,7 @@ services:
     container_name: recyclarr
     user: 1000:1000
     volumes:
-      - /raspberrypi/dockerapps/configs/recyclarr:/config
+      - /home/raspberrypi/dockerapps/configs/recyclarr:/config
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland
