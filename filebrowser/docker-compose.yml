@@ -16,3 +16,8 @@ services:
       - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
+    networks:
+      - nginx-network
+networks:
+  nginx-network:
+    external: true
