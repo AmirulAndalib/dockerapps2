@@ -1,8 +1,11 @@
+version: '3'
 services:
-  app:
+  nginx:
     image: 'docker.io/jc21/nginx-proxy-manager:latest'
     container_name: nginx
     restart: unless-stopped
+    networks:
+      - nginx-network
     ports:
       - '80:80'
       - '81:81'
@@ -11,3 +14,7 @@ services:
       - /home/raspberrypi/dockerapps/configs/nginx/data:/data
       - /home/raspberrypi/dockerapps/configs/nginx/:/etc/letsencrypt
       - /var/run/docker.sock:/var/run/docker.sock
+
+networks:
+  nginx-network:
+    external: true
