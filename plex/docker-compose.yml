@@ -1,0 +1,22 @@
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+      - VERSION=docker
+      - PLEX_CLAIM=claim-56vzirQWbkM_xo8g4iq9
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/plex:/config
+      - /home/raspberrypi/Downloads/plex/tv:/tv
+      - /home/raspberrypi/Downloads/plex/movies:/movies
+    ports:
+      - "32400:32400"      # Expose Plex web UI on port 32400
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true
