@@ -20,6 +20,9 @@ services:
       - /home/raspberrypi/dockerapps/configs/qbittorrent:/config
       - /home/raspberrypi/Downloads/qbittorrent:/downloads
       - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - nginx-network
+
 networks:
   nginx-network:
     external: true
