@@ -1,0 +1,16 @@
+services:
+  whatsupdocker:
+    image: getwud/wud
+    container_name: wud
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Pacific/Auckland
+    ports:
+      - 3002:3000
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true
