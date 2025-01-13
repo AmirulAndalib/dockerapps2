@@ -1,7 +1,7 @@
 version: "2.1"
 services:
   bazarr:
-    image: lscr.io/linuxserver/bazarr:development
+    image: linuxserver/bazarr:development
     container_name: bazarr
     environment:
       - PUID=1000

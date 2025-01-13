@@ -1,7 +1,7 @@
 version: "2.1"
 services:
   overseerr:
-    image: lscr.io/linuxserver/overseerr:develop
+    image: linuxserver/overseerr:develop
     container_name: overseerr
     environment:
       - PUID=1000

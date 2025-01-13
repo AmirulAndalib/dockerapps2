@@ -1,7 +1,7 @@
 version: "2.1"
 services:
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:nightly
+    image: linuxserver/prowlarr:nightly
     container_name: prowlarr
     environment:
       - PUID=1000

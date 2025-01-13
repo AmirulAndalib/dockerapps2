@@ -1,7 +1,7 @@
 version: "2.1"
 services:
   tautulli:
-    image: lscr.io/linuxserver/tautulli:develop
+    image: linuxserver/tautulli:develop
     container_name: tautulli
     environment:
       - PUID=1000
