@@ -7,7 +7,7 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
       - VERSION=docker
-      - PLEX_CLAIM=claim-56vzirQWbkM_xo8g4iq9
+      - PLEX_CLAIM=claim-5RuW2Byoc-CmzjzxgMLv
     volumes:
       - /home/raspberrypi/dockerapps/configs/plex:/config
       - /home/raspberrypi/Downloads/plex/tv:/tv
