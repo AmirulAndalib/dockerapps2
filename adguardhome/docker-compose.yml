@@ -1,7 +1,7 @@
 version: "2.1"
 services:
   adguardhome:
-    image: adguard/adguardhome
+    image: adguard/adguardhome:edge
     container_name: adguardhome
     volumes:
       - /home/raspberrypi/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
