@@ -14,7 +14,10 @@ services:
       - /home/raspberrypi/dockerapps/configs/nginx/data:/data
       - /home/raspberrypi/dockerapps/configs/nginx/:/etc/letsencrypt
       - /var/run/docker.sock:/var/run/docker.sock
-
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
 networks:
   nginx-network:
     external: true
