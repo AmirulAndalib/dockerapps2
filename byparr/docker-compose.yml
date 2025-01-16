@@ -5,19 +5,21 @@ services:
     container_name: byparr
     restart: unless-stopped
     ports:
-      - "8191:8191"  # Expose the API port
+      - "8191:8191"  # API port for Byparr
+      - "6080:6080"  # noVNC port for debugging
     environment:
-      USE_HEADLESS: "true"       # Use headless Chromium by default
-      USE_XVFB: "true"           # Enable Xvfb virtual desktop to avoid X authority issues
-      TZ: "Pacific/Auckland"
-      PUID: "1000"
-      PGID: "1000"
+      USE_HEADLESS: "true"       # Use headless Chromium
+      USE_XVFB: "true"           # Enable virtual desktop
+      TZ: "Pacific/Auckland"     # Set timezone
+      PUID: "1000"               # User ID for permissions
+      PGID: "1000"               # Group ID for permissions
     volumes:
-      - /home/raspberrypi/dockerapps/configs/byparr:/app/data  # Mount local data directory for persistence
-      - /tmp/.X11-unix:/tmp/.X11-unix                         # Required for X11 if using Xvfb
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/raspberrypi/dockerapps/configs/byparr:/app/data         # Persistent data directory
+      - /tmp/.X11-unix:/tmp/.X11-unix                                # Required for X11
+      - /var/run/docker.sock:/var/run/docker.sock                    # For Docker socket
     networks:
       - nginx-network
+
 networks:
   nginx-network:
     external: true
