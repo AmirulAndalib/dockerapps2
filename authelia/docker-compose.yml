@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  authelia:
+    container_name: authelia
+    image: authelia/authelia:latest
+    restart: unless-stopped
+    volumes:
+      - ./data/authelia/config:/config
+      - ./data/authelia/secrets:/secrets:ro # Example for including secrets
+    environment:
+      TZ: Pacific/Auckland
+      # You can add additional environment variables if needed, for example:
+      # AUTHELIA_JWT_SECRET: your_jwt_secret
+      # AUTHELIA_LOG_LEVEL: debug
+    networks:
+      - nginx-network
+networks:
+  nginx-network:
+    external: true
