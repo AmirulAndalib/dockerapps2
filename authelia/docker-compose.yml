@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     volumes:
       - /home/raspberrypi/dockerapps/configs/authelia:/config
-      - /home/raspberrypi/dockerapps/configs/authelia/secrets:ro # Example for including secrets
+      - /home/raspberrypi/dockerapps/configs/authelia:/secrets:ro # Example for including secrets
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Pacific/Auckland
