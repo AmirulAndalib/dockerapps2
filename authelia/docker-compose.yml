@@ -6,13 +6,18 @@ services:
     image: authelia/authelia:latest
     restart: unless-stopped
     volumes:
-      - ./data/authelia/config:/config
-      - ./data/authelia/secrets:/secrets:ro # Example for including secrets
+      - /home/raspberrypi/dockerapps/configs/authelia:/config
+      - /home/raspberrypi/dockerapps/configs/authelia/secrets:ro # Example for including secrets
+      - /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Pacific/Auckland
+      PUID: "1000"
+      PGID: "1000"
       # You can add additional environment variables if needed, for example:
       # AUTHELIA_JWT_SECRET: your_jwt_secret
       # AUTHELIA_LOG_LEVEL: debug
+    ports:
+      - "8091:8091" # Map external port 8091 to the container's port 8091
     networks:
       - nginx-network
 networks:
