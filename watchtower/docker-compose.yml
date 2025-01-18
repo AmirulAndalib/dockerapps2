@@ -60,11 +60,11 @@ services:
       - --revive-stopped
       - --enable-lifecycle-hooks
       #- --http-api-metrics  # Enable Prometheus metrics
-      - --http-api-update  # Enable HTTP API
-
+      #- --http-api-update  # Enable HTTP API
 
     networks:
       - nginx-network
+
 networks:
   nginx-network:
     external: true
