@@ -1,19 +1,57 @@
-version: "3"
+version: "3.8"  # Using latest stable compose version
+
 services:
   watchtower:
-    image: containrrr/watchtower
+    image: containrrr/watchtower:latest
     container_name: watchtower
-    restart: unless-stopped
+    
     environment:
-      - TZ=Pacific/Auckland  # Set your timezone
+      - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
+      #- WATCHTOWER_NOTIFICATIONS=shoutrrr  # Enable notifications
+      #- WATCHTOWER_NOTIFICATION_URL=  # Add your notification URL here
+      #- WATCHTOWER_NOTIFICATION_TEMPLATE="{{.Time}} - {{.Container.Name}} updated to {{.Container.Image.New}}"
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_DEBUG=true
+      - WATCHTOWER_ROLLING_RESTART=true
+      - WATCHTOWER_INCLUDE_STOPPED=true
+      - WATCHTOWER_INCLUDE_RESTARTING=true
+      - WATCHTOWER_REVIVE_STOPPED=true
+      - WATCHTOWER_LIFECYCLE_HOOKS=true
+      
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-
+      - /var/run/docker.sock:/var/run/docker.sock:ro  # Read-only access for security
+      - /etc/localtime:/etc/localtime:ro  # Sync with host time
+      
+    dns:
+      - 8.8.8.8  # Google DNS
+      - 1.1.1.1  # Cloudflare DNS
+      
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "https://index.docker.io"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+      
+    security_opt:
+      - no-new-privileges:true  # Security enhancement
+      
     labels:
-      - "com.centurylinklabs.watchtower.enable=true"  # Enable self-update
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "com.centurylinklabs.watchtower.monitor-only=false"
+      - "org.label-schema.group=monitoring"
+      
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+        
     command:
+      - --schedule
+      - "40 4 * * *"  # Runs at 4:40 AM
       - --cleanup
       - --debug
       - --include-stopped
@@ -21,11 +59,12 @@ services:
       - --rolling-restart
       - --revive-stopped
       - --enable-lifecycle-hooks
-      - --schedule
-      - "40 4 * * *"
+      #- --http-api-metrics  # Enable Prometheus metrics
+      - --http-api-update  # Enable HTTP API
+
+
     networks:
       - nginx-network
-
 networks:
   nginx-network:
     external: true
