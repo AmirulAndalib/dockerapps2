@@ -1,21 +1,16 @@
 version: "3.8"
 services:
   byparr:
-    image: ghcr.io/thephaseless/byparr:latest
+    image: ghcr.io/thephaseless/byparr:main
     container_name: byparr
     restart: unless-stopped
     ports:
       - "8191:8191"  # API port for Byparr
-      - "6080:6080"  # noVNC port for debugging
     environment:
-      USE_HEADLESS: "true"       # Use headless Chromium
-      USE_XVFB: "true"           # Enable virtual desktop
       TZ: "Pacific/Auckland"     # Set timezone
       PUID: "1000"               # User ID for permissions
       PGID: "1000"               # Group ID for permissions
     volumes:
-      - /home/raspberrypi/dockerapps/configs/byparr:/app/data         # Persistent data directory
-      - /tmp/.X11-unix:/tmp/.X11-unix                                # Required for X11
       - /var/run/docker.sock:/var/run/docker.sock                    # For Docker socket
     networks:
       - nginx-network
