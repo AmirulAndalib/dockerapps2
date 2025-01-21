@@ -6,8 +6,6 @@ services:
   homarr:
     container_name: homarr
     image: ghcr.io/ajnart/homarr:latest
-    networks:
-      - nginx-network
     volumes:
       - /home/raspberrypi/dockerapps/configs/homarr:/app/data/configs
       - /home/raspberrypi/dockerapps/configs/homarr:/app/public/icons
@@ -20,7 +18,14 @@ services:
       - PGID=1000
     ports:
       - '7575:7575'
-
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
 networks:
   nginx-network:
     external: true

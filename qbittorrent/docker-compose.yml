@@ -22,7 +22,12 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - nginx-network
-
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
 networks:
   nginx-network:
     external: true
