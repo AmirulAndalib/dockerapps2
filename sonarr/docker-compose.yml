@@ -1,4 +1,3 @@
-version: "2.1"
 services:
   sonarr:
     image: linuxserver/sonarr:develop
@@ -14,4 +13,14 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 8989:8989
-    
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true

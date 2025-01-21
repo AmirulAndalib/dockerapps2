@@ -1,4 +1,3 @@
-version: "2.1"
 services:
   overseerr:
     image: linuxserver/overseerr:develop

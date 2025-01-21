@@ -1,7 +1,6 @@
-version: "2.1"
 services:
   pyload-ng:
-    image: linuxserver/pyload-ng:latest
+    image: linuxserver/pyload-ng:develop
     container_name: pyload-ng
     environment:
       - PUID=1000
@@ -14,3 +13,14 @@ services:
     ports:
       - 8000:8000
       #- 9666:9666 #optional
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true
