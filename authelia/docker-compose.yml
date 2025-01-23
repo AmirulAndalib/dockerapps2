@@ -2,7 +2,6 @@ services:
   authelia:
     container_name: authelia
     image: authelia/authelia:latest
-    restart: unless-stopped
     volumes:
       - /home/raspberrypi/dockerapps/configs/authelia:/config
       - /home/raspberrypi/dockerapps/configs/authelia:/secrets:ro # Example for including secrets
