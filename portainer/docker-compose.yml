@@ -3,19 +3,23 @@ services:
     image: portainer/portainer-ee:latest
     container_name: portainer
     ports:
-      - 8443:8000
-      - 9443:9443
-    volumes:
-      - data:/data
-      - /var/run/docker.sock:/var/run/docker.sock
+      - "8000:8000"
+      - "9443:9443"
     environment:
-      - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
-
-volumes:
-  data:
-    driver_opts:
-      type: none
-      o: bind
-      device: /home/raspberrypi/dockerapps/configs/portainer/data
+      - TZ=Pacific/Auckland
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/raspberrypi/dockerapps/configs/portainer/data:/data
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true
