@@ -10,8 +10,8 @@ services:
       - PLEX_CLAIM=claim-5RuW2Byoc-CmzjzxgMLv
     volumes:
       - /home/raspberrypi/dockerapps/configs/plex:/config
-      - /home/raspberrypi/Downloads/plex/tv:/tv
-      - /home/raspberrypi/Downloads/plex/movies:/movies
+      - /home/raspberrypi/Downloads/media/tv:/tv
+      - /home/raspberrypi/Downloads/media/movies:/movies
     ports:
       - "32400:32400"      # Expose Plex web UI on port 32400
     networks:
