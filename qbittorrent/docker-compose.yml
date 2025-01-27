@@ -10,7 +10,7 @@ services:
       - TORRENTING_PORT=6881
     volumes:
       - /home/raspberrypi/dockerapps/configs/qbittorrent/appdata:/config
-      - /home/raspberrypi/Downloads/qbittorrent:/downloads #optional
+      - /home/raspberrypi/Downloads:/downloads #optional
       - /home/raspberrypi/VueTorrent:/VueTorrent #optional
     ports:
       - 8080:8080
