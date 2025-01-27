@@ -8,8 +8,8 @@ services:
       - TZ=Pacific/Auckland
     volumes:
       - /home/raspberrypi/dockerapps/configs/sonarr:/config
-      - /home/raspberrypi/Downloads/media/tv:/tv #optional
-      - /home/raspberrypi/Downloads/qbittorrent/sonarr:/downloads #optional
+      - /home/raspberrypi/Downloads:/data 
+      #- /home/raspberrypi/Downloads/qbittorrent/sonarr:/downloads #optional
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 8989:8989
