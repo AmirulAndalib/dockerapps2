@@ -1,0 +1,24 @@
+services:
+  byparr:
+    image: ghcr.io/thephaseless/byparr:main
+    container_name: byparr
+    restart: unless-stopped
+    ports:
+      - "8191:8191"  # API port for Byparr
+    environment:
+      TZ: "Pacific/Auckland"     # Set timezone
+      PUID: "1000"               # User ID for permissions
+      PGID: "1000"               # Group ID for permissions
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock                    # For Docker socket
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true
