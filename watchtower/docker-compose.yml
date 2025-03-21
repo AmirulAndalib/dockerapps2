@@ -23,14 +23,14 @@ services:
       - /etc/localtime:/etc/localtime:ro  # Sync with host time
       
     healthcheck:
-      test: ["CMD", "wget", "--spider", "https://index.docker.io"]
+      test: ["CMD", "/watchtower", "--health-check"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 10s
       
     security_opt:
-      - no-new-privileges:true  # Security enhancement
+      - no-new-privileges:false  # Security enhancement
       
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
