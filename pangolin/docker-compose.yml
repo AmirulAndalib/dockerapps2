@@ -59,7 +59,8 @@ services:
 
   # --- CROWDSEC (Security Brain) ---
   crowdsec:
-    image: crowdsec/crowdsec:latest
+    # CORRECT OFFICIAL IMAGE
+    image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
     restart: unless-stopped
     environment:
@@ -78,7 +79,8 @@ services:
 
   # --- FIREWALL BOUNCER (Enforcer) ---
   crowdsec-firewall-bouncer:
-    image: crowdsec/firewall-bouncer-docker-bytecode:latest
+    # CORRECT OFFICIAL IMAGE
+    image: crowdsecurity/crowdsec-firewall-bouncer-iptables:latest
     container_name: firewall-bouncer
     restart: unless-stopped
     network_mode: host
