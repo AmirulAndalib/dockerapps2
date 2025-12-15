@@ -1,0 +1,33 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    environment:
+      - TZ=Pacific/Auckland
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/homeassistant:/config
+      # Shared camera recordings with Plex
+      - /home/raspberrypi/dockerapps/media/cameras:/media/cameras
+    ports:
+      - "8123:8123"
+    networks:
+      - nginx-network
+  # Run this once to install HACS into /config/custom_components
+  hacs-init:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant-hacs-init
+    environment:
+      - TZ=Pacific/Auckland
+      - HASS_CONFIG=/config
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/homeassistant:/config
+    working_dir: /config
+    entrypoint: /bin/bash
+    command: -c "[ -f configuration.yaml ] || echo 'default_config:' > configuration.yaml; wget -O - https://get.hacs.xyz | bash -"
+    restart: "no"
+    # Optional: run explicitly with profile to avoid starting every time
+    profiles: ["init"]
+networks:
+  nginx-network:
+    external: true
+
