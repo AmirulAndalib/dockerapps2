@@ -1,5 +1,5 @@
 services:
-  # --- PANGOLIN CORE ---
+  # --- PANGOLIN ---
   pangolin:
     image: fosrl/pangolin:latest
     container_name: pangolin
@@ -14,7 +14,7 @@ services:
     networks:
       - nginx-network
 
-  # --- GERBIL (Network Interface) ---
+  # --- GERBIL ---
   gerbil:
     image: fosrl/gerbil:latest
     container_name: gerbil
@@ -39,7 +39,7 @@ services:
     networks:
       - nginx-network
 
-  # --- TRAEFIK (Proxy Engine) ---
+  # --- TRAEFIK ---
   traefik:
     image: traefik:latest
     container_name: traefik
@@ -57,9 +57,8 @@ services:
       - /home/raspberrypi/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
       - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik
 
-  # --- CROWDSEC (Security Brain) ---
+  # --- CROWDSEC (The Brain) ---
   crowdsec:
-    # CORRECT OFFICIAL IMAGE
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
     restart: unless-stopped
@@ -76,22 +75,6 @@ services:
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
     networks:
       - nginx-network
-
-  # --- FIREWALL BOUNCER (Enforcer) ---
-  crowdsec-firewall-bouncer:
-    # CORRECT OFFICIAL IMAGE
-    image: crowdsecurity/crowdsec-firewall-bouncer-iptables:latest
-    container_name: firewall-bouncer
-    restart: unless-stopped
-    network_mode: host
-    privileged: true
-    environment:
-      API_URL: http://127.0.0.1:8080
-      API_KEY: ${BOUNCER_KEY}
-    volumes:
-      - /home/raspberrypi/dockerapps/configs/crowdsec/firewall:/etc/crowdsec/bouncers/
-    depends_on:
-      - crowdsec
 
 networks:
   nginx-network:
