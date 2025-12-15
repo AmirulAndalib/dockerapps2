@@ -1,0 +1,96 @@
+services:
+  # --- PANGOLIN CORE ---
+  pangolin:
+    image: fosrl/pangolin:latest
+    container_name: pangolin
+    restart: unless-stopped
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/pangolin/config:/app/config
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/v1/"]
+      interval: "3s"
+      timeout: "3s"
+      retries: 15
+    networks:
+      - nginx-network
+
+  # --- GERBIL (Network Interface) ---
+  gerbil:
+    image: fosrl/gerbil:latest
+    container_name: gerbil
+    restart: unless-stopped
+    depends_on:
+      pangolin:
+        condition: service_healthy
+    command:
+      - --reachableAt=http://gerbil:3004
+      - --generateAndSaveKeyTo=/var/config/key
+      - --remoteConfig=http://pangolin:3001/api/v1/
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/:/var/config
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    ports:
+      - 51820:51820/udp
+      - 21820:21820/udp
+      - 443:443
+      - 80:80
+    networks:
+      - nginx-network
+
+  # --- TRAEFIK (Proxy Engine) ---
+  traefik:
+    image: traefik:latest
+    container_name: traefik
+    restart: unless-stopped
+    network_mode: service:gerbil
+    depends_on:
+      pangolin:
+        condition: service_healthy
+    command:
+      - --configFile=/etc/traefik/traefik_config.yml
+    environment:
+      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik
+
+  # --- CROWDSEC (Security Brain) ---
+  crowdsec:
+    image: crowdsec/crowdsec:latest
+    container_name: crowdsec
+    restart: unless-stopped
+    environment:
+      GID: "1000"
+      COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
+    ports:
+      - "8080:8080"
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      - /var/log/auth.log:/var/log/auth.log:ro
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    networks:
+      - nginx-network
+
+  # --- FIREWALL BOUNCER (Enforcer) ---
+  crowdsec-firewall-bouncer:
+    image: crowdsec/firewall-bouncer-docker-bytecode:latest
+    container_name: firewall-bouncer
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      API_URL: http://127.0.0.1:8080
+      API_KEY: ${BOUNCER_KEY}
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/crowdsec/firewall:/etc/crowdsec/bouncers/
+    depends_on:
+      - crowdsec
+
+networks:
+  nginx-network:
+    external: true
