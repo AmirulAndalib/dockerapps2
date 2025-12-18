@@ -1,69 +1,52 @@
 services:
   watchtower:
-    image: containrrr/watchtower:latest
+    image: nickfedor/watchtower:latest
     container_name: watchtower
-    
+    restart: unless-stopped
+
     environment:
       - TZ=Pacific/Auckland
-      - PUID=1000
-      - PGID=1000
-      #- WATCHTOWER_NOTIFICATIONS=shoutrrr  # Enable notifications
-      #- WATCHTOWER_NOTIFICATION_URL=  # Add your notification URL here
-      #- WATCHTOWER_NOTIFICATION_TEMPLATE="{{.Time}} - {{.Container.Name}} updated to {{.Container.Image.New}}"
       - WATCHTOWER_CLEANUP=true
-      - WATCHTOWER_DEBUG=true
       - WATCHTOWER_ROLLING_RESTART=true
       - WATCHTOWER_INCLUDE_STOPPED=true
       - WATCHTOWER_INCLUDE_RESTARTING=true
       - WATCHTOWER_REVIVE_STOPPED=true
-      - WATCHTOWER_LIFECYCLE_HOOKS=true
-      
+      - WATCHTOWER_NO_STARTUP_MESSAGE=true
+      - WATCHTOWER_LOG_LEVEL=debug
+
+    command:
+      - --schedule
+      - "40 4 * * *"
+      - --cleanup
+      - --rolling-restart
+      - --include-stopped
+      - --include-restarting
+      - --revive-stopped
+
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro  # Read-only access for security
-      - /etc/localtime:/etc/localtime:ro  # Sync with host time
-      
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/localtime:/etc/localtime:ro
+
     healthcheck:
       test: ["CMD", "/watchtower", "--health-check"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 10s
-      
-    security_opt:
-      - no-new-privileges:false  # Security enhancement
-      
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
-      - "com.centurylinklabs.watchtower.monitor-only=false"
-      - "org.label-schema.group=monitoring"
-      
+
     logging:
-      driver: "json-file"
+      driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
-        
-    command:
-      - --schedule
-      - "40 4 * * *"  # Runs at 4:40 AM
-      - --cleanup
-      - --debug
-      - --include-stopped
-      - --include-restarting
-      - --rolling-restart
-      - --revive-stopped
-      - --enable-lifecycle-hooks
-      #- --http-api-metrics  # Enable Prometheus metrics
-      #- --http-api-update  # Enable HTTP API
 
     networks:
       - nginx-network
     #dns:
-      #- 1.1.1.1
-      #- 8.8.8.8
-      #- 9.9.9.9
-    #extra_hosts:
-      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+    #  - 1.1.1.1
+    #  - 8.8.8.8
+    #  - 9.9.9.9
+
 networks:
   nginx-network:
     external: true
