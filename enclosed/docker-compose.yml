@@ -1,0 +1,19 @@
+services:
+  enclosed:
+    image: corentinth/enclosed:latest
+    container_name: enclosed
+    ports:
+      - "8788:8787" # Port 8787 is taken by Portainer (8787:8000), using 8788
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/enclosed:/app/.data
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
+    restart: unless-stopped
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true

@@ -1,1 +1,4 @@
 /configs/
+
+.gemini/
+gha-creds-*.json

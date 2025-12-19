@@ -1,0 +1,26 @@
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx:latest
+    container_name: convertx
+    restart: unless-stopped
+    ports:
+      - "3030:3000"
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
+      - JWT_SECRET=ChangeMeToSomethingSecureAndLong123456789
+      - ACCOUNT_REGISTRATION=true
+      - HTTP_ALLOWED=true
+      - ALLOW_UNAUTHENTICATED=false
+      - AUTO_DELETE_EVERY_N_HOURS=24
+      - WEBROOT=/convertx
+      - MAX_CONVERT_PROCESS=0
+    volumes:
+      - /home/raspberrypi/dockerapps/convertx/data:/app/data
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true
