@@ -1,0 +1,12 @@
+services:
+  vert:
+    image: ghcr.io/vert-sh/vert:latest
+    container_name: vert
+    ports:
+      - "3002:80" # Port 3000 is reserved, 3001 taken by Dashdot
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true

@@ -10,7 +10,6 @@ services:
       - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
-    restart: unless-stopped
     networks:
       - nginx-network
 

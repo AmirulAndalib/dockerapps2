@@ -2,7 +2,6 @@ services:
   convertx:
     image: ghcr.io/c4illin/convertx:latest
     container_name: convertx
-    restart: unless-stopped
     ports:
       - "3030:3000"
     environment:
@@ -17,7 +16,7 @@ services:
       - WEBROOT=/convertx
       - MAX_CONVERT_PROCESS=0
     volumes:
-      - /home/raspberrypi/dockerapps/convertx/data:/app/data
+      - /home/raspberrypi/Downloads:/app/data
     networks:
       - nginx-network
 

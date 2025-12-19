@@ -2,7 +2,6 @@ services:
   copyparty:
     image: ghcr.io/9001/copyparty-dj
     container_name: copyparty
-    restart: unless-stopped
     ports:
       # - "80:80" # Removed to avoid conflict with Nginx Proxy Manager
       # - "443:443" # Removed to avoid conflict with Nginx Proxy Manager
@@ -18,7 +17,7 @@ services:
       - PGID=1000
     volumes:
       - /home/raspberrypi/dockerapps/configs/copyparty:/cfg
-      - /home/raspberrypi/dockerapps/copyparty/data:/w
+      - /home/raspberrypi/Downloads:/w
     networks:
       - nginx-network
     command: [

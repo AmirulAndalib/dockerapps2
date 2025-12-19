@@ -9,11 +9,10 @@ services:
       - SETTINGS_ENCRYPTION_KEY=${DUPLICATI_SETTINGS_ENCRYPTION_KEY}
     volumes:
       - /home/raspberrypi/dockerapps/configs/duplicati:/config
-      - /home/raspberrypi/dockerapps/backups:/backups
+      - /home/raspberrypi/Downloads/backups:/backups
       - /home/raspberrypi/dockerapps:/source:ro
     ports:
       - 8200:8200
-    restart: unless-stopped
     networks:
       - nginx-network
 

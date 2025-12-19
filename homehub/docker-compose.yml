@@ -8,12 +8,11 @@ services:
       - FLASK_ENV=production
       - SECRET_KEY=ChangeMeToSomethingRandomAndSecure # Placeholder
     volumes:
-      - /home/raspberrypi/dockerapps/homehub/uploads:/app/uploads
-      - /home/raspberrypi/dockerapps/homehub/media:/app/media
-      - /home/raspberrypi/dockerapps/homehub/pdfs:/app/pdfs
-      - /home/raspberrypi/dockerapps/homehub/data:/app/data
+      - /home/raspberrypi/Downloads/homehub/uploads:/app/uploads
+      - /home/raspberrypi/Downloads/homehub/media:/app/media
+      - /home/raspberrypi/Downloads/homehub/pdfs:/app/pdfs
+      - /home/raspberrypi/Downloads/homehub/data:/app/data
       - /home/raspberrypi/dockerapps/configs/homehub/config.yml:/app/config.yml:ro
-    restart: unless-stopped
     networks:
       - nginx-network
 
