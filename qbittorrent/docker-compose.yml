@@ -13,11 +13,11 @@ services:
       - /home/raspberrypi/Downloads:/data #optional
       - /home/raspberrypi/VueTorrent:/VueTorrent #optional
     ports:
-      - 8080:8080
+      - 8082:8080
       - 6881:6881
       - 6881:6881/udp
-      - 9001:9001
-      - 9001:9001/udp
+      - 9002:9001
+      - 9002:9001/udp
     restart: unless-stopped
     networks:
       - nginx-network

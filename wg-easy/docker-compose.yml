@@ -3,6 +3,7 @@ services:
     image: ghcr.io/wg-easy/wg-easy:edge
     container_name: wg-easy
     environment:
+      - TZ=Pacific/Auckland
       - LANG=en
       - WG_HOST=your-public-ip-or-domain
       - PASSWORD=YourSuperSecretPassword

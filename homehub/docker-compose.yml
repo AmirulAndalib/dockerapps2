@@ -5,6 +5,9 @@ services:
     ports:
       - "5000:5000" # Internal app port 5000
     environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
       - FLASK_ENV=production
       - SECRET_KEY=ChangeMeToSomethingRandomAndSecure # Placeholder
     volumes:
@@ -13,6 +16,7 @@ services:
       - /home/raspberrypi/Downloads/homehub/pdfs:/app/pdfs
       - /home/raspberrypi/Downloads/homehub/data:/app/data
       - /home/raspberrypi/dockerapps/configs/homehub/config.yml:/app/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - nginx-network
 

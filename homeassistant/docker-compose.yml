@@ -1,8 +1,9 @@
 services:
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:stable
-    container_name: homeassistant
     environment:
+      - PUID=1000
+      - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
       - /home/raspberrypi/dockerapps/configs/homeassistant:/config

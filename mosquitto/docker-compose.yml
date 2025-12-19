@@ -3,6 +3,8 @@ services:
     image: eclipse-mosquitto:2
     container_name: mosquitto
     environment:
+      - PUID=1000
+      - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
       - /home/raspberrypi/dockerapps/configs/mosquitto:/mosquitto

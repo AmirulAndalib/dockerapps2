@@ -5,6 +5,8 @@ services:
     restart: unless-stopped
 
     environment:
+      - PUID=1000
+      - PGID=1000
       - TZ=Pacific/Auckland
       - WATCHTOWER_CLEANUP=true
       - WATCHTOWER_ROLLING_RESTART=true

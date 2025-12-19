@@ -12,9 +12,9 @@ services:
       - "12000-12099:12000-12099"
     environment:
       - TZ=Pacific/Auckland
-      - XDG_CONFIG_HOME=/cfg
       - PUID=1000
       - PGID=1000
+      - XDG_CONFIG_HOME=/cfg
     volumes:
       - /home/raspberrypi/dockerapps/configs/copyparty:/cfg
       - /home/raspberrypi/Downloads:/w
