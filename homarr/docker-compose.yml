@@ -4,15 +4,15 @@
 services:
   homarr:
     container_name: homarr
-    image: ghcr.io/ajnart/homarr:latest
+    image: ghcr.io/homarr-labs/homarr:latest
     volumes:
-      - /home/raspberrypi/dockerapps/configs/homarr:/app/data/configs
-      - /home/raspberrypi/dockerapps/configs/homarr:/app/public/icons
-      - /home/raspberrypi/dockerapps/configs/homarr:/data
+      #- /home/raspberrypi/dockerapps/configs/homarr:/app/data/configs
+      #- /home/raspberrypi/dockerapps/configs/homarr:/app/public/icons
+      - /home/raspberrypi/dockerapps/configs/homarr:/appdata
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland
-      - "PASSWORD=a423646"
+      - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY}
       - PUID=1000
       - PGID=1000
     ports:
