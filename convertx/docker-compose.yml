@@ -13,7 +13,7 @@ services:
       - HTTP_ALLOWED=true
       - ALLOW_UNAUTHENTICATED=false
       - AUTO_DELETE_EVERY_N_HOURS=24
-      - WEBROOT=/convertx
+      - WEBROOT=/
       - MAX_CONVERT_PROCESS=0
     volumes:
       - /home/raspberrypi/Downloads:/app/data
