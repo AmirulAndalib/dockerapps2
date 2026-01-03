@@ -9,7 +9,7 @@ services:
       # Set the URL where you will access Cobalt.
       # If using locally, you can often leave this or set to http://<your-ip>:9000/
       # If using Nginx, set to https://your.domain.com/
-      - API_URL=http://localhost:9000/
+      - API_URL=https://cobalt.amirulandalib.eu.org/
       - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
