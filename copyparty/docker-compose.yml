@@ -3,8 +3,6 @@ services:
     image: ghcr.io/9001/copyparty-dj
     container_name: copyparty
     ports:
-      # - "80:80" # Removed to avoid conflict with Nginx Proxy Manager
-      # - "443:443" # Removed to avoid conflict with Nginx Proxy Manager
       - "3923:3923"
       - "3921:3921"
       - "3969:3969/udp"
@@ -21,13 +19,14 @@ services:
     networks:
       - nginx-network
     command: [
+      "-v", "/w::rw",       # Bypass failsafe & grant R/W access
       "-e2dsa",
       "-e2ts",
       "-z",
       "--ftp", "3921",
       "--ftp-pr", "12000-12099",
       "--tftp", "3969",
-      "--smbw",
+      # "--smbw",           # Commented out to fix the 'impacket' error
       "--stats",
       "--og",
       "--dedup",
