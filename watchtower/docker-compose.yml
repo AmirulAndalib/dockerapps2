@@ -1,6 +1,6 @@
 services:
   watchtower:
-    image: nickfedor/watchtower:latest
+    image: nickfedor/watchtower:latest-dev
     container_name: watchtower
     restart: unless-stopped
 
@@ -9,7 +9,6 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
       - WATCHTOWER_CLEANUP=true
-      - WATCHTOWER_ROLLING_RESTART=true
       - WATCHTOWER_INCLUDE_STOPPED=true
       - WATCHTOWER_INCLUDE_RESTARTING=true
       - WATCHTOWER_REVIVE_STOPPED=true
@@ -20,7 +19,6 @@ services:
       - --schedule
       - "40 4 * * *"
       - --cleanup
-      - --rolling-restart
       - --include-stopped
       - --include-restarting
       - --revive-stopped
