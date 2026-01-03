@@ -18,6 +18,10 @@ services:
       - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt"} # Use cookies if present
       - CUSTOM_DIRS=true
       - CREATE_CUSTOM_DIRS=true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

@@ -42,10 +42,10 @@ services:
 
     networks:
       - nginx-network
-    #dns:
-    #  - 1.1.1.1
-    #  - 8.8.8.8
-    #  - 9.9.9.9
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
 
 networks:
   nginx-network:

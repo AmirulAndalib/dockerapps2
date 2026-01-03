@@ -17,10 +17,10 @@ services:
       - "8091:8091" # Map external port 8091 to the container's port 8091
     networks:
       - nginx-network
-    #dns:
-      #- 1.1.1.1
-      #- 8.8.8.8
-      #- 9.9.9.9
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     #extra_hosts:
       #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
 networks:

@@ -16,6 +16,10 @@ services:
       - MAX_CONVERT_PROCESS=4
     volumes:
       - /home/raspberrypi/Downloads:/app/data
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

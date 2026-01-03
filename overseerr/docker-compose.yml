@@ -11,6 +11,10 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 5055:5055
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 networks:

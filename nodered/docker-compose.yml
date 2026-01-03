@@ -12,6 +12,10 @@ services:
       - /home/raspberrypi/dockerapps/media/cameras:/cameras:ro
     ports:
       - "1880:1880"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 networks:

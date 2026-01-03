@@ -36,6 +36,10 @@ services:
       "-mtp", "key=f,t190,/mtag/audio-key.py",
       "--rp-loc", "/copyparty"
     ]
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
 
 networks:
   nginx-network:

@@ -10,6 +10,10 @@ services:
       - TZ=Pacific/Auckland
     ports:
       - 9000:9000
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 
@@ -23,6 +27,10 @@ services:
       - API_URL=cobalt.amirulandalib.eu.org
     ports:
       - 9700:3000 # Maps host port 9700 to container port 3000
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

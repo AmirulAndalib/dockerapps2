@@ -17,6 +17,10 @@ services:
       - /home/raspberrypi/Downloads/homehub/data:/app/data
       - /home/raspberrypi/dockerapps/configs/homehub/config.yml:/app/config.yml:ro
       - /var/run/docker.sock:/var/run/docker.sock
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

@@ -13,6 +13,10 @@ services:
       - /home/raspberrypi/dockerapps:/source:ro
     ports:
       - 8200:8200
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

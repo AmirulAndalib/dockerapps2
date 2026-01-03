@@ -12,7 +12,10 @@ services:
       timeout: 5s
       retries: 30
       start_period: 90s
-
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 
@@ -38,6 +41,10 @@ services:
       - 21820:21820/udp
       - 443:443
       - 80:80
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 
@@ -75,6 +82,10 @@ services:
       - /var/log/auth.log:/var/log/auth.log:ro
       - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

@@ -15,10 +15,10 @@ services:
       - "3800:8080" # Maps host port 3800 to container port 8080
     networks:
       - nginx-network
-    #dns:
-      #- 1.1.1.1
-      #- 8.8.8.8
-      #- 9.9.9.9
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     #extra_hosts:
       #- "host.docker.internal:host-gateway"
 

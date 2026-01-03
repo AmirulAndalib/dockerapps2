@@ -30,10 +30,10 @@ services:
       # - 5443:5443/udp # Commented out - DNSCrypt server
     networks:
       - nginx-network
-    #dns:
-      #- 1.1.1.1
-      #- 8.8.8.8
-      #- 9.9.9.9
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     #extra_hosts:
       #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
 networks:

@@ -8,6 +8,10 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Pacific/Auckland
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
 

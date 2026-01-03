@@ -11,6 +11,10 @@ services:
       - /home/raspberrypi/dockerapps/media/cameras:/media/cameras
     ports:
       - "8123:8123"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
     networks:
       - nginx-network
   # Run this once to install HACS into /config/custom_components
