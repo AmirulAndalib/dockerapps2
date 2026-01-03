@@ -1,27 +1,30 @@
 services:
-  cobalt:
+  cobalt-api:
     image: ghcr.io/imputnet/cobalt:latest
-    container_name: cobalt
+    container_name: cobalt-api
     restart: unless-stopped
     init: true
     read_only: true
     environment:
-      # Set the URL where you will access Cobalt.
-      # If using locally, you can often leave this or set to http://<your-ip>:9000/
-      # If using Nginx, set to https://your.domain.com/
-      - API_URL=https://cobalt.amirulandalib.eu.org/
+      - API_URL=cobalt.amirulandalib.eu.org
       - TZ=Pacific/Auckland
-      - PUID=1000
-      - PGID=1000
     ports:
       - 9000:9000
     networks:
       - nginx-network
-    # volumes:
-    #   - /home/raspberrypi/dockerapps/configs/cobalt/cookies.json:/cookies.json
-    # dns:
-    #   - 1.1.1.1
-    #   - 8.8.8.8
+
+  cobalt-web:
+    image: ghcr.io/imputnet/cobalt-web:latest
+    container_name: cobalt-web
+    restart: unless-stopped
+    init: true
+    read_only: true
+    environment:
+      - API_URL=cobalt.amirulandalib.eu.org
+    ports:
+      - 9700:3000 # Maps host port 9700 to container port 3000
+    networks:
+      - nginx-network
 
 networks:
   nginx-network:
