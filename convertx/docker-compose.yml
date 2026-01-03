@@ -13,8 +13,7 @@ services:
       - HTTP_ALLOWED=true
       - ALLOW_UNAUTHENTICATED=false
       - AUTO_DELETE_EVERY_N_HOURS=24
-      - WEBROOT=/
-      - MAX_CONVERT_PROCESS=0
+      - MAX_CONVERT_PROCESS=4
     volumes:
       - /home/raspberrypi/Downloads:/app/data
     networks:
