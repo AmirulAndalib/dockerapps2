@@ -6,9 +6,7 @@ services:
       - 6969:80
     user: "1000:1000"
     environment:
-      # Point to the config inside the mapped volume
       FILEBROWSER_CONFIG: "/home/filebrowser/data/config.yaml"
-      # Removed FILEBROWSER_BASEURL to serve from root
       TZ: "Pacific/Auckland"
     volumes:
       - /:/data
@@ -22,7 +20,3 @@ services:
     networks:
       - nginx-network
     restart: unless-stopped
-
-networks:
-  nginx-network:
-    external: true
