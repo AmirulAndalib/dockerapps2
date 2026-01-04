@@ -2,25 +2,18 @@ services:
   filebrowser:
     image: gtstef/filebrowser:beta
     container_name: filebrowser
-    # Quantum runs on port 80 internally
     ports:
       - 6969:80
-    # Use native user directive instead of PUID/PGID env vars
     user: "1000:1000" 
     environment:
-      # Overrides the default config path
-      FILEBROWSER_CONFIG: "data/config.yaml"
-      # Quantum uses FILEBROWSER_ prefix
-      FILEBROWSER_BASEURL: "/filebrowser"
+      # Point to the config inside the mapped volume
+      FILEBROWSER_CONFIG: "/home/filebrowser/data/config.yaml"
+      # Removed FILEBROWSER_BASEURL to serve from root
       TZ: "Pacific/Auckland"
     volumes:
-      # Your root mount
       - /:/data
-      # Config persistence (Mapped to the internal data folder)
       - /home/raspberrypi/dockerapps/configs/filebrowser:/home/filebrowser/data
-      # Docker socket (kept from your previous config)
       - /var/run/docker.sock:/var/run/docker.sock
-      # Optional: Temp dir (recommended by docs if you ever change UIDs)
       - ./tmp:/home/filebrowser/tmp
     dns:
       - 1.1.1.1
