@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":automergeMinor",
+    ":automergePatch"
+  ],
+  "timezone": "Asia/Kuala_Lumpur",
+  "schedule": ["every weekend"],
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
+  "labels": ["dependencies", "renovate"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update Traefik plugins in traefik_config.yml",
+      "fileMatch": ["configs/pangolin/config/traefik/traefik_config\\.yml$"],
+      "matchStrings": [
+        "moduleName:\\s*[\"']?github\\.com/(?<depName>[^\"'\\s]+)[\"']?\\s*\\n\\s*version:\\s*[\"']?(?<currentValue>v?[\\d.]+)[\"']?"
+      ],
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["regex"],
+      "matchFileNames": ["**/traefik_config.yml"],
+      "automerge": true,
+      "automergeType": "pr",
+      "commitMessagePrefix": "chore(traefik):",
+      "groupName": "Traefik Plugins"
+    },
+    {
+      "matchManagers": ["docker-compose"],
+      "automerge": false,
+      "groupName": "Docker Images"
+    }
+  ]
+}
