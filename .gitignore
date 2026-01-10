@@ -1,14 +1,25 @@
+# Configs are backed up to GitHub Releases, not git commits
 /configs/*
 
+# BUT keep traefik_config.yml in git for Renovate to update
+!/configs/pangolin/
+/configs/pangolin/*
+!/configs/pangolin/config/
+/configs/pangolin/config/*
+!/configs/pangolin/config/traefik/
+/configs/pangolin/config/traefik/*
+!/configs/pangolin/config/traefik/traefik_config.yml
+
+# Gemini
 .gemini/
+
+# GHA credentials
 gha-creds-*.json
 
-!/configs/adguardhome/conf/
-!/configs/autobrr/
-!/configs/bazarr/
-!configs/calibre-web/
-!/configs/crowdsec/config/
-!/configs/filebrowser/config.yaml
-!configs/homarr/
-!/configs/jackett/
-!/configs/pangolin/
+# Logs
+*.log
+/log.txt
+
+# Temporary files
+*.tmp
+*.bak
