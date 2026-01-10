@@ -1,0 +1,19 @@
+[Unit]
+Description=Weekly Traefik Plugin Update Check
+Documentation=https://github.com/AmirulAndalib/dockerapps
+
+[Timer]
+# Run every Sunday at 3:00 AM
+OnCalendar=Sun *-*-* 03:00:00
+
+# Randomize start time by up to 1 hour to avoid API rate limits
+RandomizedDelaySec=3600
+
+# Run immediately if missed (e.g., system was off)
+Persistent=true
+
+# Accuracy (allow 1 minute variance)
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

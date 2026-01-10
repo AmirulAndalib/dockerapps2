@@ -1,0 +1,25 @@
+[Unit]
+Description=Backup Docker Configs to GitHub Releases
+Documentation=https://github.com/AmirulAndalib/dockerapps
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=raspberrypi
+Group=raspberrypi
+
+WorkingDirectory=/home/raspberrypi/dockerapps
+ExecStart=/home/raspberrypi/dockerapps/scripts/backup-configs-to-release.sh
+
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="HOME=/home/raspberrypi"
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=config-backup
+
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

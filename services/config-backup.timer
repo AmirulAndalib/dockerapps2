@@ -1,0 +1,18 @@
+[Unit]
+Description=Backup Docker Configs Every 4 Hours
+Documentation=https://github.com/AmirulAndalib/dockerapps
+
+[Timer]
+# Run every 4 hours
+OnCalendar=*-*-* 00,04,08,12,16,20:00:00
+
+# Randomize by 15 minutes to avoid exact times
+RandomizedDelaySec=900
+
+# Run immediately if missed
+Persistent=true
+
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

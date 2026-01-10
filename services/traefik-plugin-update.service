@@ -1,0 +1,39 @@
+[Unit]
+Description=Traefik Plugin Auto-Updater
+Documentation=https://github.com/AmirulAndalib/dockerapps
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+
+# Working directory
+WorkingDirectory=/home/raspberrypi/dockerapps
+
+# Main script execution
+ExecStart=/home/raspberrypi/dockerapps/scripts/update-traefik-plugins.sh
+
+# Environment
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=traefik-plugin-update
+
+# Security hardening
+NoNewPrivileges=false
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/raspberrypi/dockerapps/configs
+ReadWritePaths=/var/log
+PrivateTmp=true
+
+# Timeout (allow 5 minutes for API calls and restart)
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
