@@ -1,4 +1,14 @@
-/configs/
+/configs/*
 
 .gemini/
 gha-creds-*.json
+
+!/configs/adguardhome/conf/
+!/configs/autobrr/
+!/configs/bazarr/
+!configs/calibre-web/
+!/configs/crowdsec/config/
+!/configs/filebrowser/config.yaml
+!configs/homarr/
+!/configs/jackett/
+!/configs/pangolin/
