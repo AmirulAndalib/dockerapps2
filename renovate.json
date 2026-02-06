@@ -11,30 +11,7 @@
   "prHourlyLimit": 5,
   "prConcurrentLimit": 10,
   "labels": ["dependencies", "renovate"],
-  "ignorePresets": [":ignoreModulesAndTests"],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Update Traefik plugins in traefik_config.yml",
-      "fileMatch": ["configs/pangolin/config/traefik/traefik_config\\.yml$"],
-      "matchStrings": [
-        "moduleName:\\s*[\"']?github\\.com/(?<depName>[^\"'\\s]+)[\"']?\\s*\\n\\s*version:\\s*[\"']?(?<currentValue>v?[\\d.]+[^\"'\\s]*)[\"']?"
-      ],
-      "datasourceTemplate": "github-releases",
-      "versioningTemplate": "semver"
-    }
-  ],
   "packageRules": [
-    {
-      "matchManagers": ["regex"],
-      "matchFileNames": ["**/traefik_config.yml"],
-      "automerge": true,
-      "automergeType": "pr",
-      "commitMessagePrefix": "chore(traefik):",
-      "groupName": "Traefik Plugins",
-      "ignoreUnstable": false,
-      "followTag": "latest"
-    },
     {
       "matchManagers": ["docker-compose"],
       "automerge": false,
