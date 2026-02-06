@@ -121,10 +121,12 @@ get_latest() {
 
 get_current() {
     local key="$1"
-    # Extract version line that follows the plugin key
-    sed -n "/^[[:space:]]*${key}:/,/^[[:space:]]*[a-zA-Z_-]*:/{
-        s/^[[:space:]]*version:[[:space:]]*[\"']*\([^\"'#]*\)[\"']*.*/\1/p
-    }" "$CONFIG_FILE" | head -1 | tr -d ' '
+    # Grab the plugin key line + next 4 lines, then pull the version
+    grep -A4 "^[[:space:]]*${key}:" "$CONFIG_FILE" \
+        | grep "version:" \
+        | head -1 \
+        | sed "s/.*version:[[:space:]]*[\"']*\([^\"'#]*\)[\"']*.*/\1/" \
+        | tr -d ' '
 }
 
 # ── Update ────────────────────────────────────────────────────────────────────
@@ -139,10 +141,12 @@ backup_config() {
 
 update_version() {
     local key="$1" new_ver="$2"
-    # Replace the version value in the block belonging to this plugin key
-    sed -i "/^[[:space:]]*${key}:/,/^[[:space:]]*[a-zA-Z_-]*:/ {
-        s/\(version:[[:space:]]*[\"']*\)v\{0,1\}[0-9][^\"'#]*/\1${new_ver}/
-    }" "$CONFIG_FILE"
+    # Find the line number of the plugin key, then update version within next 4 lines
+    local key_line
+    key_line=$(grep -n "^[[:space:]]*${key}:" "$CONFIG_FILE" | head -1 | cut -d: -f1)
+    [ -z "$key_line" ] && return
+    local end=$((key_line + 4))
+    sed -i "${key_line},${end}s|\(version:[[:space:]]*\"*\)[^\"#]*\(\"*\)|\1${new_ver}\2|" "$CONFIG_FILE"
 }
 
 restart_traefik() {
