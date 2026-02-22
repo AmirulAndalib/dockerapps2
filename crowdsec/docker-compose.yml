@@ -1,0 +1,41 @@
+services:
+  crowdsec:
+    image: crowdsecurity/crowdsec:latest
+    container_name: crowdsec
+    restart: unless-stopped
+    environment:
+      COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
+      # This automatically registers the bouncer key in CrowdSec's database on startup
+      BOUNCER_KEY_hostfirewall: "${CROWDSEC_BOUNCER_KEY}"
+    ports:
+      - "8080:8080" # Local API (LAPI) port
+    volumes:
+      # Core Crowdsec data and config
+      - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      
+      # Host logs mapped as Read-Only
+      - /var/log/auth.log:/var/log/auth.log:ro
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    networks:
+      - nginx-network
+
+  crowdsec-firewall-bouncer:
+    image: crowdsecurity/crowdsec-firewall-bouncer:latest
+    container_name: crowdsec-firewall-bouncer
+    restart: unless-stopped
+    network_mode: host # Required to block IPs on the host's firewall
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      CROWDSEC_BOUNCER_API_URL: http://127.0.0.1:8080
+      # The bouncer uses the key to authenticate with the main container
+      CROWDSEC_BOUNCER_API_KEY: "${CROWDSEC_BOUNCER_KEY}"
+    volumes:
+      - /lib/modules:/lib/modules:ro # Required to interact with host iptables/nftables
+
+networks:
+  nginx-network:
+    external: true
