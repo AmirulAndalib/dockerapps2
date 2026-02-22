@@ -5,10 +5,11 @@ services:
     restart: unless-stopped
     environment:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
-      # This automatically registers the bouncer key in CrowdSec's database on startup
+      # Automatically registers this API key into the database for your host bouncer
       BOUNCER_KEY_hostfirewall: "${CROWDSEC_BOUNCER_KEY}"
     ports:
-      - "8080:8080" # Local API (LAPI) port
+      # Binds the API *only* to localhost so your native bouncer can reach it securely
+      - "127.0.0.1:8080:8080" 
     volumes:
       # Core Crowdsec data and config
       - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
@@ -20,21 +21,6 @@ services:
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
     networks:
       - nginx-network
-
-  crowdsec-firewall-bouncer:
-    image: crowdsecurity/crowdsec-firewall-bouncer:latest
-    container_name: crowdsec-firewall-bouncer
-    restart: unless-stopped
-    network_mode: host # Required to block IPs on the host's firewall
-    cap_add:
-      - NET_ADMIN
-      - NET_RAW
-    environment:
-      CROWDSEC_BOUNCER_API_URL: http://127.0.0.1:8080
-      # The bouncer uses the key to authenticate with the main container
-      CROWDSEC_BOUNCER_API_KEY: "${CROWDSEC_BOUNCER_KEY}"
-    volumes:
-      - /lib/modules:/lib/modules:ro # Required to interact with host iptables/nftables
 
 networks:
   nginx-network:
