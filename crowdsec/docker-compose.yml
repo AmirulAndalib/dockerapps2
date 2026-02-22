@@ -5,17 +5,16 @@ services:
     restart: unless-stopped
     environment:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
-      # Automatically registers this API key into the database for your host bouncer
       BOUNCER_KEY_hostfirewall: "${CROWDSEC_BOUNCER_KEY}"
     ports:
-      # Binds the API *only* to localhost so your native bouncer can reach it securely
       - "127.0.0.1:8080:8080" 
+    # Add this block right here!
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     volumes:
-      # Core Crowdsec data and config
       - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
       - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
-      
-      # Host logs mapped as Read-Only
       - /var/log/auth.log:/var/log/auth.log:ro
       - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
@@ -25,3 +24,4 @@ services:
 networks:
   nginx-network:
     external: true
+  
