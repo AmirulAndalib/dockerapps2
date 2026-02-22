@@ -1,5 +1,6 @@
 services:
   crowdsec:
+    network_mode: "host"
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
     restart: unless-stopped
@@ -18,10 +19,10 @@ services:
       - /var/log/auth.log:/var/log/auth.log:ro
       - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
-    networks:
-      - nginx-network
+    #networks:
+      #- nginx-network
 
-networks:
-  nginx-network:
-    external: true
+#networks:
+  #nginx-network:
+    #external: true
   
