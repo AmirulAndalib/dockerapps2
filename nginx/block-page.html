@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blocked</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--surface3:#222233;
+  --red:#ff3b4f;--red-dim:#ff3b4f33;--orange:#ff8c42;--orange-dim:#ff8c4233;
+  --yellow:#ffd166;--yellow-dim:#ffd16633;--green:#06d6a0;--green-dim:#06d6a033;
+  --blue:#4dabf7;--blue-dim:#4dabf733;--purple:#b197fc;--purple-dim:#b197fc33;
+  --text:#e8e8ed;--text2:#9898a8;--text3:#5c5c6e;--border:#2a2a3a;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --mono:'SF Mono','Cascadia Code','Fira Code',Consolas,monospace;
+}
+html{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+body{min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+
+/* Ambient background */
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ambient::before,.ambient::after{content:'';position:absolute;border-radius:50%;filter:blur(120px);opacity:.07}
+.ambient::before{width:600px;height:600px;background:var(--red);top:-200px;left:-100px;animation:drift1 20s ease-in-out infinite alternate}
+.ambient::after{width:500px;height:500px;background:var(--purple);bottom:-150px;right:-100px;animation:drift2 25s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(200px,100px)}}
+@keyframes drift2{to{transform:translate(-200px,-100px)}}
+
+.page{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;max-width:960px;width:100%;margin:0 auto;padding:32px 24px}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 0 24px;border-bottom:1px solid var(--border);margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.shield{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0}
+.shield svg{width:20px;height:20px}
+.brand{font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text2)}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.clock{font-family:var(--mono);font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.clock::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Hero */
+.hero{text-align:center;padding:40px 0 36px}
+.status-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:24px;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.2;margin-bottom:12px;letter-spacing:-.5px}
+.hero h1 .accent{background:linear-gradient(135deg,var(--red),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:16px;color:var(--text2);max-width:520px;margin:0 auto;line-height:1.6}
+
+/* Domain card */
+.domain-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px;position:relative;overflow:hidden}
+.domain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.domain-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.domain-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px;font-weight:600}
+.domain-name{font-family:var(--mono);font-size:clamp(16px,3vw,22px);font-weight:600;word-break:break-all;line-height:1.4}
+.threat-chip{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.threat-chip svg{width:14px;height:14px}
+
+/* Detail grid */
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.detail-item{background:var(--surface2);border-radius:10px;padding:14px 16px}
+.detail-item .label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:4px;font-weight:600}
+.detail-item .value{font-family:var(--mono);font-size:13px;color:var(--text);word-break:break-all}
+
+/* Info sections */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:24px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.info-card-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.info-card-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-card-icon svg{width:16px;height:16px}
+.info-card-title{font-size:14px;font-weight:600}
+.info-rows{display:flex;flex-direction:column;gap:8px;flex:1}
+.info-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}
+.info-row .k{color:var(--text3);white-space:nowrap;flex-shrink:0}
+.info-row .v{color:var(--text);text-align:right;word-break:break-all;font-family:var(--mono);font-size:12px}
+
+/* Threat meter */
+.meter-wrap{margin-bottom:24px}
+.meter-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.meter-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.meter-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.meter-score{font-family:var(--mono);font-size:28px;font-weight:700}
+.meter-bar{height:6px;background:var(--surface3);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.meter-fill{height:100%;border-radius:3px;transition:width 1.5s cubic-bezier(.22,1,.36,1)}
+.meter-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);font-weight:500}
+
+/* Category tags */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.3px}
+
+/* Timeline */
+.timeline{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:24px}
+.timeline-title{font-size:14px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.timeline-title svg{width:16px;height:16px;color:var(--blue)}
+.tl-items{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:16px;padding:12px 0;position:relative}
+.tl-item:not(:last-child){border-bottom:1px solid var(--border)}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;width:12px;flex-shrink:0;padding-top:4px}
+.tl-dot{width:10px;height:10px;border-radius:50%;border:2px solid;flex-shrink:0}
+.tl-content{flex:1;min-width:0}
+.tl-label{font-size:13px;font-weight:500;margin-bottom:2px}
+.tl-meta{font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* Footer */
+.footer{margin-top:auto;padding:24px 0 0;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--text3);line-height:1.6}
+.footer a{color:var(--blue);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.dot-sep{color:var(--text3)}
+
+/* Responsive */
+@media(max-width:600px){
+  .page{padding:20px 16px}
+  .hero{padding:24px 0 20px}
+  .info-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr 1fr}
+  .topbar{margin-bottom:20px}
+}
+
+/* Animations */
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:slideUp .6s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}.d7{animation-delay:.35s}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="page">
+
+  <div class="topbar animate d1">
+    <div class="topbar-left">
+      <div class="shield" id="shieldIcon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <span class="brand">AdGuard &middot; Network Shield</span>
+    </div>
+    <div class="topbar-right">
+      <span class="clock" id="liveClock"></span>
+    </div>
+  </div>
+
+  <div class="hero animate d2">
+    <div class="status-badge" id="statusBadge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <span id="statusText">CONNECTION BLOCKED</span>
+    </div>
+    <h1>Request <span class="accent">Denied</span></h1>
+    <p>This domain was intercepted and blocked by your network's DNS security policy via AdGuard Home.</p>
+  </div>
+
+  <div class="domain-card animate d3" id="domainCard">
+    <div class="domain-header">
+      <div>
+        <div class="domain-label">Blocked Domain</div>
+        <div class="domain-name" id="blockedDomain">—</div>
+      </div>
+      <div class="threat-chip" id="threatChip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span id="threatLabel">Threat Detected</span>
+      </div>
+    </div>
+    <div class="detail-grid" id="detailGrid"></div>
+  </div>
+
+  <div class="meter-wrap animate d4">
+    <div class="meter-card">
+      <div class="meter-header">
+        <div class="meter-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+          Threat Assessment
+        </div>
+        <div class="meter-score" id="meterScore">—</div>
+      </div>
+      <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="meter-labels"><span>Low Risk</span><span>Medium</span><span>High</span><span>Critical</span></div>
+      <div class="tags" id="categoryTags"></div>
+    </div>
+  </div>
+
+  <div class="info-grid animate d5">
+    <div class="info-card">
+      <div class="info-card-header">
+        <div class="info-card-icon" style="background:var(--blue-dim);color:var(--blue)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+        </div>
+        <div class="info-card-title">Request Details</div>
+      </div>
+      <div class="info-rows" id="requestInfo"></div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-header">
+        <div class="info-card-icon" style="background:var(--purple-dim);color:var(--purple)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="info-card-title">Client Information</div>
+      </div>
+      <div class="info-rows" id="clientInfo"></div>
+    </div>
+  </div>
+
+  <div class="timeline animate d6">
+    <div class="timeline-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Block Event Timeline
+    </div>
+    <div class="tl-items" id="timeline"></div>
+  </div>
+
+  <div class="footer animate d7">
+    <div class="footer-row">
+      <span>Protected by <strong>AdGuard Home</strong></span>
+      <span class="dot-sep">&middot;</span>
+      <span>DNS Security Policy Active</span>
+    </div>
+    <div class="footer-row" style="margin-top:2px">
+      <span id="footerTime"></span>
+      <span class="dot-sep">&middot;</span>
+      <span id="footerId"></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var hostname = location.hostname || 'unknown';
+  var protocol = location.protocol.replace(':','').toUpperCase();
+  var port = location.port || (protocol === 'HTTPS' ? '443' : '80');
+  var path = location.pathname || '/';
+  var now = new Date();
+  var ua = navigator.userAgent;
+
+  // --- Threat classification engine ---
+  var categories = [];
+  var threatScore = 0;
+  var threatLevel = '';
+  var threatColor = '';
+  var blockReason = '';
+
+  var rules = [
+    {patterns: [/ads?[.-]/i,/adserv/i,/doubleclick/i,/adsystem/i,/adnxs/i,/googlesyndication/i,/advertising/i,/banner/i,/adcolony/i,/admob/i,/adskeeper/i,/adform/i,/smartadserver/i,/outbrain/i,/taboola/i,/revcontent/i,/criteo/i,/moat/i,/pubmatic/i,/openx/i,/appnexus/i,/rubiconproject/i,/bidswitch/i,/sharethrough/i,/ssp\./i,/dsp\./i], cat:'Advertising', score:35, reason:'Advertising & Ad Delivery Network', color:'--orange'},
+    {patterns: [/track/i,/telemetry/i,/analytics/i,/beacon/i,/collect/i,/pixel/i,/metrics/i,/segment\./i,/hotjar/i,/heapanalytics/i,/mixpanel/i,/amplitude/i,/piwik/i,/matomo/i,/newrelic/i,/datadoghq/i,/inspector/i,/clarity\./i,/mouseflow/i,/fullstory/i,/crazyegg/i,/luckyorange/i,/clicktale/i], cat:'Tracking', score:40, reason:'User Tracking & Analytics', color:'--yellow'},
+    {patterns: [/malware/i,/phish/i,/exploit/i,/trojan/i,/ransomware/i,/botnet/i,/c2\./i,/command.*control/i,/cryptojack/i,/coinhive/i,/miner/i,/keylog/i,/rootkit/i,/backdoor/i,/payload/i,/dropper/i], cat:'Malware', score:95, reason:'Malware / Malicious Payload', color:'--red'},
+    {patterns: [/porn/i,/xxx/i,/adult/i,/nsfw/i,/sex/i,/xvideos/i,/pornhub/i,/xhamster/i,/xnxx/i,/chaturbate/i,/livejasmin/i,/redtube/i,/youporn/i,/spankbang/i], cat:'Adult Content', score:30, reason:'Adult / Explicit Content', color:'--purple'},
+    {patterns: [/gambl/i,/casino/i,/betting/i,/poker/i,/slots/i,/wager/i,/sportsbook/i,/bet365/i,/draftkings/i,/fanduel/i,/bwin/i,/betway/i,/888/i,/unibet/i,/lotto/i,/jackpot/i], cat:'Gambling', score:30, reason:'Gambling & Betting', color:'--yellow'},
+    {patterns: [/spam/i,/scam/i,/fraud/i,/fake/i,/phishing/i,/spoof/i,/impersonat/i,/ponzi/i,/swindle/i,/hoax/i,/clickbait/i], cat:'Fraud', score:80, reason:'Scam / Fraudulent Content', color:'--red'},
+    {patterns: [/facebook.*track/i,/fb.*pixel/i,/google.*tag/i,/googletagmanager/i,/facebook.*analytics/i,/linkedin.*insight/i,/snap.*pixel/i,/tiktok.*pixel/i,/pinterest.*tag/i], cat:'Social Tracking', score:45, reason:'Social Media Tracking Pixel', color:'--yellow'},
+    {patterns: [/crypto/i,/coinhive/i,/cryptoloot/i,/coin-?hive/i,/minero/i,/authedmine/i,/webminer/i,/cryptonight/i], cat:'Cryptomining', score:85, reason:'Browser Cryptomining / Cryptojacking', color:'--red'},
+    {patterns: [/spyware/i,/stalk/i,/keylog/i,/screenlog/i,/spy[.-]/i,/surveill/i], cat:'Spyware', score:90, reason:'Spyware / Surveillance Software', color:'--red'},
+    {patterns: [/push.*notif/i,/onesignal/i,/pushwoosh/i,/webpush/i,/pushengage/i,/pushcrew/i,/pushassist/i], cat:'Push Spam', score:25, reason:'Intrusive Push Notification Service', color:'--orange'},
+    {patterns: [/popup/i,/popunder/i,/interstitial/i,/overlay/i,/annoy/i,/clickunder/i], cat:'Annoyance', score:20, reason:'Popups / Intrusive Overlays', color:'--orange'},
+    {patterns: [/samsung.*track/i,/xiaomi.*track/i,/oppo.*track/i,/vivo.*track/i,/heytap/i,/coloros/i,/allawnos/i,/allawntech/i,/tplink/i], cat:'Device Telemetry', score:40, reason:'OEM Device Telemetry', color:'--yellow'},
+    {patterns: [/dyndns/i,/no-?ip/i,/dynamic.*dns/i,/freedns/i,/changeip/i,/dynu\./i], cat:'Dynamic DNS', score:50, reason:'Dynamic DNS — Potential C2 Infrastructure', color:'--orange'},
+    {patterns: [/drug/i,/pharma.*spam/i,/pill/i,/viagra/i,/cialis/i,/supplement.*spam/i], cat:'Drugs', score:35, reason:'Illicit Drug / Pharma Spam', color:'--purple'},
+    {patterns: [/torrent/i,/pirat/i,/warez/i,/crack/i,/keygen/i,/nulled/i,/1337x/i,/rarbg/i,/thepiratebay/i,/kickass/i,/limetorrent/i,/nyaa/i], cat:'Piracy', score:30, reason:'Piracy / Copyright Infringement', color:'--purple'},
+  ];
+
+  var hn = hostname.toLowerCase();
+  rules.forEach(function(r){
+    r.patterns.forEach(function(p){
+      if(p.test(hn) && categories.indexOf(r.cat) === -1){
+        categories.push(r.cat);
+        if(r.score > threatScore){ threatScore = r.score; blockReason = r.reason; }
+      }
+    });
+  });
+
+  if(categories.length === 0){
+    categories.push('DNS Blocklist');
+    threatScore = 50;
+    blockReason = 'Domain matched DNS-level blocklist rule';
+  }
+
+  if(threatScore >= 80){ threatLevel = 'CRITICAL'; threatColor = 'var(--red)'; }
+  else if(threatScore >= 55){ threatLevel = 'HIGH'; threatColor = 'var(--orange)'; }
+  else if(threatScore >= 30){ threatLevel = 'MEDIUM'; threatColor = 'var(--yellow)'; }
+  else{ threatLevel = 'LOW'; threatColor = 'var(--green)'; }
+
+  // --- Render ---
+
+  // Shield color
+  var shield = document.getElementById('shieldIcon');
+  shield.style.background = threatColor.replace(')', ',0.15)').replace('var(','rgba(').replace('--red','255,59,79').replace('--orange','255,140,66').replace('--yellow','255,209,102').replace('--green','6,214,160');
+  // Simpler approach:
+  shield.style.background = threatScore >= 80 ? 'var(--red-dim)' : threatScore >= 55 ? 'var(--orange-dim)' : threatScore >= 30 ? 'var(--yellow-dim)' : 'var(--green-dim)';
+  shield.style.color = threatScore >= 80 ? 'var(--red)' : threatScore >= 55 ? 'var(--orange)' : threatScore >= 30 ? 'var(--yellow)' : 'var(--green)';
+
+  // Status badge
+  var badge = document.getElementById('statusBadge');
+  badge.style.background = threatScore >= 80 ? 'var(--red-dim)' : threatScore >= 55 ? 'var(--orange-dim)' : threatScore >= 30 ? 'var(--yellow-dim)' : 'var(--green-dim)';
+  badge.style.color = threatScore >= 80 ? 'var(--red)' : threatScore >= 55 ? 'var(--orange)' : threatScore >= 30 ? 'var(--yellow)' : 'var(--green)';
+  document.getElementById('statusText').textContent = threatLevel + ' — CONNECTION BLOCKED';
+
+  // Domain
+  document.getElementById('blockedDomain').textContent = hostname;
+  var dc = document.getElementById('domainCard');
+  dc.style.setProperty('--card-accent', threatScore >= 80 ? 'var(--red)' : threatScore >= 55 ? 'var(--orange)' : threatScore >= 30 ? 'var(--yellow)' : 'var(--green)');
+  dc.querySelector('::before') ; // Can't style pseudo directly, use gradient on the element
+  // Set top border via a gradient on the card's ::before
+  var accentVar = threatScore >= 80 ? 'var(--red)' : threatScore >= 55 ? 'var(--orange)' : threatScore >= 30 ? 'var(--yellow)' : 'var(--green)';
+  var styleEl = document.createElement('style');
+  styleEl.textContent = '.domain-card::before{background:linear-gradient(90deg,' + accentVar + ',' + accentVar.replace(')',',0.2)').replace('var(','') + ' transparent);}';
+  // Simpler: just set a real accent line
+  styleEl.textContent = '#domainCard::before{background:' + accentVar + ';opacity:.6;}';
+  document.head.appendChild(styleEl);
+
+  // Threat chip
+  var chip = document.getElementById('threatChip');
+  chip.style.background = threatScore >= 80 ? 'var(--red-dim)' : threatScore >= 55 ? 'var(--orange-dim)' : threatScore >= 30 ? 'var(--yellow-dim)' : 'var(--green-dim)';
+  chip.style.color = threatScore >= 80 ? 'var(--red)' : threatScore >= 55 ? 'var(--orange)' : threatScore >= 30 ? 'var(--yellow)' : 'var(--green)';
+  document.getElementById('threatLabel').textContent = threatLevel + ' THREAT';
+
+  // Detail grid
+  var gridHtml = '';
+  var details = [
+    ['Protocol', protocol],
+    ['Port', port],
+    ['Path', path === '/' ? '/' : path],
+    ['Block Reason', blockReason],
+    ['Timestamp', formatTime(now)],
+    ['Event ID', generateId()]
+  ];
+  details.forEach(function(d){
+    gridHtml += '<div class="detail-item"><div class="label">' + d[0] + '</div><div class="value">' + escapeHtml(d[1]) + '</div></div>';
+  });
+  document.getElementById('detailGrid').innerHTML = gridHtml;
+
+  // Threat meter
+  document.getElementById('meterScore').textContent = threatScore + '/100';
+  document.getElementById('meterScore').style.color = accentVar;
+  var fill = document.getElementById('meterFill');
+  fill.style.background = 'linear-gradient(90deg,' + accentVar + ',' + accentVar + ')';
+  setTimeout(function(){ fill.style.width = threatScore + '%'; }, 100);
+
+  // Category tags
+  var tagsHtml = '';
+  categories.forEach(function(c){
+    var col = getCatColor(c);
+    tagsHtml += '<span class="tag" style="background:var(--' + col + '-dim);color:var(--' + col + ')">' + escapeHtml(c) + '</span>';
+  });
+  document.getElementById('categoryTags').innerHTML = tagsHtml;
+
+  // Request info
+  var reqRows = [
+    ['Hostname', hostname],
+    ['Protocol', protocol],
+    ['Port', port],
+    ['Path', path],
+    ['Method', 'GET'],
+    ['Referrer', document.referrer || 'Direct / None']
+  ];
+  document.getElementById('requestInfo').innerHTML = buildInfoRows(reqRows);
+
+  // Client info
+  var browser = detectBrowser(ua);
+  var os = detectOS(ua);
+  var clientRows = [
+    ['Browser', browser],
+    ['OS', os],
+    ['Language', navigator.language || 'Unknown'],
+    ['Screen', screen.width + '×' + screen.height],
+    ['Color Depth', screen.colorDepth + '-bit'],
+    ['Cookies', navigator.cookieEnabled ? 'Enabled' : 'Disabled']
+  ];
+  document.getElementById('clientInfo').innerHTML = buildInfoRows(clientRows);
+
+  // Timeline
+  var tsBase = now.getTime();
+  var tlItems = [
+    {time: tsBase - 12, label: 'DNS query sent for ' + hostname, color: 'blue', meta: 'Client → DNS Resolver'},
+    {time: tsBase - 8, label: 'Query received by AdGuard Home', color: 'blue', meta: 'DNS Resolver Processing'},
+    {time: tsBase - 5, label: 'Domain matched blocklist rule', color: 'orange', meta: 'Filter: ' + blockReason},
+    {time: tsBase - 3, label: 'Custom IP response returned (blocking_mode: custom_ip)', color: 'red', meta: 'Response: A → 10.0.0.116'},
+    {time: tsBase - 1, label: 'HTTP request redirected to Nginx Proxy Manager', color: 'purple', meta: protocol + ' → NPM Default Site'},
+    {time: tsBase, label: 'Block page rendered', color: 'green', meta: 'Status: Complete — Domain blocked'}
+  ];
+  var tlHtml = '';
+  tlItems.forEach(function(item){
+    tlHtml += '<div class="tl-item">' +
+      '<div class="tl-dot-col"><div class="tl-dot" style="border-color:var(--' + item.color + ')"></div></div>' +
+      '<div class="tl-content"><div class="tl-label">' + escapeHtml(item.label) + '</div>' +
+      '<div class="tl-meta">' + formatMs(item.time) + ' &middot; ' + escapeHtml(item.meta) + '</div></div></div>';
+  });
+  document.getElementById('timeline').innerHTML = tlHtml;
+
+  // Footer
+  document.getElementById('footerTime').textContent = now.toUTCString();
+  document.getElementById('footerId').textContent = 'Event ' + generateId();
+
+  // Live clock
+  function tickClock(){
+    var d = new Date();
+    var h = String(d.getHours()).padStart(2,'0');
+    var m = String(d.getMinutes()).padStart(2,'0');
+    var s = String(d.getSeconds()).padStart(2,'0');
+    document.getElementById('liveClock').textContent = h + ':' + m + ':' + s;
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // --- Helpers ---
+  function formatTime(d){
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' +
+           pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '.' +
+           String(d.getMilliseconds()).padStart(3,'0');
+  }
+  function formatMs(ts){
+    var d = new Date(ts);
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '.' + String(d.getMilliseconds()).padStart(3,'0');
+  }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function generateId(){
+    var chars = 'abcdef0123456789';
+    var id = '';
+    for(var i = 0; i < 8; i++) id += chars[Math.floor(Math.random()*chars.length)];
+    return id;
+  }
+  function escapeHtml(str){
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+  function buildInfoRows(rows){
+    var html = '';
+    rows.forEach(function(r){
+      html += '<div class="info-row"><span class="k">' + escapeHtml(r[0]) + '</span><span class="v">' + escapeHtml(r[1]) + '</span></div>';
+    });
+    return html;
+  }
+  function getCatColor(cat){
+    var map = {
+      'Advertising':'orange','Tracking':'yellow','Malware':'red','Adult Content':'purple',
+      'Gambling':'yellow','Fraud':'red','Social Tracking':'yellow','Cryptomining':'red',
+      'Spyware':'red','Push Spam':'orange','Annoyance':'orange','Device Telemetry':'yellow',
+      'Dynamic DNS':'orange','Drugs':'purple','Piracy':'purple','DNS Blocklist':'blue'
+    };
+    return map[cat] || 'blue';
+  }
+  function detectBrowser(ua){
+    if(/Edg\//i.test(ua)) return 'Microsoft Edge';
+    if(/OPR|Opera/i.test(ua)) return 'Opera';
+    if(/Brave/i.test(ua)) return 'Brave';
+    if(/Vivaldi/i.test(ua)) return 'Vivaldi';
+    if(/Firefox/i.test(ua)) return 'Mozilla Firefox';
+    if(/Safari/i.test(ua) && !/Chrome/i.test(ua)) return 'Apple Safari';
+    if(/Chrome/i.test(ua)) return 'Google Chrome';
+    return 'Unknown';
+  }
+  function detectOS(ua){
+    if(/Windows NT 10/i.test(ua)) return 'Windows 10/11';
+    if(/Windows/i.test(ua)) return 'Windows';
+    if(/Mac OS X/i.test(ua)) return 'macOS';
+    if(/Android/i.test(ua)) return 'Android';
+    if(/iPhone|iPad/i.test(ua)) return 'iOS';
+    if(/Linux/i.test(ua)) return 'Linux';
+    if(/CrOS/i.test(ua)) return 'ChromeOS';
+    return 'Unknown';
+  }
+})();
+</script>
+</body>
+</html>
