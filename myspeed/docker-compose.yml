@@ -1,0 +1,22 @@
+services:
+  myspeed:
+    image: germannewsmaker/myspeed:development
+    container_name: myspeed
+    ports:
+      - "5216:5216"
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/myspeed:/myspeed/data
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true

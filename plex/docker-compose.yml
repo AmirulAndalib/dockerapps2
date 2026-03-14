@@ -1,0 +1,28 @@
+services:
+  plex:
+    image: linuxserver/plex:latest
+    container_name: plex
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+      - VERSION=docker
+      - PLEX_CLAIM=REDACTED
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/plex:/config
+      - /home/raspberrypi/Downloads:/data
+      # Shared camera recordings volume (used by Home Assistant/Arlo and Plex)
+      - /home/raspberrypi/dockerapps/media/cameras:/cameras
+    ports:
+      - "32400:32400"      # Expose Plex web UI on port 32400
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    #extra_hosts:
+      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true

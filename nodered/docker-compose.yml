@@ -1,0 +1,23 @@
+services:
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/nodered:/data
+      # Optional: access shared camera recordings folder
+      - /home/raspberrypi/dockerapps/media/cameras:/cameras:ro
+    ports:
+      - "1880:1880"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    networks:
+      - nginx-network
+networks:
+  nginx-network:
+    external: true

@@ -1,0 +1,27 @@
+services:
+  nginx:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: nginx
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/nginx/data:/data
+      - /home/raspberrypi/dockerapps/configs/nginx/:/etc/letsencrypt
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    #extra_hosts:
+      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true

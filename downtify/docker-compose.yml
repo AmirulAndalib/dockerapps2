@@ -1,0 +1,26 @@
+services:
+  downtify:
+    container_name: downtify
+    image: ghcr.io/henriquesebastiao/downtify:latest
+    ports:
+      - '8002:8000' # Host port 8000 is taken by PyLoad, using 8002
+    volumes:
+      - /home/raspberrypi/Downloads:/downloads
+      - /home/raspberrypi/dockerapps/configs/downtify:/app/data # Placeholder for potential config/persistence
+    environment:
+      - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
+      - CLIENT_ID=your_spotify_client_id_here
+      - CLIENT_SECRET=your_spotify_client_secret_here
+      # - DOWNTIFY_PORT=8000 # Default inside container
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    networks:
+      - nginx-network
+
+networks:
+  nginx-network:
+    external: true

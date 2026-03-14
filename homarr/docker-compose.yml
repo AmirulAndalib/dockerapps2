@@ -1,0 +1,30 @@
+#---------------------------------------------------------------------#
+#     Homarr - A simple, yet powerful dashboard for your server.     #
+#---------------------------------------------------------------------#
+services:
+  homarr:
+    container_name: homarr
+    image: ghcr.io/homarr-labs/homarr:latest
+    volumes:
+      #- /home/raspberrypi/dockerapps/configs/homarr:/app/data/configs
+      #- /home/raspberrypi/dockerapps/configs/homarr:/app/public/icons
+      - /home/raspberrypi/dockerapps/configs/homarr:/appdata
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Pacific/Auckland
+      - SECRET_ENCRYPTION_KEY=REDACTED
+      - PUID=1000
+      - PGID=1000
+    ports:
+      - '7575:7575'
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    #extra_hosts:
+      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true

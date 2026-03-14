@@ -1,0 +1,22 @@
+services:
+  filebrowser:
+    image: gtstef/filebrowser:beta
+    container_name: filebrowser
+    ports:
+      - 6969:80
+    user: "1000:1000"
+    environment:
+      FILEBROWSER_CONFIG: "/home/filebrowser/data/config.yaml"
+      TZ: "Pacific/Auckland"
+    volumes:
+      - /:/data
+      - /home/raspberrypi/dockerapps/configs/filebrowser:/home/filebrowser/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./tmp:/home/filebrowser/tmp
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    networks:
+      - nginx-network
+    restart: unless-stopped

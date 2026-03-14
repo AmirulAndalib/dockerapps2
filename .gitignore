@@ -1,0 +1,16 @@
+# Configs are backed up to GitHub Releases, not git commits
+/configs/
+
+# Gemini
+.gemini/
+
+# GHA credentials
+gha-creds-*.json
+
+# Logs
+*.log
+/log.txt
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,24 @@
+services:
+  prowlarr:
+    image: linuxserver/prowlarr:nightly
+    container_name: prowlarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/prowlarr:/config
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - 9696:9696
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    #extra_hosts:
+      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true

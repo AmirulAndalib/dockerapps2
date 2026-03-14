@@ -1,0 +1,28 @@
+services:
+  dash:
+    image: mauricenino/dashdot:latest
+    container_name: dashdot
+    
+    privileged: true
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+      - DASHDOT_ENABLE_CPU_TEMPS=true
+      - DASHDOT_SHOW_HOST=true
+    ports:
+      - '3001:3001'
+    volumes:
+      - /:/mnt/host:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    #extra_hosts:
+      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+networks:
+  nginx-network:
+    external: true

@@ -1,0 +1,28 @@
+services:
+  crowdsec:
+    network_mode: "host"
+    image: crowdsecurity/crowdsec:latest
+    container_name: crowdsec
+    restart: unless-stopped
+    environment:
+      COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
+      BOUNCER_KEY_hostfirewall: "REDACTED"
+    ports:
+      - "127.0.0.1:8080:8080" 
+    # Add this block right here!
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      - /var/log/auth.log:/var/log/auth.log:ro
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    #networks:
+      #- nginx-network
+
+#networks:
+  #nginx-network:
+    #external: true
+  
