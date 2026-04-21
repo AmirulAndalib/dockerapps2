@@ -66,6 +66,28 @@ services:
       - /home/raspberrypi/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
       - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik
 
+  # --- CROWDSEC (The Brain) ---
+  crowdsec:
+    image: crowdsecurity/crowdsec:latest
+    container_name: crowdsec
+    restart: unless-stopped
+    environment:
+      GID: "1000"
+      COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
+    ports:
+      - "8080:8080"
+    volumes:
+      - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      - /var/log/auth.log:/var/log/auth.log:ro
+      - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    networks:
+      - nginx-network
 
 networks:
   nginx-network:
