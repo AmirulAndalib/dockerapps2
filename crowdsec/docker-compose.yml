@@ -8,7 +8,7 @@ services:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
       BOUNCER_KEY_hostfirewall: "${CROWDSEC_BOUNCER_KEY}"
     ports:
-      - "127.0.0.1:8080:8080" 
+      - "8080:8080"
     # Add this block right here!
     dns:
       - 1.1.1.1
