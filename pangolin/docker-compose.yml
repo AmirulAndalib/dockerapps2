@@ -75,7 +75,7 @@ services:
       GID: "1000"
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
       - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
