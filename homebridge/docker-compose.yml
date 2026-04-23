@@ -1,0 +1,15 @@
+services:
+  homebridge:
+    image: homebridge/homebridge:latest
+    container_name: homebridge
+    network_mode: host
+    privileged: true          # Required for direct Bluetooth/Hardware access
+    environment:
+      - TZ=Pacific/Auckland   # Replace with your local timezone
+      - PUID=1000             # Run as your current user ID
+      - PGID=1000             # Run as your current group ID
+      - HOMEBRIDGE_CONFIG_UI=1
+      - HOMEBRIDGE_CONFIG_UI_PORT=8581
+    volumes:
+      - ./home/raspberrypi/dockerapps/configs/homebridge:/homebridge
+      - /run/dbus:/run/dbus:ro # Required for Bluetooth and mDNS stability
