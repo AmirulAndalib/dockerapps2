@@ -12,4 +12,17 @@ services:
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
     volumes:
       - ./home/raspberrypi/dockerapps/configs/homebridge:/homebridge
-      - /run/dbus:/run/dbus:ro # Required for Bluetooth and mDNS stability
+      #- /run/dbus:/run/dbus:ro # Required for Bluetooth and mDNS stability
+    networks:
+      home_network:
+        ipv4_address: 192.168.8.249    # Dedicated Homebridge IP
+
+networks:
+  home_network:
+    driver: macvlan
+    driver_opts:
+      parent: eth0                    # Confirmed from your ip route command
+    ipam:
+      config:
+        - subnet: 192.168.8.0/24
+          gateway: 192.168.8.1   # MT6000 default gateway
