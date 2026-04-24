@@ -13,7 +13,6 @@ services:
       - /home/raspberrypi/Downloads/books:/books
     ports:
       - 8083:8083
-    restart: unless-stopped
     dns:
       - 1.1.1.1
       - 8.8.8.8

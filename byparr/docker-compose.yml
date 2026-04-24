@@ -2,7 +2,6 @@ services:
   byparr:
     image: ghcr.io/thephaseless/byparr:main
     container_name: byparr
-    restart: unless-stopped
     ports:
       - "8191:8191"  # API port for Byparr
     environment:

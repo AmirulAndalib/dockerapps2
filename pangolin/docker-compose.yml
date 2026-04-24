@@ -3,7 +3,7 @@ services:
   pangolin:
     image: fosrl/pangolin:latest
     container_name: pangolin
-    restart: unless-stopped
+
     volumes:
       - /home/raspberrypi/dockerapps/configs/pangolin/config:/app/config
     healthcheck:
@@ -23,7 +23,7 @@ services:
   gerbil:
     image: fosrl/gerbil:latest
     container_name: gerbil
-    restart: unless-stopped
+
     depends_on:
       pangolin:
         condition: service_healthy
@@ -52,7 +52,7 @@ services:
   traefik:
     image: traefik:latest
     container_name: traefik
-    restart: unless-stopped
+
     network_mode: service:gerbil
     depends_on:
       pangolin:
@@ -70,7 +70,7 @@ services:
   crowdsec:
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
-    restart: unless-stopped
+
     environment:
       GID: "1000"
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"

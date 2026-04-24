@@ -3,7 +3,6 @@ services:
     container_name: homeassistant
     image: ghcr.io/home-assistant/home-assistant:stable
     network_mode: host
-    restart: unless-stopped
     environment:
       - TZ=Pacific/Auckland
     volumes:

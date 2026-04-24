@@ -2,7 +2,6 @@ services:
   cobalt-api:
     image: ghcr.io/imputnet/cobalt:latest
     container_name: cobalt-api
-    restart: unless-stopped
     init: true
     read_only: true
     environment:
@@ -20,7 +19,6 @@ services:
   cobalt-web:
     image: ghcr.io/imputnet/cobalt-web:latest
     container_name: cobalt-web
-    restart: unless-stopped
     init: true
     read_only: true
     environment:

@@ -19,4 +19,4 @@ services:
       - 9.9.9.9
     networks:
       - nginx-network
-    restart: unless-stopped
+

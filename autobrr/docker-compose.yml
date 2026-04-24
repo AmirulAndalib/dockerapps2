@@ -2,7 +2,6 @@ services:
   autobrr:
     image: ghcr.io/autobrr/autobrr:latest
     container_name: autobrr
-    restart: unless-stopped
     user: 1000:1000
     environment:
       - PUID=1000

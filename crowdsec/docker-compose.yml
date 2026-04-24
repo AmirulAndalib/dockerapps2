@@ -3,7 +3,6 @@ services:
     network_mode: "host"
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
-    restart: unless-stopped
     environment:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
       BOUNCER_KEY_hostfirewall: "${CROWDSEC_BOUNCER_KEY}"
@@ -25,4 +24,3 @@ services:
 #networks:
   #nginx-network:
     #external: true
-  

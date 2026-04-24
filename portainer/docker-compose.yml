@@ -2,7 +2,7 @@ services:
   portainer:
     image: portainer/portainer-ee:latest
     container_name: portainer
-    restart: unless-stopped
+
     ports:
       - "8787:8000"
       - "9443:9443"
