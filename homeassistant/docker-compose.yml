@@ -3,12 +3,17 @@ services:
     container_name: homeassistant
     image: ghcr.io/home-assistant/home-assistant:stable
     network_mode: host
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     environment:
       - TZ=Pacific/Auckland
     volumes:
       - /home/raspberrypi/dockerapps/configs/homeassistant:/config
       - /home/raspberrypi/dockerapps/media/cameras:/media/cameras
-
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
   # Run this once to install HACS into /config/custom_components
   hacs-init:
     image: ghcr.io/home-assistant/home-assistant:stable
