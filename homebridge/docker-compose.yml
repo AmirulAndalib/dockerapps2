@@ -4,16 +4,12 @@ services:
     container_name: homebridge
     network_mode: host
     privileged: true
-    security_opt:
-      - apparmor:unconfined
     environment:
       - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
-      - HOMEBRIDGE_AVAHI=0        # <--- ADD THIS to stop the loop
     volumes:
       - /home/raspberrypi/dockerapps/configs/homebridge:/homebridge
-      - /run/dbus:/run/dbus:ro
-      - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket
+      # REMOVED /run/dbus and /var/run/avahi to stop the conflict
