@@ -2,8 +2,8 @@ services:
   homebridge:
     image: homebridge/homebridge:latest
     container_name: homebridge
+    network_mode: host       # No MacVLAN needed
     privileged: true
-    # Add this to allow the container to talk to the host's D-Bus/Avahi
     security_opt:
       - apparmor:unconfined
     environment:
@@ -15,18 +15,4 @@ services:
     volumes:
       - /home/raspberrypi/dockerapps/configs/homebridge:/homebridge
       - /run/dbus:/run/dbus:ro
-      # Add this to use the host's Avahi daemon
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket
-    networks:
-      home_network:
-        ipv4_address: 192.168.8.249
-
-networks:
-  home_network:
-    driver: macvlan
-    driver_opts:
-      parent: eth0
-    ipam:
-      config:
-        - subnet: 192.168.8.0/24
-          gateway: 192.168.8.1
