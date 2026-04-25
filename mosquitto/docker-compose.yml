@@ -8,7 +8,7 @@ services:
       - TZ=Pacific/Auckland
     volumes:
       - /home/raspberrypi/dockerapps/configs/mosquitto:/mosquitto
-      - /home/raspberrypi/dockerapps/configs/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - /home/raspberrypi/dockerapps/configs/mosquitto/config:/mosquitto/config
       - /home/raspberrypi/dockerapps/configs/mosquitto/data:/mosquitto/data
       - /home/raspberrypi/dockerapps/configs/mosquitto/log:/mosquitto/log
     ports:
