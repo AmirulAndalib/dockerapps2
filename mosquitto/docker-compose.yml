@@ -1,6 +1,6 @@
 services:
   mosquitto:
-    image: eclipse-mosquitto:2
+    image: eclipse-mosquitto:latest
     container_name: mosquitto
     environment:
       - PUID=1000
@@ -13,7 +13,7 @@ services:
       - /home/raspberrypi/dockerapps/configs/mosquitto/log:/mosquitto/log
     ports:
       - "1883:1883"
-      - "9001:9001" # websocket (optional)
+      - "9033:9001" # websocket (optional)
     dns:
       - 1.1.1.1
       - 8.8.8.8
