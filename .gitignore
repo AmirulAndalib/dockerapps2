@@ -14,3 +14,4 @@ gha-creds-*.json
 # Temporary files
 *.tmp
 *.bak
+.env

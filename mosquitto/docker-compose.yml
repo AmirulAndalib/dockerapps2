@@ -7,10 +7,10 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/raspberrypi/dockerapps/configs/mosquitto:/mosquitto
-      - /home/raspberrypi/dockerapps/configs/mosquitto/config:/mosquitto/config
-      - /home/raspberrypi/dockerapps/configs/mosquitto/data:/mosquitto/data
-      - /home/raspberrypi/dockerapps/configs/mosquitto/log:/mosquitto/log
+      - /home/amirulandalib/dockerapps/configs/mosquitto:/mosquitto
+      - /home/amirulandalib/dockerapps/configs/mosquitto/config:/mosquitto/config
+      - /home/amirulandalib/dockerapps/configs/mosquitto/data:/mosquitto/data
+      - /home/amirulandalib/dockerapps/configs/mosquitto/log:/mosquitto/log
     ports:
       - "1883:1883"
       - "9033:9001" # websocket (optional)

@@ -7,9 +7,9 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/raspberrypi/dockerapps/configs/pyload:/config
-      - /home/raspberrypi/Downloads/pyload:/downloads
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/pyload:/config
+      - /home/amirulandalib/Downloads/pyload:/downloads
+      #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 8000:8000
       #- 9666:9666 #optional

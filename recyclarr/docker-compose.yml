@@ -4,8 +4,8 @@ services:
     container_name: recyclarr
     user: 1000:1000
     volumes:
-      - /home/raspberrypi/dockerapps/configs/recyclarr:/config
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/recyclarr:/config
+      #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland
       - PUID=1000

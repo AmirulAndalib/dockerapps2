@@ -9,10 +9,10 @@ services:
       - VERSION=docker
       - PLEX_CLAIM=claim-5RuW2Byoc-CmzjzxgMLv
     volumes:
-      - /home/raspberrypi/dockerapps/configs/plex:/config
-      - /home/raspberrypi/Downloads:/data
+      - /home/amirulandalib/dockerapps/configs/plex:/config
+      - /home/amirulandalib/Downloads:/data
       # Shared camera recordings volume (used by Home Assistant/Arlo and Plex)
-      - /home/raspberrypi/dockerapps/media/cameras:/cameras
+      - /home/amirulandalib/dockerapps/media/cameras:/cameras
     ports:
       - "32400:32400"      # Expose Plex web UI on port 32400
     networks:

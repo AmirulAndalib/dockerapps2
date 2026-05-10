@@ -14,8 +14,8 @@ services:
       - PGID=1000
       - XDG_CONFIG_HOME=/cfg
     volumes:
-      - /home/raspberrypi/dockerapps/configs/copyparty:/cfg
-      - /home/raspberrypi/Downloads:/w
+      - /home/amirulandalib/dockerapps/configs/copyparty:/cfg
+      - /home/amirulandalib/Downloads:/w
     networks:
       - nginx-network
     command: [

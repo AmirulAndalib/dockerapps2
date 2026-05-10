@@ -11,5 +11,5 @@ services:
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
     volumes:
-      - /home/raspberrypi/dockerapps/configs/homebridge:/homebridge
+      - /home/amirulandalib/dockerapps/configs/homebridge:/homebridge
       # REMOVED /run/dbus and /var/run/avahi to stop the conflict

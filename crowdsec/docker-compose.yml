@@ -13,10 +13,10 @@ services:
       - 1.1.1.1
       - 8.8.8.8
     volumes:
-      - /home/raspberrypi/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
-      - /home/raspberrypi/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      - /home/amirulandalib/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/amirulandalib/dockerapps/configs/crowdsec/config:/etc/crowdsec
       - /var/log/auth.log:/var/log/auth.log:ro
-      - /home/raspberrypi/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /home/amirulandalib/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
     #networks:
       #- nginx-network

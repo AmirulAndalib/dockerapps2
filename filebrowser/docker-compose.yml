@@ -10,8 +10,8 @@ services:
       TZ: "Pacific/Auckland"
     volumes:
       - /:/data
-      - /home/raspberrypi/dockerapps/configs/filebrowser:/home/filebrowser/data
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/filebrowser:/home/filebrowser/data
+      #- /var/run/docker.sock:/var/run/docker.sock
       - ./tmp:/home/filebrowser/tmp
     dns:
       - 1.1.1.1

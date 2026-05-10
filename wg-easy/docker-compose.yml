@@ -16,7 +16,7 @@ services:
       - WG_PERSISTENT_KEEPALIVE=25
       - INSECURE=true # Allowing HTTP since it's behind Nginx Proxy Manager
     volumes:
-      - /home/raspberrypi/dockerapps/configs/wg-easy:/etc/wireguard
+      - /home/amirulandalib/dockerapps/configs/wg-easy:/etc/wireguard
     ports:
       - "51821:51821/udp"
       - "51822:51821/tcp" # Web UI port, mapped to 51822 to avoid conflict if needed, internal is 51821

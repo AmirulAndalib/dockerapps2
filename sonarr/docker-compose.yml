@@ -7,10 +7,10 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/raspberrypi/dockerapps/configs/sonarr:/config
-      - /home/raspberrypi/Downloads:/data 
-      #- /home/raspberrypi/Downloads/qbittorrent/sonarr:/downloads #optional
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/sonarr:/config
+      - /home/amirulandalib/Downloads:/data 
+      #- /home/amirulandalib/Downloads/qbittorrent/sonarr:/downloads #optional
+      #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 8989:8989
     networks:

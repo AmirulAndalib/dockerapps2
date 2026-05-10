@@ -9,8 +9,8 @@ services:
       - AUTO_UPDATE=false #optional
       - RUN_OPTS= #optional
     volumes:
-      - /home/raspberrypi/dockerapps/configs/jackett/data:/config
-      - /home/raspberrypi/dockerapps/configs/downloads:/downloads
+      - /home/amirulandalib/dockerapps/configs/jackett/data:/config
+      - /home/amirulandalib/dockerapps/configs/downloads:/downloads
     ports:
       - 9117:9117
     networks:

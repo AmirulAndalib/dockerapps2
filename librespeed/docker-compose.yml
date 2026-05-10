@@ -16,7 +16,7 @@ services:
       #- DB_PORT=DB_PORT #optional
       #- IPINFO_APIKEY=ACCESS_TOKEN #optional
     volumes:
-      - /home/raspberrypi/dockerapps/configs/librespeed/config:/config
+      - /home/amirulandalib/dockerapps/configs/librespeed/config:/config
     ports:
       - 5757:80
     networks:

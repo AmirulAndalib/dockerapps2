@@ -7,8 +7,8 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/raspberrypi/dockerapps/configs/overseerr:/config
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/overseerr:/config
+      #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 5055:5055
     dns:

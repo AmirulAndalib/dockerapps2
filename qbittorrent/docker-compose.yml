@@ -9,9 +9,9 @@ services:
       - WEBUI_PORT=8080
       - TORRENTING_PORT=6881
     volumes:
-      - /home/raspberrypi/dockerapps/configs/qbittorrent/appdata:/config
-      - /home/raspberrypi/Downloads:/data #optional
-      - /home/raspberrypi/VueTorrent:/VueTorrent #optional
+      - /home/amirulandalib/dockerapps/configs/qbittorrent/appdata:/config
+      - /home/amirulandalib/Downloads:/data #optional
+      - /home/amirulandalib/VueTorrent:/VueTorrent #optional
     ports:
       - 8082:8080
       - 6881:6881

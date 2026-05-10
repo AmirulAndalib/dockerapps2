@@ -12,7 +12,7 @@ services:
       - TZ=Pacific/Auckland
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /home/raspberrypi/dockerapps/configs/portainer/data:/data
+      - /home/amirulandalib/dockerapps/configs/portainer/data:/data
     networks:
       - nginx-network
     dns:

@@ -3,9 +3,9 @@ services:
     container_name: authelia
     image: authelia/authelia:latest
     volumes:
-      - /home/raspberrypi/dockerapps/configs/authelia:/config
-      - /home/raspberrypi/dockerapps/configs/authelia:/secrets:ro # Example for including secrets
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/authelia:/config
+      - /home/amirulandalib/dockerapps/configs/authelia:/secrets:ro # Example for including secrets
+      #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Pacific/Auckland
       PUID: "1000"

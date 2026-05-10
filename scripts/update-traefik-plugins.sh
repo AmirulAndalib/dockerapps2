@@ -19,8 +19,8 @@
 set -euo pipefail
 
 # ── Config ────────────────────────────────────────────────────────────────────
-CONFIG_FILE="/home/raspberrypi/dockerapps/configs/pangolin/config/traefik/traefik_config.yml"
-COMPOSE_DIR="/home/raspberrypi/dockerapps/pangolin"
+CONFIG_FILE="/home/amirulandalib/dockerapps/configs/pangolin/config/traefik/traefik_config.yml"
+COMPOSE_DIR="/home/amirulandalib/dockerapps/pangolin"
 LOG_FILE="/var/log/traefik-plugin-updates.log"
 LOCK_FILE="/tmp/traefik-plugin-update.lock"
 BACKUP_KEEP=10

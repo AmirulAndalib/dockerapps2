@@ -7,10 +7,10 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/raspberrypi/dockerapps/configs/radarr:/config
-      - /home/raspberrypi/Downloads:/data #optional
-      #- /home/raspberrypi/Downloads/qbittorrent/radarr:/downloads #optional
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/radarr:/config
+      - /home/amirulandalib/Downloads:/data #optional
+      #- /home/amirulandalib/Downloads/qbittorrent/radarr:/downloads #optional
+      #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 7878:7878
     networks:

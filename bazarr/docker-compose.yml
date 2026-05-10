@@ -7,10 +7,10 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/raspberrypi/dockerapps/configs/bazarr:/config
-      - /home/raspberrypi/Downloads/media/movies:/movies #optional
-      - /home/raspberrypi/Downloads/media/tv:/tv #optional
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/bazarr:/config
+      - /home/amirulandalib/Downloads/media/movies:/movies #optional
+      - /home/amirulandalib/Downloads/media/tv:/tv #optional
+      #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 6767:6767
     networks:

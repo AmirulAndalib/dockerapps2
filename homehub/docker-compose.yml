@@ -11,12 +11,12 @@ services:
       - FLASK_ENV=production
       - SECRET_KEY=ChangeMeToSomethingRandomAndSecure # Placeholder
     volumes:
-      - /home/raspberrypi/Downloads/homehub/uploads:/app/uploads
-      - /home/raspberrypi/Downloads/homehub/media:/app/media
-      - /home/raspberrypi/Downloads/homehub/pdfs:/app/pdfs
-      - /home/raspberrypi/Downloads/homehub/data:/app/data
-      - /home/raspberrypi/dockerapps/configs/homehub/config.yml:/app/config.yml:ro
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/Downloads/homehub/uploads:/app/uploads
+      - /home/amirulandalib/Downloads/homehub/media:/app/media
+      - /home/amirulandalib/Downloads/homehub/pdfs:/app/pdfs
+      - /home/amirulandalib/Downloads/homehub/data:/app/data
+      - /home/amirulandalib/dockerapps/configs/homehub/config.yml:/app/config.yml:ro
+      #- /var/run/docker.sock:/var/run/docker.sock
     dns:
       - 1.1.1.1
       - 8.8.8.8

@@ -7,9 +7,9 @@ services:
       - '81:81'
       - '443:443'
     volumes:
-      - /home/raspberrypi/dockerapps/configs/nginx/data:/data
-      - /home/raspberrypi/dockerapps/configs/nginx/:/etc/letsencrypt
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/amirulandalib/dockerapps/configs/nginx/data:/data
+      - /home/amirulandalib/dockerapps/configs/nginx/:/etc/letsencrypt
+      #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland
       - PUID=1000

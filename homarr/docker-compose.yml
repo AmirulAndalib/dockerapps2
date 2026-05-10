@@ -6,10 +6,10 @@ services:
     container_name: homarr
     image: ghcr.io/homarr-labs/homarr:latest
     volumes:
-      #- /home/raspberrypi/dockerapps/configs/homarr:/app/data/configs
-      #- /home/raspberrypi/dockerapps/configs/homarr:/app/public/icons
-      - /home/raspberrypi/dockerapps/configs/homarr:/appdata
-      - /var/run/docker.sock:/var/run/docker.sock
+      #- /home/amirulandalib/dockerapps/configs/homarr:/app/data/configs
+      #- /home/amirulandalib/dockerapps/configs/homarr:/app/public/icons
+      - /home/amirulandalib/dockerapps/configs/homarr:/appdata
+      #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland
       - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY}

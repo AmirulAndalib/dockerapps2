@@ -15,7 +15,7 @@ services:
       - AUTO_DELETE_EVERY_N_HOURS=24
       - MAX_CONVERT_PROCESS=4
     volumes:
-      - /home/raspberrypi/Downloads:/app/data
+      - /home/amirulandalib/Downloads:/app/data
     dns:
       - 1.1.1.1
       - 8.8.8.8
