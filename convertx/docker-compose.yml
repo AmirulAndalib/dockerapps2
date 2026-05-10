@@ -21,7 +21,8 @@ services:
     devices:
       - /dev/dri:/dev/dri # Passes Intel GPU to the container
     group_add:
-      - "990"
+      - "44"   # video group (card0 access)
+      - "990"  # render group (renderD128 — VAAPI)
     dns:
       - 1.1.1.1
       - 8.8.8.8
