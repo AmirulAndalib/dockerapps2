@@ -15,6 +15,11 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
       - /var/run/docker.sock:/var/run/docker.sock
+    devices:
+      - /dev/dri:/dev/dri # Passes Intel GPU to the container
+    group_add:
+      - "44"   # video group (card0 access)
+      - "990"  # render group (renderD128 — VAAPI)
   # Run this once to install HACS into /config/custom_components
   hacs-init:
     image: ghcr.io/home-assistant/home-assistant:stable
