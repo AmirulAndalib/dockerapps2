@@ -8,6 +8,12 @@ services:
       - TZ=Pacific/Auckland
       - VERSION=docker
       - PLEX_CLAIM=claim-5RuW2Byoc-CmzjzxgMLv
+      - LIBVA_DRIVER_NAME=iHD
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"   # video group (card0 access)
+      - "990"  # render group (renderD128 — VAAPI/QSV)
     volumes:
       - /home/amirulandalib/dockerapps/configs/plex:/config
       - /home/amirulandalib/Downloads:/data
