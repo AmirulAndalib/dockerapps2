@@ -15,9 +15,15 @@ services:
       - STATE_DIR=/downloads/.metube
       - URL_PREFIX=/metube
       - DELETE_FILE_ON_TRASHCAN=true
-      - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt"} # Use cookies if present
+      - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt","postprocessor_args":{"ffmpeg":["-hwaccel","vaapi","-hwaccel_device","/dev/dri/renderD128","-hwaccel_output_format","vaapi"]}} # Use cookies + Intel GPU for ffmpeg post-processing
+      - LIBVA_DRIVER_NAME=iHD
       - CUSTOM_DIRS=true
       - CREATE_CUSTOM_DIRS=true
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"   # video group
+      - "990"  # render group (renderD128 — VAAPI)
     dns:
       - 1.1.1.1
       - 8.8.8.8
