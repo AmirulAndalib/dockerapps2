@@ -14,8 +14,14 @@ services:
       - ALLOW_UNAUTHENTICATED=false
       - AUTO_DELETE_EVERY_N_HOURS=24
       - MAX_CONVERT_PROCESS=4
+      - FFMPEG_ARGS=-vaapi_device /dev/dri/renderD128 -hwaccel vaapi -hwaccel_output_format vaapi
+      - LIBVA_DRIVER_NAME=iHD
     volumes:
       - /home/amirulandalib/Downloads:/app/data
+    devices:
+      - /dev/dri:/dev/dri # Passes Intel GPU to the container
+    group_add:
+      - "990"
     dns:
       - 1.1.1.1
       - 8.8.8.8
