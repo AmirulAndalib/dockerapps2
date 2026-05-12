@@ -9,7 +9,7 @@ services:
       FILEBROWSER_CONFIG: "/home/filebrowser/data/config.yaml"
       TZ: "Pacific/Auckland"
     volumes:
-      - /home/amirulandalib/Downloads:/data
+      - /:/data
       - /home/amirulandalib/dockerapps/configs/filebrowser:/home/filebrowser/data
       #- /var/run/docker.sock:/var/run/docker.sock
       - ./tmp:/home/filebrowser/tmp
@@ -20,7 +20,3 @@ services:
     networks:
       - nginx-network
 
-# Add these lines at the very bottom of your file:
-networks:
-  nginx-network:
-    external: true
