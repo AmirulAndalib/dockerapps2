@@ -6,6 +6,7 @@ services:
     container_name: homarr
     image: ghcr.io/homarr-labs/homarr:latest
     user: root  # This overrides PUID/PGID for the socket access
+    privileged: true  # Add this line
     volumes:
       #- /home/amirulandalib/dockerapps/configs/homarr:/app/data/configs
       #- /home/amirulandalib/dockerapps/configs/homarr:/app/public/icons
@@ -14,8 +15,6 @@ services:
     environment:
       - TZ=Pacific/Auckland
       - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY}
-      - PUID=1000
-      - PGID=1000
     ports:
       - '7575:7575'
     networks:
