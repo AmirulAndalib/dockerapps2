@@ -3,7 +3,7 @@ services:
     image: ghcr.io/c4illin/convertx:latest
     container_name: convertx
     ports:
-      - "3030:3000"
+      - "3031:3000"
     environment:
       - TZ=Pacific/Auckland
       - PUID=1000
