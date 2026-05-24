@@ -16,4 +16,4 @@ gha-creds-*.json
 *.bak
 .env
 *.env
-/pangolin/.env
+pangolin/.env
