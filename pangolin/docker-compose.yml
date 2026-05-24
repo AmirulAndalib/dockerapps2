@@ -16,6 +16,8 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - nginx-network
 
@@ -41,6 +43,8 @@ services:
       - 21820:21820/udp
       - 443:443
       - 80:80
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     dns:
       - 1.1.1.1
       - 8.8.8.8
@@ -65,6 +69,8 @@ services:
       - /home/amirulandalib/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
       - /home/amirulandalib/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
       - /home/amirulandalib/dockerapps/configs/pangolin/config/logs:/var/log/traefik
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   # --- CROWDSEC (The Brain) ---
   crowdsec:
