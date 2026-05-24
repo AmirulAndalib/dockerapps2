@@ -1,0 +1,73 @@
+name: nextcloud
+
+services:
+  nextcloud-aio-mastercontainer:
+    image: ghcr.io/nextcloud-releases/all-in-one:latest
+    container_name: nextcloud-aio-mastercontainer
+    init: true
+
+    volumes:
+      # REQUIRED by Nextcloud AIO.
+      # Do not replace this with a host bind mount.
+      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config
+
+      # REQUIRED because AIO manages the real Nextcloud containers itself.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    # Intel i5-1135G7 / Iris Xe hardware acceleration.
+    # Your host has /dev/dri/renderD128, so this is valid.
+    devices:
+      - /dev/dri:/dev/dri
+
+    ports:
+      # AIO admin interface.
+      # Open as https://SERVER-IP:8085
+      - "8085:8080"
+
+    environment:
+      TZ: Pacific/Auckland
+
+      # Pangolin / secure tunnel mode.
+      # Pangolin should point to http://YOUR_LENOVO_LAN_IP:11000
+      APACHE_PORT: 11000
+      APACHE_IP_BINDING: 0.0.0.0
+
+      # Tunnel setups like Pangolin often need this.
+      SKIP_DOMAIN_VALIDATION: "true"
+
+      # Main internal Nextcloud data directory.
+      # DO NOT CHANGE AFTER FIRST INSTALL.
+      NEXTCLOUD_DATADIR: /home/amirulandalib/dockerapps/configs/nextcloud/data
+
+      # Allow Nextcloud to access both:
+      # /home/amirulandalib/Downloads
+      # /home/amirulandalib/disk2
+      #
+      # Later add those exact paths in Nextcloud External Storage.
+      NEXTCLOUD_MOUNT: /home/amirulandalib
+
+      # Upload/performance tuning.
+      NEXTCLOUD_UPLOAD_LIMIT: 100G
+      NEXTCLOUD_MAX_TIME: 3600
+      NEXTCLOUD_MEMORY_LIMIT: 4096M
+
+      # Useful first-run apps.
+      NEXTCLOUD_STARTUP_APPS: "calendar contacts notes tasks deck twofactor_totp"
+
+      # BorgBackup retention policy.
+      BORG_RETENTION_POLICY: "--keep-within=7d --keep-weekly=4 --keep-monthly=6"
+
+      # Keep backup section visible.
+      AIO_DISABLE_BACKUP_SECTION: "false"
+
+      # Cleaner logs.
+      AIO_LOG_LEVEL: warn
+
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+
+volumes:
+  nextcloud_aio_mastercontainer:
+    name: nextcloud_aio_mastercontainer
