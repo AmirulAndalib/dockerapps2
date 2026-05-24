@@ -9,7 +9,7 @@ services:
       FILEBROWSER_CONFIG: "/home/filebrowser/data/config.yaml"
       TZ: "Pacific/Auckland"
     volumes:
-      - /:/data
+      - /home/amirulandalib/Downloads:/data
       - /home/amirulandalib/dockerapps/configs/filebrowser:/home/filebrowser/data
       #- /var/run/docker.sock:/var/run/docker.sock
       - ./tmp:/home/filebrowser/tmp
