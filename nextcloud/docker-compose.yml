@@ -64,11 +64,20 @@ services:
       # Cleaner logs.
       AIO_LOG_LEVEL: warn
 
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
 
+    networks:
+      - nginx-network
+
 volumes:
   nextcloud_aio_mastercontainer:
     name: nextcloud_aio_mastercontainer
+
+networks:
+  nginx-network:
+    external: true
+
