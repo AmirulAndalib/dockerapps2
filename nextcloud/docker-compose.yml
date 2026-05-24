@@ -30,6 +30,7 @@ services:
       # Pangolin / secure tunnel mode.
       # Pangolin should point to http://YOUR_LENOVO_LAN_IP:11000
       APACHE_PORT: 11000
+      APACHE_ADDITIONAL_NETWORK: nginx-network
       APACHE_IP_BINDING: 0.0.0.0
 
       # Tunnel setups like Pangolin often need this.
