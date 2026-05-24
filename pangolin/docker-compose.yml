@@ -16,8 +16,6 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     networks:
       - nginx-network
 
@@ -69,8 +67,6 @@ services:
       - /home/amirulandalib/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
       - /home/amirulandalib/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
       - /home/amirulandalib/dockerapps/configs/pangolin/config/logs:/var/log/traefik
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
 
   # --- CROWDSEC (The Brain) ---
   crowdsec:
