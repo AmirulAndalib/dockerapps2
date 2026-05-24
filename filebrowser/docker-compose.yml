@@ -20,3 +20,7 @@ services:
     networks:
       - nginx-network
 
+# Add these lines at the very bottom of your file:
+networks:
+  nginx-network:
+    external: true
