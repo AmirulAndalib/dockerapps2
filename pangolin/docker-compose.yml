@@ -1,5 +1,4 @@
 services:
-  # --- PANGOLIN ---
   pangolin:
     image: fosrl/pangolin:latest
     container_name: pangolin
@@ -24,7 +23,6 @@ services:
       nginx-network:
         ipv4_address: 172.18.0.5
 
-  # --- GERBIL ---
   gerbil:
     image: fosrl/gerbil:latest
     container_name: gerbil
@@ -64,7 +62,6 @@ services:
       nginx-network:
         ipv4_address: 172.18.0.7
 
-  # --- TRAEFIK ---
   traefik:
     image: traefik:latest
     container_name: traefik
@@ -95,7 +92,6 @@ services:
         max-size: "20m"
         max-file: "5"
 
-  # --- CROWDSEC SECURITY ENGINE / LAPI ---
   crowdsec:
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
@@ -150,9 +146,6 @@ services:
         max-size: "50m"
         max-file: "5"
 
-  # --- CROWDSEC BLOCKLIST IMPORTER ---
-  # Imports public threat-intel feeds into CrowdSec LAPI decisions.
-  # Uses machine credentials for writing decisions and bouncer key for reading existing decisions.
   blocklist-import:
     image: ghcr.io/wolffcatskyy/crowdsec-blocklist-import:latest
     container_name: crowdsec-blocklist-import
@@ -163,28 +156,20 @@ services:
         condition: service_healthy
 
     environment:
-      # CrowdSec LAPI
       CROWDSEC_LAPI_URL: "http://crowdsec:8080"
-
-      # Secrets via files
       CROWDSEC_LAPI_KEY_FILE: "/run/secrets/blocklist_lapi_key"
       CROWDSEC_MACHINE_ID: "blocklist-import-homelab"
       CROWDSEC_MACHINE_PASSWORD_FILE: "/run/secrets/blocklist_machine_password"
 
-      # Import behaviour
       DECISION_TYPE: "ban"
       DECISION_DURATION: "24h"
       BATCH_SIZE: "1000"
       LOG_LEVEL: "INFO"
 
-      # Daemon mode: run every hour.
       INTERVAL: "3600"
       RUN_ON_START: "true"
-
-      # Saves CrowdSec alert quota by batching imported IPs.
       CONSOLIDATE_ALERTS: "true"
 
-      # Safety: protect private/local ranges from imported bans.
       ALLOWLIST: >-
         127.0.0.1/32,
         ::1/128,
@@ -192,39 +177,33 @@ services:
         172.16.0.0/12,
         192.168.0.0/16,
         100.64.0.0/10,
-        100.90.128.0/24
+        100.90.128.0/24,
+        203.0.113.10/32
 
-      # Useful for CI/CD and GitHub-hosted services.
       ALLOWLIST_GITHUB: "true"
 
-      # Threat feed toggles.
-      # Most feeds are enabled by default by the image; these make intent explicit.
       ENABLE_IPSUM: "true"
       ENABLE_SPAMHAUS: "true"
       ENABLE_ABUSE_IPDB: "true"
-
-      # Full aggressive mode:
-      # Set these to false if you do not want to block Tor/scanner networks.
       ENABLE_TOR: "true"
       ENABLE_SCANNERS: "true"
 
-      # Optional AbuseIPDB direct API.
-      # Put ABUSEIPDB_API_KEY=... in your .env if you want direct API mode.
       ABUSEIPDB_API_KEY: "${ABUSEIPDB_API_KEY:-}"
       ABUSEIPDB_MIN_CONFIDENCE: "90"
       ABUSEIPDB_LIMIT: "10000"
 
-      # Optional webhook notification.
-      # Put CROWDSEC_BLOCKLIST_WEBHOOK_URL=... in .env if wanted.
       WEBHOOK_URL: "${CROWDSEC_BLOCKLIST_WEBHOOK_URL:-}"
       WEBHOOK_TYPE: "${CROWDSEC_BLOCKLIST_WEBHOOK_TYPE:-generic}"
 
-      # Optional Prometheus Pushgateway.
       METRICS_PUSHGATEWAY_URL: "${METRICS_PUSHGATEWAY_URL:-}"
 
     secrets:
-      - blocklist_lapi_key
-      - blocklist_machine_password
+      - source: blocklist_lapi_key
+        target: blocklist_lapi_key
+        mode: 0444
+      - source: blocklist_machine_password
+        target: blocklist_machine_password
+        mode: 0444
 
     dns:
       - 1.1.1.1
