@@ -6,6 +6,7 @@ services:
       - TZ=Pacific/Auckland
       - LANG=en
       - INSECURE=true # Keeps HTTP active since you use Nginx Proxy Manager
+      - FIREWALL_BACKEND=nftables  # 👈 CRITICAL: Forces wg-easy to use modern nf
     volumes:
       - /home/homelab/dockerapps/configs/wg-easy:/etc/wireguard
     ports:
