@@ -21,7 +21,7 @@ services:
 
     networks:
       nginx-network:
-        ipv4_address: 172.18.0.5
+        ipv4_address: 172.18.250.5
 
   gerbil:
     image: fosrl/gerbil:latest
@@ -60,7 +60,7 @@ services:
 
     networks:
       nginx-network:
-        ipv4_address: 172.18.0.7
+        ipv4_address: 172.18.250.7
 
   traefik:
     image: traefik:latest
@@ -138,7 +138,7 @@ services:
 
     networks:
       nginx-network:
-        ipv4_address: 172.18.0.6
+        ipv4_address: 172.18.250.6
 
     logging:
       driver: json-file
@@ -212,7 +212,7 @@ services:
 
     networks:
       nginx-network:
-        ipv4_address: 172.18.0.8
+        ipv4_address: 172.18.250.8
 
     logging:
       driver: json-file
