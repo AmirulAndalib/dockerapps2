@@ -7,8 +7,8 @@ services:
       - '81:81'
       - '443:443'
     volumes:
-      - /home/amirulandalib/dockerapps/configs/nginx/data:/data
-      - /home/amirulandalib/dockerapps/configs/nginx/:/etc/letsencrypt
+      - /home/homelab/dockerapps/configs/nginx/data:/data
+      - /home/homelab/dockerapps/configs/nginx/:/etc/letsencrypt
       #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland

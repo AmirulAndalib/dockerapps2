@@ -13,10 +13,10 @@ services:
       - 1.1.1.1
       - 8.8.8.8
     volumes:
-      - /home/amirulandalib/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
-      - /home/amirulandalib/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      - /home/homelab/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/homelab/dockerapps/configs/crowdsec/config:/etc/crowdsec
       - /var/log/auth.log:/var/log/auth.log:ro
-      - /home/amirulandalib/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /home/homelab/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
     #networks:
       #- nginx-network

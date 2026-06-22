@@ -3,8 +3,8 @@ services:
     container_name: authelia
     image: authelia/authelia:latest
     volumes:
-      - /home/amirulandalib/dockerapps/configs/authelia:/config
-      - /home/amirulandalib/dockerapps/configs/authelia:/secrets:ro # Example for including secrets
+      - /home/homelab/dockerapps/configs/authelia:/config
+      - /home/homelab/dockerapps/configs/authelia:/secrets:ro # Example for including secrets
       #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Pacific/Auckland

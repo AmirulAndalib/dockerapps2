@@ -5,8 +5,8 @@ services:
     ports:
       - "8081:8081"
     volumes:
-      - /home/amirulandalib/Downloads:/downloads
-      - /home/amirulandalib/dockerapps/metube/cookies:/cookies # For restricted videos
+      - /home/homelab/Downloads:/downloads
+      - /home/homelab/dockerapps/metube/cookies:/cookies # For restricted videos
     environment:
       - UID=1000
       - GID=1000

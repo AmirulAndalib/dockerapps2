@@ -9,8 +9,8 @@ services:
       - AUTO_UPDATE=false #optional
       - RUN_OPTS= #optional
     volumes:
-      - /home/amirulandalib/dockerapps/configs/jackett/data:/config
-      - /home/amirulandalib/dockerapps/configs/downloads:/downloads
+      - /home/homelab/dockerapps/configs/jackett/data:/config
+      - /home/homelab/dockerapps/configs/downloads:/downloads
     ports:
       - 9117:9117
     networks:

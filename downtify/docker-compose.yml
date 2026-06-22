@@ -5,8 +5,8 @@ services:
     ports:
       - '8002:8000' # Host port 8000 is taken by PyLoad, using 8002
     volumes:
-      - /home/amirulandalib/Downloads:/downloads
-      - /home/amirulandalib/dockerapps/configs/downtify:/app/data # Placeholder for potential config/persistence
+      - /home/homelab/Downloads:/downloads
+      - /home/homelab/dockerapps/configs/downtify:/app/data # Placeholder for potential config/persistence
     environment:
       - TZ=Pacific/Auckland
       - PUID=1000

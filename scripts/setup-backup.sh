@@ -16,8 +16,8 @@ BLUE='\033[0;34m'
 BOLD='\033[1m'
 NC='\033[0m'
 
-SCRIPT_DIR="/home/amirulandalib/dockerapps/scripts"
-SERVICE_DIR="/home/amirulandalib/dockerapps/services"
+SCRIPT_DIR="/home/homelab/dockerapps/scripts"
+SERVICE_DIR="/home/homelab/dockerapps/services"
 SYSTEMD_DIR="/etc/systemd/system"
 
 echo -e "${BOLD}${BLUE}╔══════════════════════════════════════════════════════════════╗${NC}"

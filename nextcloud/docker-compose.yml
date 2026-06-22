@@ -38,11 +38,11 @@ services:
 
       # Main internal Nextcloud data directory.
       # DO NOT CHANGE AFTER FIRST INSTALL.
-      NEXTCLOUD_DATADIR: /home/amirulandalib/dockerapps/configs/nextcloud/data
+      NEXTCLOUD_DATADIR: /home/homelab/dockerapps/configs/nextcloud/data
 
       # Allow Nextcloud to access both:
-      # /home/amirulandalib/Downloads
-      # /home/amirulandalib/disk2
+      # /home/homelab/Downloads
+      # /home/homelab/disk2
       #
       # Later add those exact paths in Nextcloud External Storage.
       NEXTCLOUD_MOUNT: /home/amirulandalib

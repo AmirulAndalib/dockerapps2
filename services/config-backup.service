@@ -9,8 +9,8 @@ Type=oneshot
 User=raspberrypi
 Group=raspberrypi
 
-WorkingDirectory=/home/amirulandalib/dockerapps
-ExecStart=/home/amirulandalib/dockerapps/scripts/backup-configs-to-release.sh
+WorkingDirectory=/home/homelab/dockerapps
+ExecStart=/home/homelab/dockerapps/scripts/backup-configs-to-release.sh
 
 Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 Environment="HOME=/home/amirulandalib"

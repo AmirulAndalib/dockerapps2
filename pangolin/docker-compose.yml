@@ -5,7 +5,7 @@ services:
     container_name: pangolin
 
     volumes:
-      - /home/amirulandalib/dockerapps/configs/pangolin/config:/app/config
+      - /home/homelab/dockerapps/configs/pangolin/config:/app/config
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/api/v1/"]
       interval: 10s
@@ -32,7 +32,7 @@ services:
       - --generateAndSaveKeyTo=/var/config/key
       - --remoteConfig=http://pangolin:3001/api/v1/
     volumes:
-      - /home/amirulandalib/dockerapps/configs/pangolin/config/:/var/config
+      - /home/homelab/dockerapps/configs/pangolin/config/:/var/config
     cap_add:
       - NET_ADMIN
       - SYS_MODULE
@@ -64,9 +64,9 @@ services:
     environment:
       - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
     volumes:
-      - /home/amirulandalib/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
-      - /home/amirulandalib/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
-      - /home/amirulandalib/dockerapps/configs/pangolin/config/logs:/var/log/traefik
+      - /home/homelab/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
+      - /home/homelab/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
+      - /home/homelab/dockerapps/configs/pangolin/config/logs:/var/log/traefik
 
   # --- CROWDSEC (The Brain) ---
   crowdsec:
@@ -79,10 +79,10 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
-      - /home/amirulandalib/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
-      - /home/amirulandalib/dockerapps/configs/crowdsec/config:/etc/crowdsec
+      - /home/homelab/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
+      - /home/homelab/dockerapps/configs/crowdsec/config:/etc/crowdsec
       - /var/log/auth.log:/var/log/auth.log:ro
-      - /home/amirulandalib/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
+      - /home/homelab/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
     dns:
       - 1.1.1.1

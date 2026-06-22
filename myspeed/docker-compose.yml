@@ -5,7 +5,7 @@ services:
     ports:
       - "5216:5216"
     volumes:
-      - /home/amirulandalib/dockerapps/configs/myspeed:/myspeed/data
+      - /home/homelab/dockerapps/configs/myspeed:/myspeed/data
     environment:
       - TZ=Pacific/Auckland
       - PUID=1000

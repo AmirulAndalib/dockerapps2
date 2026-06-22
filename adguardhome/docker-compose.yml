@@ -4,11 +4,13 @@ services:
     container_name: adguardhome
     network_mode: host
     volumes:
-      - /home/amirulandalib/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
-      - /home/amirulandalib/dockerapps/configs/adguardhome/conf:/opt/adguardhome/conf
+      - /home/homelab/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
+      - /home/homelab/dockerapps/configs/adguardhome/conf:/opt/adguardhome/conf
       #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland
+      - PUID=1000
+      - PGID=1000
     ports:
       - 53:53/tcp # plain DNS
       - 53:53/udp # plain DNS

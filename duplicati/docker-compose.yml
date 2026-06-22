@@ -8,9 +8,9 @@ services:
       - TZ=Pacific/Auckland
       - SETTINGS_ENCRYPTION_KEY=${DUPLICATI_SETTINGS_ENCRYPTION_KEY}
     volumes:
-      - /home/amirulandalib/dockerapps/configs/duplicati:/config
-      - /home/amirulandalib/Downloads/backups:/backups
-      - /home/amirulandalib/dockerapps:/source:ro
+      - /home/homelab/dockerapps/configs/duplicati:/config
+      - /home/homelab/Downloads/backups:/backups
+      - /home/homelab/dockerapps:/source:ro
     ports:
       - 8200:8200
     dns:

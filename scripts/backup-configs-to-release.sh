@@ -19,7 +19,7 @@ set -euo pipefail
 #-------------------------------------------------------------------------------
 REPO_OWNER="AmirulAndalib"
 REPO_NAME="dockerapps"
-DOCKERAPPS_DIR="/home/amirulandalib/dockerapps"
+DOCKERAPPS_DIR="/home/homelab/dockerapps"
 CONFIGS_DIR="$DOCKERAPPS_DIR/configs"
 BACKUP_TMP_DIR="/tmp/dockerapps-backup"
 LOG_FILE="/var/log/config-backup.log"

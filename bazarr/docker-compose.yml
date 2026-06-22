@@ -7,9 +7,9 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/amirulandalib/dockerapps/configs/bazarr:/config
-      - /home/amirulandalib/Downloads/media/movies:/movies #optional
-      - /home/amirulandalib/Downloads/media/tv:/tv #optional
+      - /home/homelab/dockerapps/configs/bazarr:/config
+      - /home/homelab/Downloads/media/movies:/movies #optional
+      - /home/homelab/Downloads/media/tv:/tv #optional
       #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 6767:6767

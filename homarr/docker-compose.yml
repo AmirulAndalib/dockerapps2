@@ -8,9 +8,9 @@ services:
     user: root  # This overrides PUID/PGID for the socket access
     privileged: true  # Add this line
     volumes:
-      #- /home/amirulandalib/dockerapps/configs/homarr:/app/data/configs
-      #- /home/amirulandalib/dockerapps/configs/homarr:/app/public/icons
-      - /home/amirulandalib/dockerapps/configs/homarr:/appdata
+      #- /home/homelab/dockerapps/configs/homarr:/app/data/configs
+      #- /home/homelab/dockerapps/configs/homarr:/app/public/icons
+      - /home/homelab/dockerapps/configs/homarr:/appdata
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland

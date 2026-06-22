@@ -9,8 +9,8 @@ services:
       - DOCKER_MODS=linuxserver/mods:universal-calibre #optional
       - OAUTHLIB_RELAX_TOKEN_SCOPE=1 #optional
     volumes:
-      - /home/amirulandalib/dockerapps/configs/calibre-web:/config
-      - /home/amirulandalib/Downloads/books:/books
+      - /home/homelab/dockerapps/configs/calibre-web:/config
+      - /home/homelab/Downloads/books:/books
     ports:
       - 8083:8083
     dns:

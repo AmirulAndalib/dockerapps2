@@ -7,9 +7,9 @@ services:
       - PUID=1000
       - PGID=1000
     volumes:
-      - /home/amirulandalib/dockerapps/configs/nodered:/data
+      - /home/homelab/dockerapps/configs/nodered:/data
       # Optional: access shared camera recordings folder
-      - /home/amirulandalib/dockerapps/media/cameras:/cameras:ro
+      - /home/homelab/dockerapps/media/cameras:/cameras:ro
     ports:
       - "1880:1880"
     dns:

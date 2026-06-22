@@ -14,8 +14,8 @@ services:
       - PGID=1000
       - XDG_CONFIG_HOME=/cfg
     volumes:
-      - /home/amirulandalib/dockerapps/configs/copyparty:/cfg
-      - /home/amirulandalib/Downloads:/w
+      - /home/homelab/dockerapps/configs/copyparty:/cfg
+      - /home/homelab/Downloads:/w
     networks:
       - nginx-network
     command: [

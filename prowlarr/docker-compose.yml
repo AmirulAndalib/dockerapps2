@@ -7,7 +7,7 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     volumes:
-      - /home/amirulandalib/dockerapps/configs/prowlarr:/config
+      - /home/homelab/dockerapps/configs/prowlarr:/config
       #- /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 9696:9696
