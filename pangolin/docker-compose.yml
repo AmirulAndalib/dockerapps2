@@ -3,96 +3,250 @@ services:
   pangolin:
     image: fosrl/pangolin:latest
     container_name: pangolin
+    restart: unless-stopped
 
     volumes:
       - /home/homelab/dockerapps/configs/pangolin/config:/app/config
+
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/api/v1/"]
       interval: 10s
       timeout: 5s
       retries: 30
       start_period: 90s
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.0.5
 
   # --- GERBIL ---
   gerbil:
     image: fosrl/gerbil:latest
     container_name: gerbil
+    restart: unless-stopped
 
     depends_on:
       pangolin:
         condition: service_healthy
+
     command:
       - --reachableAt=http://gerbil:3004
       - --generateAndSaveKeyTo=/var/config/key
       - --remoteConfig=http://pangolin:3001/api/v1/
+
     volumes:
       - /home/homelab/dockerapps/configs/pangolin/config/:/var/config
+
     cap_add:
       - NET_ADMIN
       - SYS_MODULE
+
     ports:
-      - 51820:51820/udp
-      - 21820:21820/udp
-      - 443:443
-      - 80:80
+      - "51820:51820/udp"
+      - "21820:21820/udp"
+      - "443:443"
+      - "80:80"
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.0.7
 
   # --- TRAEFIK ---
   traefik:
     image: traefik:latest
     container_name: traefik
+    restart: unless-stopped
 
     network_mode: service:gerbil
+
     depends_on:
       pangolin:
         condition: service_healthy
+      crowdsec:
+        condition: service_healthy
+
     command:
       - --configFile=/etc/traefik/traefik_config.yml
+
     environment:
       - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
+
     volumes:
       - /home/homelab/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
       - /home/homelab/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
       - /home/homelab/dockerapps/configs/pangolin/config/logs:/var/log/traefik
 
-  # --- CROWDSEC (The Brain) ---
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # --- CROWDSEC SECURITY ENGINE / LAPI ---
   crowdsec:
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
+    restart: unless-stopped
 
     environment:
       GID: "1000"
-      COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables crowdsecurity/base-http-scenarios crowdsecurity/http-cve crowdsecurity/whitelist-good-actors crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/appsec-crs"
+      COLLECTIONS: >-
+        crowdsecurity/linux
+        crowdsecurity/traefik
+        crowdsecurity/sshd
+        crowdsecurity/iptables
+        crowdsecurity/base-http-scenarios
+        crowdsecurity/http-cve
+        crowdsecurity/whitelist-good-actors
+        crowdsecurity/appsec-virtual-patching
+        crowdsecurity/appsec-generic-rules
+        crowdsecurity/appsec-crs
+
     ports:
       - "127.0.0.1:8080:8080"
+
     volumes:
       - /home/homelab/dockerapps/configs/crowdsec/db:/var/lib/crowdsec/data
       - /home/homelab/dockerapps/configs/crowdsec/config:/etc/crowdsec
       - /var/log/auth.log:/var/log/auth.log:ro
       - /home/homelab/dockerapps/configs/pangolin/config/logs:/var/log/traefik:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "cscli lapi status >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
-    networks:
-      - nginx-network
 
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    networks:
+      nginx-network:
+        ipv4_address: 172.18.0.6
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  # --- CROWDSEC BLOCKLIST IMPORTER ---
+  # Imports public threat-intel feeds into CrowdSec LAPI decisions.
+  # Uses machine credentials for writing decisions and bouncer key for reading existing decisions.
+  blocklist-import:
+    image: ghcr.io/wolffcatskyy/crowdsec-blocklist-import:latest
+    container_name: crowdsec-blocklist-import
+    restart: unless-stopped
+
+    depends_on:
+      crowdsec:
+        condition: service_healthy
+
+    environment:
+      # CrowdSec LAPI
+      CROWDSEC_LAPI_URL: "http://crowdsec:8080"
+
+      # Secrets via files
+      CROWDSEC_LAPI_KEY_FILE: "/run/secrets/blocklist_lapi_key"
+      CROWDSEC_MACHINE_ID: "blocklist-import-homelab"
+      CROWDSEC_MACHINE_PASSWORD_FILE: "/run/secrets/blocklist_machine_password"
+
+      # Import behaviour
+      DECISION_TYPE: "ban"
+      DECISION_DURATION: "24h"
+      BATCH_SIZE: "1000"
+      LOG_LEVEL: "INFO"
+
+      # Daemon mode: run every hour.
+      INTERVAL: "3600"
+      RUN_ON_START: "true"
+
+      # Saves CrowdSec alert quota by batching imported IPs.
+      CONSOLIDATE_ALERTS: "true"
+
+      # Safety: protect private/local ranges from imported bans.
+      ALLOWLIST: >-
+        127.0.0.1/32,
+        ::1/128,
+        10.0.0.0/8,
+        172.16.0.0/12,
+        192.168.0.0/16,
+        100.64.0.0/10,
+        100.90.128.0/24
+
+      # Useful for CI/CD and GitHub-hosted services.
+      ALLOWLIST_GITHUB: "true"
+
+      # Threat feed toggles.
+      # Most feeds are enabled by default by the image; these make intent explicit.
+      ENABLE_IPSUM: "true"
+      ENABLE_SPAMHAUS: "true"
+      ENABLE_ABUSE_IPDB: "true"
+
+      # Full aggressive mode:
+      # Set these to false if you do not want to block Tor/scanner networks.
+      ENABLE_TOR: "true"
+      ENABLE_SCANNERS: "true"
+
+      # Optional AbuseIPDB direct API.
+      # Put ABUSEIPDB_API_KEY=... in your .env if you want direct API mode.
+      ABUSEIPDB_API_KEY: "${ABUSEIPDB_API_KEY:-}"
+      ABUSEIPDB_MIN_CONFIDENCE: "90"
+      ABUSEIPDB_LIMIT: "10000"
+
+      # Optional webhook notification.
+      # Put CROWDSEC_BLOCKLIST_WEBHOOK_URL=... in .env if wanted.
+      WEBHOOK_URL: "${CROWDSEC_BLOCKLIST_WEBHOOK_URL:-}"
+      WEBHOOK_TYPE: "${CROWDSEC_BLOCKLIST_WEBHOOK_TYPE:-generic}"
+
+      # Optional Prometheus Pushgateway.
+      METRICS_PUSHGATEWAY_URL: "${METRICS_PUSHGATEWAY_URL:-}"
+
+    secrets:
+      - blocklist_lapi_key
+      - blocklist_machine_password
+
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+
+    networks:
+      nginx-network:
+        ipv4_address: 172.18.0.8
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+secrets:
+  blocklist_lapi_key:
+    file: /home/homelab/dockerapps/configs/crowdsec-blocklist/secrets/lapi_key.txt
+
+  blocklist_machine_password:
+    file: /home/homelab/dockerapps/configs/crowdsec-blocklist/secrets/machine_password.txt
 
 networks:
   nginx-network:
