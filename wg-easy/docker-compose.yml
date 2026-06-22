@@ -9,11 +9,16 @@ services:
       - FIREWALL_BACKEND=nftables  # 👈 CRITICAL: Forces wg-easy to use modern nf
       - WG_POST_UP=nft add table ip nat; nft add chain ip nat POSTROUTING { type nat hook postrouting priority 100 \; }; nft add rule ip nat POSTROUTING oifname "eth0" src 10.8.0.0/24 masquerade
       - WG_POST_DOWN=nft delete table ip nat
-    volumes:
+    command:
+      - /bin/sh
+      - -c
+      - |
+        update-alternatives --install /usr/sbin/iptables iptables /usr/sbin/iptables-nft 20
+        update-alternatives --set iptables /usr/sbin/iptables-nft
+        exec /usr/bin/dumb-init node server/index.mjs
+
       - /home/homelab/dockerapps/configs/wg-easy:/etc/wireguard
       - /lib/modules:/lib/modules:ro # Passes through your CachyOS kernel modules
-      - /bin/true:/usr/sbin/iptables:ro # Forces a success signal over broken iptables
-      - /bin/true:/usr/sbin/ip6tables:ro # Forces a success signal over broken ip6tables
     ports:
       - "51821:51820/udp" # WireGuard VPN port (Internal changed from 51821 to 51820 in v15)
       - "51822:51821/tcp" # Web UI port, mapped to host port 51822
