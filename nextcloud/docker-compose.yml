@@ -45,7 +45,7 @@ services:
       # /home/homelab/disk2
       #
       # Later add those exact paths in Nextcloud External Storage.
-      NEXTCLOUD_MOUNT: /home/amirulandalib
+      NEXTCLOUD_MOUNT: /home/homelab
 
       # Upload/performance tuning.
       NEXTCLOUD_UPLOAD_LIMIT: 100G
