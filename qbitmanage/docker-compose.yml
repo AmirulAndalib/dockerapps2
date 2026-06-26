@@ -1,0 +1,26 @@
+services:
+  qbitmanage:
+    image: ghcr.io/hotio/qbitmanage:latest
+    container_name: qbitmanage
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Pacific/Auckland
+      - WEBUI_PORTS=8080/tcp
+      - ARGS=
+    volumes:
+      - /home/homelab/dockerapps/configs/qbitmanage:/config
+      - /home/homelab/Downloads/qbittorrent:/data
+    #ports:
+      #- 8084:8080
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+
+networks:
+  nginx-network:
+    external: true
