@@ -1,0 +1,16 @@
+[Unit]
+Description=beszel Docker Compose Service
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/homelab/dockerapps/beszel
+ExecStartPre=/bin/sleep 20
+ExecStart=/usr/bin/docker compose up
+ExecStop=/usr/bin/docker compose down
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
