@@ -12,8 +12,8 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/beszel/data:/beszel_data
       - /home/homelab/dockerapps/configs/beszel/socket:/beszel_socket
-    ports:
-      - 8090:8090
+    #ports:
+      #- 8090:8090
     healthcheck:
       test: ["CMD", "/beszel", "health", "--url", "http://localhost:8090"]
       start_period: 10s
@@ -37,14 +37,17 @@ services:
       - SYS_RAWIO
       - SYS_ADMIN
     devices:
-      - /dev/dri/card0:/dev/dri/card0
-      - /dev/dri/renderD128:/dev/dri/renderD128
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"   # video group (card0 access)
+      - "990"  # render group (renderD128 — VAAPI/QSV)
     volumes:
       - /home/homelab/dockerapps/configs/beszel/agent:/var/lib/beszel-agent
       - /home/homelab/dockerapps/configs/beszel/socket:/beszel_socket
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
       - /var/run/systemd/private:/var/run/systemd/private:ro
+      - /run/udev:/run/udev:ro
       - /dev:/dev
       - /mnt:/extra-filesystems/mnt__Mounted_Disks:ro
       - /media:/extra-filesystems/media__Media_Disks:ro
@@ -58,7 +61,6 @@ services:
       LOG_LEVEL: info
       SYSTEM_NAME: AsusNuc16Pro
       GPU_COLLECTOR: intel_gpu_top
-      INTEL_GPU_DEVICE: drm:/dev/dri/card0
       MEM_CALC: htop
       DISK_USAGE_CACHE: 5m
       SMART_INTERVAL: 1h
