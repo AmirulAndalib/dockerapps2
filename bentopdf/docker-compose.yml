@@ -12,6 +12,12 @@ services:
       # - SIMPLE_MODE=true # Optional: Hides branding/marketing, good for internal tools
     #ports:
       #- "3800:8080" # Maps host port 3800 to container port 8080
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     networks:
       - nginx-network
     dns:

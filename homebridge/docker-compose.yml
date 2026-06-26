@@ -13,3 +13,9 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/homebridge:/homebridge
       # REMOVED /run/dbus and /var/run/avahi to stop the conflict
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8581/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

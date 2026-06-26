@@ -13,6 +13,12 @@ services:
     ports:
       - 8000:8000
       #- 9666:9666 #optional
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8000/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     networks:
       - nginx-network
     dns:

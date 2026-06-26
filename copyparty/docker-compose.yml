@@ -36,6 +36,12 @@ services:
       "-mtp", "key=f,t190,/mtag/audio-key.py",
       "--rp-loc", "/copyparty"
     ]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3923/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     dns:
       - 1.1.1.1
       - 8.8.8.8

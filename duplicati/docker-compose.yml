@@ -13,6 +13,12 @@ services:
       - /home/homelab/dockerapps:/source:ro
     ports:
       - 8200:8200
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8200/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     dns:
       - 1.1.1.1
       - 8.8.8.8

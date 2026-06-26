@@ -64,6 +64,12 @@ services:
       # Cleaner logs.
       AIO_LOG_LEVEL: warn
 
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 
     dns:
       - 1.1.1.1

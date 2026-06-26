@@ -10,6 +10,12 @@ services:
       - TZ=Pacific/Auckland
       - PUID=1000
       - PGID=1000
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5216/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     dns:
       - 1.1.1.1
       - 8.8.8.8

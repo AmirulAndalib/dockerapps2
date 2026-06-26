@@ -15,6 +15,12 @@ services:
       # AUTHELIA_LOG_LEVEL: debug
     ports:
       - "8091:8091" # Map external port 8091 to the container's port 8091
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8091/api/health > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     networks:
       - nginx-network
     dns:

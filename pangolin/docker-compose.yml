@@ -44,6 +44,13 @@ services:
       - NET_ADMIN
       - SYS_MODULE
 
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3004/ > /dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
     ports:
       - "51820:51820/udp"
       - "21820:21820/udp"
@@ -85,6 +92,13 @@ services:
       - /home/homelab/dockerapps/configs/pangolin/config/traefik:/etc/traefik:ro
       - /home/homelab/dockerapps/configs/pangolin/config/letsencrypt:/letsencrypt
       - /home/homelab/dockerapps/configs/pangolin/config/logs:/var/log/traefik
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
     logging:
       driver: json-file

@@ -29,6 +29,12 @@ services:
       - 8853:8853/udp # Commented out - DNS-over-QUIC server
       - 5443:5443/tcp # Commented out - DNSCrypt server
       - 5443:5443/udp # Commented out - DNSCrypt server
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     #networks:
       #- nginx-network
     #dns:

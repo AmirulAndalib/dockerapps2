@@ -19,6 +19,12 @@ services:
       - /home/homelab/dockerapps/configs/librespeed/config:/config
     ports:
       - 5757:80
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     networks:
       - nginx-network
     dns:
