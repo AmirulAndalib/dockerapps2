@@ -1,0 +1,77 @@
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    environment:
+      - APP_URL=https://beszel.amirulandalib.eu.org
+      - CHECK_UPDATES=true
+      - CONTAINER_DETAILS=true
+      - SHARE_ALL_SYSTEMS=false
+      - USER_CREATION=false
+      - DISABLE_PASSWORD_AUTH=false
+    volumes:
+      - /home/homelab/dockerapps/configs/beszel/data:/beszel_data
+      - /home/homelab/dockerapps/configs/beszel/socket:/beszel_socket
+    ports:
+      - 8090:8090
+    healthcheck:
+      test: ["CMD", "/beszel", "health", "--url", "http://localhost:8090"]
+      start_period: 10s
+      interval: 120s
+      timeout: 5s
+      retries: 3
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    networks:
+      - nginx-network
+
+  beszel-agent:
+    image: henrygd/beszel-agent-intel:latest
+    container_name: beszel-agent
+    network_mode: host
+    privileged: true
+    cap_add:
+      - CAP_PERFMON
+      - SYS_RAWIO
+      - SYS_ADMIN
+    devices:
+      - /dev/dri/card0:/dev/dri/card0
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    volumes:
+      - /home/homelab/dockerapps/configs/beszel/agent:/var/lib/beszel-agent
+      - /home/homelab/dockerapps/configs/beszel/socket:/beszel_socket
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
+      - /var/run/systemd/private:/var/run/systemd/private:ro
+      - /dev:/dev
+      - /mnt:/extra-filesystems/mnt__Mounted_Disks:ro
+      - /media:/extra-filesystems/media__Media_Disks:ro
+      - /home:/extra-filesystems/home__Home:ro
+      - /home/homelab/Downloads:/extra-filesystems/downloads__Downloads:ro
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      HUB_URL: http://localhost:8090
+      TOKEN: "PASTE_TOKEN_FROM_BESZEL_HERE"
+      KEY: "PASTE_PUBLIC_KEY_FROM_BESZEL_HERE"
+      LOG_LEVEL: info
+      SYSTEM_NAME: AsusNuc16Pro
+      GPU_COLLECTOR: intel_gpu_top
+      INTEL_GPU_DEVICE: drm:/dev/dri/card0
+      MEM_CALC: htop
+      DISK_USAGE_CACHE: 5m
+      SMART_INTERVAL: 1h
+      SERVICE_PATTERNS: "docker*,beszel*,config-backup*,ssh*,tailscale*,systemd-networkd*,cron*"
+    security_opt:
+      - apparmor:unconfined
+    healthcheck:
+      test: ["CMD", "/agent", "health"]
+      start_period: 20s
+      interval: 120s
+      timeout: 5s
+      retries: 3
+
+networks:
+  nginx-network:
+    external: true
