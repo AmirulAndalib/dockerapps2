@@ -2,8 +2,8 @@ services:
   myspeed:
     image: germannewsmaker/myspeed:development
     container_name: myspeed
-    ports:
-      - "5216:5216"
+    #ports:
+      #- "5216:5216"
     volumes:
       - /home/homelab/dockerapps/configs/myspeed:/myspeed/data
     environment:
