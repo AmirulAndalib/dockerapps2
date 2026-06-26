@@ -15,7 +15,6 @@ services:
 
       # File sources shown inside FileBrowser
       - /home/homelab/Downloads:/data/Downloads
-      - /home/homelab:/data/homelab
 
     # Recommended for Pangolin:
     # Do not expose this directly to LAN/WAN.
