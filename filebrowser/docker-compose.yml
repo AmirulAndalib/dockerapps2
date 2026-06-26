@@ -2,25 +2,44 @@ services:
   filebrowser:
     image: gtstef/filebrowser:beta
     container_name: filebrowser
-    ports:
-      - 6969:80
+
     user: "1000:1000"
+
     environment:
       FILEBROWSER_CONFIG: "/home/filebrowser/data/config.yaml"
       TZ: "Pacific/Auckland"
+
     volumes:
-      - /home/homelab/Downloads:/data
+      # Persistent FileBrowser Quantum config, database, cache, tmp
       - /home/homelab/dockerapps/configs/filebrowser:/home/filebrowser/data
-      #- /var/run/docker.sock:/var/run/docker.sock
-      - ./tmp:/home/filebrowser/tmp
+
+      # File sources shown inside FileBrowser
+      - /home/homelab/Downloads:/data/Downloads
+      - /home/homelab:/data/homelab
+
+    # Recommended for Pangolin:
+    # Do not expose this directly to LAN/WAN.
+    # Pangolin/Traefik should reach it internally at:
+    # http://filebrowser:80
+    #
+    # Optional local debug only:
+    # ports:
+    #   - "127.0.0.1:6969:80"
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+
     networks:
       - nginx-network
 
-# Add these lines at the very bottom of your file:
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
 networks:
   nginx-network:
     external: true
