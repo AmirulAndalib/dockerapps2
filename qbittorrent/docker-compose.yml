@@ -8,6 +8,7 @@ services:
       - TZ=Pacific/Auckland
       - WEBUI_PORT=8080
       - TORRENTING_PORT=6881
+      - DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:nightly  # <--- Injects the UI
     volumes:
       - /home/homelab/dockerapps/configs/qbittorrent/appdata:/config
       - /home/homelab/Downloads/qbittorrent:/data #optional
