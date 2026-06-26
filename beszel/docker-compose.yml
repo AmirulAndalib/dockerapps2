@@ -53,8 +53,8 @@ services:
     environment:
       LISTEN: /beszel_socket/beszel.sock
       HUB_URL: http://localhost:8090
-      TOKEN: "PASTE_TOKEN_FROM_BESZEL_HERE"
-      KEY: "PASTE_PUBLIC_KEY_FROM_BESZEL_HERE"
+      TOKEN: "${BESZEL_TOKEN}"
+      KEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIeaxlZZMUCtrmiYNntWspPIXCczQ7d/ncrIhK9NiLka"
       LOG_LEVEL: info
       SYSTEM_NAME: AsusNuc16Pro
       GPU_COLLECTOR: intel_gpu_top
