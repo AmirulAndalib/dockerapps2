@@ -7,7 +7,7 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
       - VERSION=docker
-      - PLEX_CLAIM=claim-5RuW2Byoc-CmzjzxgMLv
+      - PLEX_CLAIM=claim-vugVyw-5myDrPHqz-vdx
       - LIBVA_DRIVER_NAME=iHD
     devices:
       - /dev/dri:/dev/dri
