@@ -1,14 +1,15 @@
 services:
   seerr:
-    image: ghcr.io/seerr-team/seerr:develop
+    image: ghcr.io/hotio/seerr:nightly
     container_name: seerr
-    init: true
     environment:
-      - LOG_LEVEL=debug
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
       - TZ=Pacific/Auckland
-      - PORT=5055
+      - WEBUI_PORTS=5055/tcp
     volumes:
-      - /home/homelab/dockerapps/configs/seerr:/app/config
+      - /home/homelab/dockerapps/configs/seerr:/config
     #ports:
       #- 5055:5055
     healthcheck:
