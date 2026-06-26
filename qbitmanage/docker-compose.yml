@@ -1,6 +1,6 @@
 services:
   qbitmanage:
-    image: ghcr.io/hotio/qbitmanage:latest
+    image: ghcr.io/hotio/qbitmanage:nightly
     container_name: qbitmanage
     environment:
       - PUID=1000
