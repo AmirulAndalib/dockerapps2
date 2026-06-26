@@ -10,8 +10,8 @@ services:
       - TZ=Pacific/Auckland
       - DASHDOT_ENABLE_CPU_TEMPS=true
       - DASHDOT_SHOW_HOST=true
-    ports:
-      - '3001:3001'
+    #ports:
+      #- '3001:3001'
     volumes:
       - /:/mnt/host:ro
       #- /var/run/docker.sock:/var/run/docker.sock

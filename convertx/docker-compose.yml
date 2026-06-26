@@ -17,7 +17,7 @@ services:
       - FFMPEG_ARGS=-vaapi_device /dev/dri/renderD128 -hwaccel vaapi -hwaccel_output_format vaapi
       - LIBVA_DRIVER_NAME=iHD
     volumes:
-      - /home/homelab/Downloads:/app/data
+      - /home/homelab/Downloads/convertx:/app/data
     devices:
       - /dev/dri:/dev/dri # Passes Intel GPU to the container
     group_add:

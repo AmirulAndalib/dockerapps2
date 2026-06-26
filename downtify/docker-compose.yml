@@ -2,10 +2,10 @@ services:
   downtify:
     container_name: downtify
     image: ghcr.io/henriquesebastiao/downtify:latest
-    ports:
-      - '8002:8000' # Host port 8000 is taken by PyLoad, using 8002
+    #ports:
+      #- '8002:8000' # Host port 8000 is taken by PyLoad, using 8002
     volumes:
-      - /home/homelab/Downloads:/downloads
+      - /home/homelab/Downloads/downtify:/downloads
       - /home/homelab/dockerapps/configs/downtify:/app/data # Placeholder for potential config/persistence
     environment:
       - TZ=Pacific/Auckland

@@ -10,9 +10,11 @@ services:
       - /home/homelab/dockerapps/configs/bazarr:/config
       - /home/homelab/Downloads/media/movies:/movies #optional
       - /home/homelab/Downloads/media/tv:/tv #optional
+      - /home/homelab/Downloads:/downloads #optional
+
       #- /var/run/docker.sock:/var/run/docker.sock
-    ports:
-      - 6767:6767
+    #ports:
+      #- 6767:6767
     networks:
       - nginx-network
     dns:

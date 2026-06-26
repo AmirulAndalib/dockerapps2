@@ -7,8 +7,8 @@ services:
     environment:
       - API_URL=cobalt.amirulandalib.eu.org
       - TZ=Pacific/Auckland
-    ports:
-      - 9000:9000
+    #ports:
+      #- 9000:9000
     dns:
       - 1.1.1.1
       - 8.8.8.8

@@ -2,28 +2,27 @@ services:
   metube:
     image: ghcr.io/alexta69/metube
     container_name: metube
-    ports:
-      - "8081:8081"
+    #ports:
+      #- "8081:8081"
     volumes:
-      - /home/homelab/Downloads:/downloads
-      - /home/homelab/dockerapps/metube/cookies:/cookies # For restricted videos
+      - /home/homelab/Downloads/metube:/downloads
+      - /home/homelab/dockerapps/metube/cookies:/cookies
     environment:
       - UID=1000
       - GID=1000
       - TZ=Pacific/Auckland
       - DOWNLOAD_DIR=/downloads
       - STATE_DIR=/downloads/.metube
-      - URL_PREFIX=/metube
       - DELETE_FILE_ON_TRASHCAN=true
-      - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt","postprocessor_args":{"ffmpeg":["-hwaccel","vaapi","-hwaccel_device","/dev/dri/renderD128","-hwaccel_output_format","vaapi"]}} # Use cookies + Intel GPU for ffmpeg post-processing
+      - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt","postprocessor_args":{"ffmpeg":["-hwaccel","vaapi","-hwaccel_device","/dev/dri/renderD128","-hwaccel_output_format","vaapi"]}}
       - LIBVA_DRIVER_NAME=iHD
       - CUSTOM_DIRS=true
       - CREATE_CUSTOM_DIRS=true
     devices:
       - /dev/dri:/dev/dri
     group_add:
-      - "44"   # video group
-      - "990"  # render group (renderD128 — VAAPI)
+      - "44"
+      - "990"
     dns:
       - 1.1.1.1
       - 8.8.8.8

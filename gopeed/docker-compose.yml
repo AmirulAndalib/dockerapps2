@@ -1,0 +1,23 @@
+services:
+  gopeed:
+    image: liwei2633/gopeed:latest
+    container_name: gopeed
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+    volumes:
+      - /home/homelab/Downloads/gopeed:/app/Downloads
+      - /home/homelab/dockerapps/configs/gopeed/storage:/app/storage
+    #ports:
+      #- 9999:9999
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+
+networks:
+  nginx-network:
+    external: true

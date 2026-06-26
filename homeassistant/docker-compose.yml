@@ -15,6 +15,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
       - /var/run/docker.sock:/var/run/docker.sock
+      - /home/homelab/Downloads:/media/downloads
     devices:
       - /dev/dri:/dev/dri # Passes Intel GPU to the container
     group_add:

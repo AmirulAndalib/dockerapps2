@@ -5,6 +5,7 @@ services:
     user: 1000:1000
     volumes:
       - /home/homelab/dockerapps/configs/recyclarr:/config
+      - /home/homelab/dockerapps/Downalods/recyclarr:/downloads
       #- /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Pacific/Auckland

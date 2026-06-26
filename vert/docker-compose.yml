@@ -2,8 +2,8 @@ services:
   vert:
     image: ghcr.io/vert-sh/vert:latest
     container_name: vert
-    ports:
-      - "3002:80" # Port 3000 is reserved, 3001 taken by Dashdot
+    #ports:
+      #- "3002:80" # Port 3000 is reserved, 3001 taken by Dashdot
     environment:
       - PUID=1000
       - PGID=1000

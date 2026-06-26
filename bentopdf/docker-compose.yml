@@ -10,8 +10,8 @@ services:
       - PGID=1000
       # - BASE_URL=/ # Optional: Set if running in a subdirectory
       # - SIMPLE_MODE=true # Optional: Hides branding/marketing, good for internal tools
-    ports:
-      - "3800:8080" # Maps host port 3800 to container port 8080
+    #ports:
+      #- "3800:8080" # Maps host port 3800 to container port 8080
     networks:
       - nginx-network
     dns:

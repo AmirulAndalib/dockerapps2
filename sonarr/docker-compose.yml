@@ -8,11 +8,11 @@ services:
       - TZ=Pacific/Auckland
     volumes:
       - /home/homelab/dockerapps/configs/sonarr:/config
-      - /home/homelab/Downloads:/data 
-      #- /home/homelab/Downloads/qbittorrent/sonarr:/downloads #optional
+      - /home/homelab/Downloads:/data
+      - /home/homelab/Downloads/qbittorrent/sonarr:/downloads #optional
       #- /var/run/docker.sock:/var/run/docker.sock
-    ports:
-      - 8989:8989
+    #ports:
+      #- 8989:8989
     networks:
       - nginx-network
     dns:

@@ -11,8 +11,8 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/calibre-web:/config
       - /home/homelab/Downloads/books:/books
-    ports:
-      - 8083:8083
+    #ports:
+      #- 8083:8083
     dns:
       - 1.1.1.1
       - 8.8.8.8

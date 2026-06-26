@@ -1,6 +1,6 @@
 services:
   qbittorrent:
-    image: linuxserver/qbittorrent:libtorrentv1
+    image: linuxserver/qbittorrent:latest
     container_name: qbittorrent
     environment:
       - PUID=1000
@@ -10,10 +10,10 @@ services:
       - TORRENTING_PORT=6881
     volumes:
       - /home/homelab/dockerapps/configs/qbittorrent/appdata:/config
-      - /home/homelab/Downloads:/data #optional
+      - /home/homelab/Downloads/qbittorrent:/data #optional
       - /home/homelab/VueTorrent:/VueTorrent #optional
     ports:
-      - 8082:8080
+      #- 8082:8080
       - 6881:6881
       - 6881:6881/udp
       - 9002:9001

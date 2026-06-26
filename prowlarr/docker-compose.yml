@@ -9,8 +9,8 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/prowlarr:/config
       #- /var/run/docker.sock:/var/run/docker.sock
-    ports:
-      - 9696:9696
+    #ports:
+      #- 9696:9696
     networks:
       - nginx-network
     dns:

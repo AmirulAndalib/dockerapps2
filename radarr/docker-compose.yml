@@ -9,10 +9,10 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/radarr:/config
       - /home/homelab/Downloads:/data #optional
-      #- /home/homelab/Downloads/qbittorrent/radarr:/downloads #optional
+      - /home/homelab/Downloads/qbittorrent/radarr:/downloads #optional
       #- /var/run/docker.sock:/var/run/docker.sock
-    ports:
-      - 7878:7878
+    #ports:
+      #- 7878:7878
     networks:
       - nginx-network
     dns:
