@@ -12,8 +12,8 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/beszel/data:/beszel_data
       - /home/homelab/dockerapps/configs/beszel/socket:/beszel_socket
-    #ports:
-      #- 8090:8090
+    ports:
+      - 127.0.0.1:8090:8090
     healthcheck:
       test: ["CMD", "/beszel", "health", "--url", "http://localhost:8090"]
       start_period: 10s
@@ -28,19 +28,13 @@ services:
       - nginx-network
 
   beszel-agent:
-    image: henrygd/beszel-agent-intel:latest
+    image: henrygd/beszel-agent:latest
     container_name: beszel-agent
     network_mode: host
     privileged: true
     cap_add:
-      - CAP_PERFMON
       - SYS_RAWIO
       - SYS_ADMIN
-    devices:
-      - /dev/dri:/dev/dri
-    group_add:
-      - "44"   # video group (card0 access)
-      - "990"  # render group (renderD128 — VAAPI/QSV)
     volumes:
       - /home/homelab/dockerapps/configs/beszel/agent:/var/lib/beszel-agent
       - /home/homelab/dockerapps/configs/beszel/socket:/beszel_socket
@@ -60,7 +54,7 @@ services:
       KEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIeaxlZZMUCtrmiYNntWspPIXCczQ7d/ncrIhK9NiLka"
       LOG_LEVEL: info
       SYSTEM_NAME: AsusNuc16Pro
-      GPU_COLLECTOR: intel_gpu_top
+      SKIP_GPU: true
       MEM_CALC: htop
       DISK_USAGE_CACHE: 5m
       SMART_INTERVAL: 1h
