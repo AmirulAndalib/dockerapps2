@@ -3,6 +3,9 @@ services:
     image: ghcr.io/gethomepage/homepage:nightly
     container_name: homepage
 
+    env_file:
+          - .env
+
     environment:
       # Required by Homepage v1.x for host-header validation.
       # Keep this strict for Pangolin/public access.
