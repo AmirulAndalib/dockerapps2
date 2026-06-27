@@ -17,3 +17,4 @@ gha-creds-*.json
 .env
 *.env
 pangolin/.env
+homepage/.env
