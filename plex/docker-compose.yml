@@ -17,6 +17,11 @@ services:
     volumes:
       - /home/homelab/dockerapps/configs/plex:/config
       - /home/homelab/Downloads:/data
+      - /home/homelab/Downloads/plex/movies:/movies
+      - /home/homelab/Downloads/plex/tv:/tv
+      - /home/homelab/Downloads/plex/music:/music
+      - /home/homelab/Downloads/plex/photos:/photos
+      - /home/homelab/Downloads/plex/transcode:/transcode
       # Shared camera recordings volume (used by Home Assistant/Arlo and Plex)
       - /home/homelab/dockerapps/media/cameras:/cameras
     ports:
