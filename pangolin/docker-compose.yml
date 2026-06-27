@@ -2,7 +2,6 @@ services:
   pangolin:
     image: fosrl/pangolin:ee-latest
     container_name: pangolin
-    
 
     volumes:
       - /home/homelab/dockerapps/configs/pangolin/config:/app/config
@@ -22,13 +21,13 @@ services:
     networks:
       nginx-network:
         ipv4_address: 172.18.250.5
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
   gerbil:
     image: fosrl/gerbil:latest
     container_name: gerbil
-    
 
     depends_on:
       pangolin:
@@ -74,7 +73,6 @@ services:
   traefik:
     image: traefik:latest
     container_name: traefik
-    
 
     network_mode: service:gerbil
 
@@ -107,12 +105,10 @@ services:
       options:
         max-size: "20m"
         max-file: "5"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+
   crowdsec:
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
-    
 
     environment:
       GID: "1000"
@@ -166,7 +162,6 @@ services:
   blocklist-import:
     image: ghcr.io/wolffcatskyy/crowdsec-blocklist-import:latest
     container_name: crowdsec-blocklist-import
-    
 
     depends_on:
       crowdsec:
@@ -227,8 +222,10 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
     networks:
       nginx-network:
         ipv4_address: 172.18.250.8
