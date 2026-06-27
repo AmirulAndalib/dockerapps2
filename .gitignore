@@ -18,3 +18,4 @@ gha-creds-*.json
 *.env
 pangolin/.env
 homepage/.env
+uptime-kuma/.env
