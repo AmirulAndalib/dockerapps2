@@ -1,6 +1,6 @@
 services:
   bentopdf:
-    image: ghcr.io/alam00000/bentopdf:latest
+    image: ghcr.io/alam00000/bentopdf:edge
     container_name: bentopdf
     # BentoPDF runs as non-root (nginx-unprivileged) by default, 
     # but we pass these for consistency with your stack.

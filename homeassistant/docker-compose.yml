@@ -1,7 +1,7 @@
 services:
   homeassistant:
     container_name: homeassistant
-    image: ghcr.io/home-assistant/home-assistant:stable
+    image: ghcr.io/home-assistant/home-assistant:dev
     network_mode: host
     privileged: true
     cap_add:
@@ -29,7 +29,7 @@ services:
       start_period: 60s
   # Run this once to install HACS into /config/custom_components
   hacs-init:
-    image: ghcr.io/home-assistant/home-assistant:stable
+    image: ghcr.io/home-assistant/home-assistant:dev
     container_name: homeassistant-hacs-init
     environment:
       - TZ=Pacific/Auckland

@@ -22,6 +22,8 @@ services:
     networks:
       nginx-network:
         ipv4_address: 172.18.250.5
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   gerbil:
     image: fosrl/gerbil:latest
@@ -105,7 +107,8 @@ services:
       options:
         max-size: "20m"
         max-file: "5"
-
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
   crowdsec:
     image: crowdsecurity/crowdsec:latest
     container_name: crowdsec
@@ -224,7 +227,8 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
-
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       nginx-network:
         ipv4_address: 172.18.250.8

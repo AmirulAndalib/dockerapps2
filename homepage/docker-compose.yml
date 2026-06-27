@@ -1,0 +1,170 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:nightly
+    container_name: homepage
+
+    environment:
+      # Required by Homepage v1.x for host-header validation.
+      # Keep this strict for Pangolin/public access.
+      HOMEPAGE_ALLOWED_HOSTS: "homepage.amirulandalib.eu.org,localhost:3000,127.0.0.1:3000,homepage:3000,host.docker.internal:3000"
+
+      # Run as your normal homelab UID/GID.
+      PUID: "1000"
+      PGID: "1000"
+
+      # Useful while building/configuring. Later can be changed to info/warn.
+      LOG_LEVEL: "info"
+
+      # Optional internal port config. Default is 3000.
+      PORT: "3000"
+
+      # Optional environment variables for future widgets/config secrets.
+      # Homepage can substitute HOMEPAGE_VAR_* values inside config files.
+      HOMEPAGE_VAR_HOST_LAN: "host.docker.internal"
+      HOMEPAGE_VAR_PUBLIC_BASE: "https://homepage.amirulandalib.eu.org"
+      HOMEPAGE_VAR_BESZEL_URL: "http://host.docker.internal:8090"
+      HOMEPAGE_VAR_PORTAINER_URL: "http://host.docker.internal:9443"
+      HOMEPAGE_VAR_PANGOLIN_URL: "https://pangolin.amirulandalib.eu.org"
+
+      TZ: "Pacific/Auckland"
+
+    volumes:
+      # Main Homepage config directory:
+      # settings.yaml, services.yaml, bookmarks.yaml, widgets.yaml, docker.yaml, custom.css, custom.js
+      - /home/homelab/dockerapps/configs/homepage:/app/config
+
+      # Optional local public assets for images/icons/backgrounds.
+      # In settings.yaml you can reference files as /images/name.png or /icons/name.png
+      - /home/homelab/dockerapps/configs/homepage/images:/app/public/images:ro
+      - /home/homelab/dockerapps/configs/homepage/icons:/app/public/icons:ro
+
+      # Host system info for resource widgets and network interface visibility.
+      - /sys:/sys:ro
+
+      # Optional read-only mounts so Homepage resources widget can see these paths if configured.
+      - /home:/host/home:ro
+      - /mnt:/host/mnt:ro
+      - /media:/host/media:ro
+      - /home/homelab/Downloads:/host/downloads:ro
+
+    # Recommended for Pangolin:
+    # Keep Homepage internal to Docker network and let Pangolin/Traefik reach http://homepage:3000.
+    #
+    # Optional local-only debug access from host:
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    extra_hosts:
+      # Allows Homepage to reach services bound to the Docker host/LAN host.
+      - "host.docker.internal:host-gateway"
+
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+
+    networks:
+      - nginx-network
+      - homepage-internal
+
+    depends_on:
+      dockerproxy:
+        condition: service_started
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/healthcheck >/dev/null 2>&1 || exit 1"]
+      start_period: 30s
+      interval: 60s
+      timeout: 10s
+      retries: 5
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+    labels:
+      - "homepage.group=Homelab Core"
+      - "homepage.name=Homepage"
+      - "homepage.icon=homepage.png"
+      - "homepage.href=https://homepage.amirulandalib.eu.org"
+      - "homepage.description=Main homelab dashboard"
+      - "homepage.server=local-docker"
+      - "homepage.container=homepage"
+      - "homepage.showStats=true"
+
+  dockerproxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:nightly
+    container_name: homepage-dockerproxy
+    restart: unless-stopped
+
+    environment:
+      # Read-only Docker API permissions for Homepage.
+      # Homepage needs container/service/task access for Docker status/stats/discovery.
+      CONTAINERS: "1"
+      SERVICES: "1"
+      TASKS: "1"
+      INFO: "1"
+      VERSION: "1"
+      NETWORKS: "1"
+
+      # Explicitly deny mutating operations.
+      POST: "0"
+      DELETE: "0"
+      BUILD: "0"
+      COMMIT: "0"
+      CONFIGS: "0"
+      DISTRIBUTION: "0"
+      EXEC: "0"
+      IMAGES: "0"
+      NODES: "0"
+      PLUGINS: "0"
+      SECRETS: "0"
+      SESSION: "0"
+      SWARM: "0"
+      SYSTEM: "0"
+      VOLUMES: "0"
+
+      LOG_LEVEL: "info"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    # Do not publish this to LAN/WAN.
+    # Homepage reaches it privately via http://dockerproxy:2375.
+    expose:
+      - "2375"
+
+    networks:
+      - homepage-internal
+
+    security_opt:
+      - no-new-privileges:true
+
+    read_only: true
+
+    tmpfs:
+      - /run
+      - /tmp
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2375/version >/dev/null 2>&1 || exit 1"]
+      start_period: 10s
+      interval: 60s
+      timeout: 5s
+      retries: 5
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  nginx-network:
+    external: true
+
+  homepage-internal:
+    name: homepage-internal
+    driver: bridge

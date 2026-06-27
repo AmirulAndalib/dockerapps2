@@ -1,6 +1,6 @@
 services:
   beszel:
-    image: henrygd/beszel:latest
+    image: henrygd/beszel:dev
     container_name: beszel
     environment:
       - APP_URL=https://beszel.amirulandalib.eu.org
@@ -26,9 +26,11 @@ services:
       - 9.9.9.9
     networks:
       - nginx-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   beszel-agent:
-    image: henrygd/beszel-agent:latest
+    image: henrygd/beszel-agent:dev
     container_name: beszel-agent
     network_mode: host
     privileged: true
@@ -67,7 +69,8 @@ services:
       interval: 120s
       timeout: 5s
       retries: 3
-
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 networks:
   nginx-network:
     external: true
