@@ -30,12 +30,6 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
-    security_opt:
-      - no-new-privileges:true
-
-    cap_drop:
-      - ALL
-
     tmpfs:
       - /tmp
 
@@ -66,7 +60,7 @@ services:
   uptime-kuma-dockerproxy:
     image: ghcr.io/tecnativa/docker-socket-proxy:nightly
     container_name: uptime-kuma-dockerproxy
-    restart: unless-stopped
+    
 
     environment:
       CONTAINERS: "1"
