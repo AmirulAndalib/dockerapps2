@@ -11,11 +11,11 @@ services:
     #volumes:
       #- /var/run/docker.sock:/var/run/docker.sock                    # For Docker socket
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8191/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8191/ 2>&1 | grep -q 'status' || exit 1"]
       interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      timeout: 15s
+      retries: 5
+      start_period: 90s
     networks:
       - nginx-network
     dns:

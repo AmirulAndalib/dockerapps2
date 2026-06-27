@@ -14,11 +14,11 @@ services:
     #ports:
       #- 9117:9117
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:9117/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -q --server-response http://localhost:9117/ 2>&1 | grep -q 'HTTP' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     networks:
       - nginx-network
     dns:

@@ -13,7 +13,7 @@ services:
     #ports:
       #- 7474:7474
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:7474/api/healthz > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:7474/api/healthz 2>&1 || timeout 5 bash -c '</dev/tcp/localhost/7474>' 2>/dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

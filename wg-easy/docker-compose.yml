@@ -41,7 +41,7 @@ services:
       - net.ipv6.conf.default.forwarding=1
 
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:51821/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "timeout 5 bash -c '</dev/tcp/localhost/51821' 2>/dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

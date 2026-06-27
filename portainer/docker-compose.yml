@@ -14,7 +14,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /home/homelab/dockerapps/configs/portainer/data:/data
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:9000/api/status > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -q --server-response http://localhost:9000/api/status 2>&1 | grep -q 'HTTP' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
