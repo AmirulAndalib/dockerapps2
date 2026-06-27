@@ -1,0 +1,134 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:nightly2
+    container_name: uptime-kuma
+
+    env_file:
+      - .env
+
+    environment:
+      TZ: "${TZ}"
+      UPTIME_KUMA_HOST: "${UPTIME_KUMA_HOST}"
+      UPTIME_KUMA_PORT: "${UPTIME_KUMA_PORT}"
+
+    volumes:
+      - /home/homelab/dockerapps/configs/uptime-kuma/data:/app/data
+
+    # Local-only debug access.
+    # Pangolin should use http://uptime-kuma:3001 over nginx-network.
+    ports:
+      - "127.0.0.1:3001:3001"
+
+    networks:
+      - nginx-network
+      - uptime-kuma-internal
+
+    depends_on:
+      uptime-kuma-dockerproxy:
+        condition: service_started
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:3001').then(r=>process.exit(r.status < 500 ? 0 : 1)).catch(()=>process.exit(1))\""
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+    labels:
+      - "homepage.group=Monitoring & Observability"
+      - "homepage.name=Uptime Kuma"
+      - "homepage.icon=uptime-kuma.png"
+      - "homepage.href=https://uptime-kuma.amirulandalib.eu.org"
+      - "homepage.description=Service uptime, status pages and notifications"
+
+  uptime-kuma-dockerproxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:nightly
+    container_name: uptime-kuma-dockerproxy
+    restart: unless-stopped
+
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+      VERSION: "1"
+      NETWORKS: "1"
+
+      POST: "0"
+      DELETE: "0"
+      BUILD: "0"
+      COMMIT: "0"
+      CONFIGS: "0"
+      DISTRIBUTION: "0"
+      EXEC: "0"
+      IMAGES: "0"
+      NODES: "0"
+      PLUGINS: "0"
+      SECRETS: "0"
+      SESSION: "0"
+      SERVICES: "0"
+      SWARM: "0"
+      SYSTEM: "0"
+      TASKS: "0"
+      VOLUMES: "0"
+
+      LOG_LEVEL: "info"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    expose:
+      - "2375"
+
+    networks:
+      - uptime-kuma-internal
+
+    security_opt:
+      - no-new-privileges:true
+
+    read_only: true
+
+    tmpfs:
+      - /run
+      - /tmp
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2375/version >/dev/null 2>&1 || exit 1"]
+      interval: 60s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  nginx-network:
+    external: true
+
+  uptime-kuma-internal:
+    name: uptime-kuma-internal
+    driver: bridge
