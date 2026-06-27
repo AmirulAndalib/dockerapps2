@@ -23,7 +23,7 @@ services:
       HOMEPAGE_VAR_HOST_LAN: "host.docker.internal"
       HOMEPAGE_VAR_PUBLIC_BASE: "https://homepage.amirulandalib.eu.org"
       HOMEPAGE_VAR_BESZEL_URL: "http://host.docker.internal:8090"
-      HOMEPAGE_VAR_PORTAINER_URL: "http://host.docker.internal:9443"
+      HOMEPAGE_VAR_PORTAINER_URL: "https://host.docker.internal:9443"
       HOMEPAGE_VAR_PANGOLIN_URL: "https://pangolin.amirulandalib.eu.org"
 
       TZ: "Pacific/Auckland"
