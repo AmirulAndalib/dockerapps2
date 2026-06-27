@@ -14,7 +14,7 @@ services:
       - DOWNLOAD_DIR=/downloads
       - STATE_DIR=/downloads/.metube
       - DELETE_FILE_ON_TRASHCAN=true
-      - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt","postprocessor_args":{"ffmpeg":["-hwaccel","vaapi","-hwaccel_device","/dev/dri/renderD128","-hwaccel_output_format","vaapi"]}}
+      - YTDL_OPTIONS={"cookiefile":"/cookies/cookies.txt","restrictfilenames":true,"postprocessor_args":{"ffmpeg-pre_input":["-hwaccel","vaapi","-hwaccel_device","/dev/dri/renderD128","-hwaccel_output_format","vaapi"]}}
       - LIBVA_DRIVER_NAME=iHD
       - CUSTOM_DIRS=true
       - CREATE_CUSTOM_DIRS=true
