@@ -16,8 +16,8 @@ services:
       - LOG_FILE=/config/flaresolverr.log
     volumes:
       - /home/homelab/dockerapps/configs/flaresolverr:/config
-    ports:
-      - 8192:8191
+    #ports:
+      #- 8192:8191
     shm_size: 10gb
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8191/ > /dev/null || exit 1"]
