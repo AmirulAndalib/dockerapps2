@@ -18,6 +18,8 @@ services:
       - 6881:6881/udp
       - 9002:9001
       - 9002:9001/udp
+      - 7656:7656
+      - 7656:7656/udp
 
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8080/ > /dev/null || exit 1"]
