@@ -34,7 +34,7 @@ services:
       start_period: 60s
     networks:
       nginx-network:
-        ipv4_address: 172.18.0.9
+        ipv4_address: 172.18.0.220
     dns:
       - 1.1.1.1
       - 8.8.8.8
