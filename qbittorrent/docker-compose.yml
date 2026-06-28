@@ -11,7 +11,7 @@ services:
       - DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:nightly  # <--- Injects the UI
     volumes:
       - /home/homelab/dockerapps/configs/qbittorrent/appdata:/config
-      - /home/homelab/Downloads/qbittorrent:/data #optional
+      - /home/homelab/Downloads:/data
     ports:
       #- 8082:8080
       - 6881:6881
