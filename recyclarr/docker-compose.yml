@@ -2,23 +2,50 @@ services:
   recyclarr:
     image: ghcr.io/recyclarr/recyclarr:edge
     container_name: recyclarr
-    user: 1000:1000
+    user: "1000:1000"
+
+    environment:
+      TZ: Pacific/Auckland
+      CRON_SCHEDULE: "55 3 * * *"
+      RECYCLARR_CONFIG_DIR: /config
+      RECYCLARR_DATA_DIR: /config
+      NO_COLOR: "1"
+
     volumes:
       - /home/homelab/dockerapps/configs/recyclarr:/config
-      - /home/homelab/dockerapps/Downalods/recyclarr:/downloads
-      #- /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      - TZ=Pacific/Auckland
-      - PUID=1000
-      - PGID=1000
+
     networks:
       - nginx-network
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
-    #extra_hosts:
-      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
+
+    read_only: true
+
+    tmpfs:
+      - /tmp
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+    healthcheck:
+      test: ["CMD", "recyclarr", "version"]
+      interval: 1m
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+
 networks:
   nginx-network:
     external: true
