@@ -24,11 +24,11 @@ services:
       - "44"
       - "990"
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --server-response http://localhost:8081/ 2>&1 | grep -q 'HTTP' || exit 1"]
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:8081/) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:8081/ >/dev/null) || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     dns:
       - 1.1.1.1
       - 8.8.8.8

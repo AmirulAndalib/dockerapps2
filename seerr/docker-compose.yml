@@ -13,11 +13,11 @@ services:
     #ports:
       #- 5055:5055
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"]
-      start_period: 90s
-      timeout: 10s
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:5055/api/v1/settings/public) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:5055/api/v1/settings/public >/dev/null) || exit 1"]
       interval: 30s
+      timeout: 10s
       retries: 5
+      start_period: 90s
     dns:
       - 1.1.1.1
       - 8.8.8.8

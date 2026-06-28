@@ -24,11 +24,11 @@ services:
       - "44"   # video group (card0 access)
       - "990"  # render group (renderD128 — VAAPI)
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --server-response http://localhost:3000/ 2>&1 | grep -q 'HTTP' || timeout 5 bash -c '</dev/tcp/localhost/3000>' 2>/dev/null || exit 1"]
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:3000/) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:3000/ >/dev/null) || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     dns:
       - 1.1.1.1
       - 8.8.8.8

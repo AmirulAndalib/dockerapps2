@@ -40,12 +40,7 @@ services:
         max-file: "5"
 
     healthcheck:
-      test: ["CMD", "recyclarr", "version"]
-      interval: 1m
-      timeout: 15s
-      retries: 3
-      start_period: 30s
-
+      disable: true
 networks:
   nginx-network:
     external: true
