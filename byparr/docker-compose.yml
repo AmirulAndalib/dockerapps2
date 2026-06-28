@@ -2,8 +2,8 @@ services:
   byparr:
     image: ghcr.io/thephaseless/byparr:main
     container_name: byparr
-    ports:
-      - "8191:8191"  # API port for Byparr
+    #ports:
+      #- "8191:8191"  # API port for Byparr
     environment:
       TZ: "Pacific/Auckland"     # Set timezone
       PUID: "1000"               # User ID for permissions
