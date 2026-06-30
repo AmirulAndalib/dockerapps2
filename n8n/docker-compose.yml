@@ -137,7 +137,7 @@ services:
       - n8n-internal
 
     ports:
-      - "127.0.0.1:5678:5678"
+      - "5678:5678"
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
