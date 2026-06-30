@@ -1,0 +1,332 @@
+x-n8n-common-env: &n8n-common-env
+  TZ: "${TZ}"
+  GENERIC_TIMEZONE: "${GENERIC_TIMEZONE}"
+
+  N8N_HOST: "${N8N_HOST}"
+  N8N_PROTOCOL: "${N8N_PROTOCOL}"
+  N8N_PORT: "${N8N_PORT}"
+
+  N8N_EDITOR_BASE_URL: "${N8N_EDITOR_BASE_URL}"
+  WEBHOOK_URL: "${WEBHOOK_URL}"
+  N8N_PROXY_HOPS: "${N8N_PROXY_HOPS}"
+
+  N8N_SECURE_COOKIE: "${N8N_SECURE_COOKIE}"
+  N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "${N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS}"
+  N8N_RUNNERS_ENABLED: "${N8N_RUNNERS_ENABLED}"
+  N8N_ENCRYPTION_KEY: "${N8N_ENCRYPTION_KEY}"
+
+  N8N_DIAGNOSTICS_ENABLED: "${N8N_DIAGNOSTICS_ENABLED}"
+  N8N_PERSONALIZATION_ENABLED: "${N8N_PERSONALIZATION_ENABLED}"
+  N8N_VERSION_NOTIFICATIONS_ENABLED: "${N8N_VERSION_NOTIFICATIONS_ENABLED}"
+  N8N_TEMPLATES_ENABLED: "${N8N_TEMPLATES_ENABLED}"
+
+  N8N_LOG_LEVEL: "${N8N_LOG_LEVEL}"
+  N8N_LOG_OUTPUT: "${N8N_LOG_OUTPUT}"
+
+  EXECUTIONS_MODE: "${EXECUTIONS_MODE}"
+  EXECUTIONS_DATA_SAVE_ON_ERROR: "${EXECUTIONS_DATA_SAVE_ON_ERROR}"
+  EXECUTIONS_DATA_SAVE_ON_SUCCESS: "${EXECUTIONS_DATA_SAVE_ON_SUCCESS}"
+  EXECUTIONS_DATA_SAVE_ON_PROGRESS: "${EXECUTIONS_DATA_SAVE_ON_PROGRESS}"
+  EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "${EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS}"
+  EXECUTIONS_DATA_PRUNE: "${EXECUTIONS_DATA_PRUNE}"
+  EXECUTIONS_DATA_MAX_AGE: "${EXECUTIONS_DATA_MAX_AGE}"
+  EXECUTIONS_DATA_PRUNE_MAX_COUNT: "${EXECUTIONS_DATA_PRUNE_MAX_COUNT}"
+
+  DB_TYPE: "${DB_TYPE}"
+  DB_POSTGRESDB_HOST: "${DB_POSTGRESDB_HOST}"
+  DB_POSTGRESDB_PORT: "${DB_POSTGRESDB_PORT}"
+  DB_POSTGRESDB_DATABASE: "${DB_POSTGRESDB_DATABASE}"
+  DB_POSTGRESDB_USER: "${DB_POSTGRESDB_USER}"
+  DB_POSTGRESDB_PASSWORD: "${DB_POSTGRESDB_PASSWORD}"
+  DB_POSTGRESDB_SCHEMA: "${DB_POSTGRESDB_SCHEMA}"
+
+  QUEUE_BULL_REDIS_HOST: "${QUEUE_BULL_REDIS_HOST}"
+  QUEUE_BULL_REDIS_PORT: "${QUEUE_BULL_REDIS_PORT}"
+  QUEUE_BULL_REDIS_DB: "${QUEUE_BULL_REDIS_DB}"
+
+services:
+  n8n-postgres:
+    image: postgres:latest
+    container_name: n8n-postgres
+    
+
+    environment:
+      TZ: "${TZ}"
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
+      PGDATA: /var/lib/postgresql/data/pgdata
+
+    volumes:
+      - /home/homelab/dockerapps/configs/n8n/postgres:/var/lib/postgresql/data
+
+    networks:
+      - n8n-internal
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB} || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  n8n-redis:
+    image: redis:latest
+    container_name: n8n-redis
+    
+
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --save
+      - "60"
+      - "1"
+      - --loglevel
+      - warning
+
+    volumes:
+      - /home/homelab/dockerapps/configs/n8n/redis:/data
+
+    networks:
+      - n8n-internal
+
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:next
+    container_name: n8n
+    
+
+    env_file:
+      - .env
+
+    environment:
+      <<: *n8n-common-env
+
+    volumes:
+      - /home/homelab/dockerapps/configs/n8n/data:/home/node/.n8n
+      - /home/homelab/dockerapps/configs/n8n/files:/files
+      - /home/homelab/Downloads:/downloads
+
+    depends_on:
+      n8n-postgres:
+        condition: service_healthy
+      n8n-redis:
+        condition: service_healthy
+
+    networks:
+      - nginx-network
+      - n8n-internal
+
+    ports:
+      - "127.0.0.1:5678:5678"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:5678/healthz').then(r=>process.exit(r.status < 500 ? 0 : 1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    labels:
+      - "homepage.group=Automation"
+      - "homepage.name=n8n"
+      - "homepage.icon=n8n.png"
+      - "homepage.href=https://n8n.amirulandalib.eu.org"
+      - "homepage.description=Workflow automation platform"
+      - "homepage.server=local-docker"
+      - "homepage.container=n8n"
+      - "homepage.showStats=true"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "30m"
+        max-file: "5"
+
+  n8n-worker:
+    image: docker.n8n.io/n8nio/n8n:next
+    container_name: n8n-worker
+    
+
+    command: worker --concurrency=${N8N_WORKER_CONCURRENCY}
+
+    env_file:
+      - .env
+
+    environment:
+      <<: *n8n-common-env
+
+    volumes:
+      - /home/homelab/dockerapps/configs/n8n/data:/home/node/.n8n
+      - /home/homelab/dockerapps/configs/n8n/files:/files
+      - /home/homelab/Downloads:/downloads
+
+    depends_on:
+      n8n-postgres:
+        condition: service_healthy
+      n8n-redis:
+        condition: service_healthy
+      n8n:
+        condition: service_healthy
+
+    networks:
+      - n8n-internal
+      - nginx-network
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+    labels:
+      - "homepage.group=Automation"
+      - "homepage.name=n8n Worker"
+      - "homepage.icon=n8n.png"
+      - "homepage.description=n8n queue worker"
+      - "homepage.server=local-docker"
+      - "homepage.container=n8n-worker"
+      - "homepage.showStats=true"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "30m"
+        max-file: "5"
+
+  n8n-webhook:
+    image: docker.n8n.io/n8nio/n8n:next
+    container_name: n8n-webhook
+    
+
+    command: webhook
+
+    env_file:
+      - .env
+
+    environment:
+      <<: *n8n-common-env
+
+    volumes:
+      - /home/homelab/dockerapps/configs/n8n/data:/home/node/.n8n
+      - /home/homelab/dockerapps/configs/n8n/files:/files
+      - /home/homelab/Downloads:/downloads
+
+    depends_on:
+      n8n-postgres:
+        condition: service_healthy
+      n8n-redis:
+        condition: service_healthy
+      n8n:
+        condition: service_healthy
+
+    networks:
+      - nginx-network
+      - n8n-internal
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:5678/healthz').then(r=>process.exit(r.status < 500 ? 0 : 1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    labels:
+      - "homepage.group=Automation"
+      - "homepage.name=n8n Webhook"
+      - "homepage.icon=n8n.png"
+      - "homepage.description=n8n webhook processor"
+      - "homepage.server=local-docker"
+      - "homepage.container=n8n-webhook"
+      - "homepage.showStats=true"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "30m"
+        max-file: "5"
+
+  n8n-postgres-backup:
+    image: postgres:latest
+    container_name: n8n-postgres-backup
+    
+
+    environment:
+      TZ: "${TZ}"
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
+      PGPASSWORD: "${POSTGRES_PASSWORD}"
+
+    command: >
+      sh -c '
+        mkdir -p /backups;
+        while true; do
+          TS=$$(date +%F-%H%M%S);
+          echo "Starting n8n Postgres backup $$TS";
+          pg_dump -h n8n-postgres -U "$$POSTGRES_USER" "$$POSTGRES_DB" | gzip > "/backups/n8n-postgres-$$TS.sql.gz";
+          find /backups -type f -name "n8n-postgres-*.sql.gz" -mtime +14 -delete;
+          echo "Backup complete $$TS";
+          sleep 86400;
+        done
+      '
+
+    volumes:
+      - /home/homelab/dockerapps/configs/n8n/backups:/backups
+
+    depends_on:
+      n8n-postgres:
+        condition: service_healthy
+
+    networks:
+      - n8n-internal
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h n8n-postgres -U ${POSTGRES_USER} -d ${POSTGRES_DB} || exit 1"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  nginx-network:
+    external: true
+
+  n8n-internal:
+    name: n8n-internal
+    driver: bridge
