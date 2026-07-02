@@ -1,0 +1,8 @@
+[Unit]
+Description=Clean Radarr/Sonarr trash hardlinks blocking qbitmanage noHL detection
+After=local-fs.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/homelab/dockerapps/scripts/qbitmanage-clean-trash-hardlinks.sh
