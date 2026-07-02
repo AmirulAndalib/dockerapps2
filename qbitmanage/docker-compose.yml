@@ -2,29 +2,39 @@ services:
   qbitmanage:
     image: ghcr.io/hotio/qbitmanage:nightly
     container_name: qbitmanage
+    restart: unless-stopped
 
     environment:
       - PUID=1000
       - PGID=1000
       - UMASK=002
       - TZ=Pacific/Auckland
+
       - WEBUI_PORTS=8080/tcp
 
-      # qbit_manage config uses these via !ENV
+      # Run qbitmanage every 5 minutes.
+      - QBT_SCHEDULE=5
+      - QBT_STARTUP_DELAY=0
+      - QBT_CONFIG=config.yml
+      - QBT_LOG_LEVEL=INFO
+
+      # Keep app args blank; /config/config.yml controls qbitmanage commands.
+      - ARGS=
+
+      # Preserved qBittorrent credentials.
       - QBIT_USER=homelab
       - QBIT_PASS=${QBIT_PASSWORD}
-
-      # Leave blank; commands are controlled in /config/config.yml
-      - ARGS=
 
     volumes:
       - /home/homelab/dockerapps/configs/qbitmanage:/config
 
-      # IMPORTANT:
-      # Match qbittorrent's /data mapping.
-      # qBittorrent uses /home/homelab/Downloads:/data,
-      # so qbitmanage must see the same /data tree.
+      # Must match qBittorrent/Radarr/Sonarr data root.
+      # Host /home/homelab/Downloads/torrents => container /data/torrents.
       - /home/homelab/Downloads:/data
+
+    # Optional LAN WebUI:
+    # ports:
+    #   - "8084:8080"
 
     networks:
       - nginx-network
@@ -38,7 +48,7 @@ services:
       - "homepage.group=Downloads"
       - "homepage.name=qBit Manage"
       - "homepage.icon=qbittorrent.png"
-      - "homepage.description=qBittorrent cleanup, no-hardlink tagging, orphan cleanup"
+      - "homepage.description=qBittorrent no-hardlink cleanup and orphan cleanup"
       - "homepage.server=local-docker"
       - "homepage.container=qbitmanage"
       - "homepage.showStats=true"
