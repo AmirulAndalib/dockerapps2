@@ -2,24 +2,52 @@ services:
   qbitmanage:
     image: ghcr.io/hotio/qbitmanage:nightly
     container_name: qbitmanage
+
     environment:
       - PUID=1000
       - PGID=1000
       - UMASK=002
       - TZ=Pacific/Auckland
       - WEBUI_PORTS=8080/tcp
+
+      # qbit_manage config uses these via !ENV
+      - QBIT_USER=homelab
+      - QBIT_PASS=${QBIT_PASSWORD}
+
+      # Leave blank; commands are controlled in /config/config.yml
       - ARGS=
+
     volumes:
       - /home/homelab/dockerapps/configs/qbitmanage:/config
-      - /home/homelab/Downloads/qbittorrent:/data
-    #ports:
-      #- 8084:8080
+
+      # IMPORTANT:
+      # Match qbittorrent's /data mapping.
+      # qBittorrent uses /home/homelab/Downloads:/data,
+      # so qbitmanage must see the same /data tree.
+      - /home/homelab/Downloads:/data
+
     networks:
       - nginx-network
+
     dns:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+
+    labels:
+      - "homepage.group=Downloads"
+      - "homepage.name=qBit Manage"
+      - "homepage.icon=qbittorrent.png"
+      - "homepage.description=qBittorrent cleanup, no-hardlink tagging, orphan cleanup"
+      - "homepage.server=local-docker"
+      - "homepage.container=qbitmanage"
+      - "homepage.showStats=true"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
 
 networks:
   nginx-network:
