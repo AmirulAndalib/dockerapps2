@@ -16,7 +16,7 @@ services:
 
     command:
       - --schedule
-      - "40 4 * * *"
+      - "50 5 * * *"
       - --cleanup
       - --include-stopped
       - --include-restarting
