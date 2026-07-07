@@ -1,48 +1,46 @@
 services:
+  unbound:
+    image: madnuttah/unbound:canary-quic
+    container_name: unbound
+
+    environment:
+      - TZ=Pacific/Auckland
+      - HEALTHCHECK_PORT=5335
+      - EXTENDED_HEALTHCHECK=false
+
+    volumes:
+      - /home/homelab/dockerapps/configs/adguardhome/unbound/unbound.conf:/usr/local/unbound/unbound.conf:ro
+      - /home/homelab/dockerapps/configs/adguardhome/unbound/conf.d:/usr/local/unbound/conf.d:ro
+
+    ports:
+      - "127.0.0.1:5335:5335/tcp"
+      - "127.0.0.1:5335:5335/udp"
+
+    healthcheck:
+      test: ["CMD", "/usr/local/unbound/sbin/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
   adguardhome:
     image: adguard/adguardhome:beta
     container_name: adguardhome
     network_mode: host
+
+    depends_on:
+      - unbound
+
     volumes:
       - /home/homelab/dockerapps/configs/adguardhome/work:/opt/adguardhome/work
       - /home/homelab/dockerapps/configs/adguardhome/conf:/opt/adguardhome/conf
-      #- /var/run/docker.sock:/var/run/docker.sock
+
     environment:
       - TZ=Pacific/Auckland
-      - PUID=1000
-      - PGID=1000
-    ports:
-      - 53:53/tcp # plain DNS
-      - 53:53/udp # plain DNS
-      # - 67:67/udp # Commented out - DHCP server
-      # - 68:68/tcp # Commented out - DHCP server
-      # - 68:68/udp # Commented out - DHCP server
-      # - 80:80/tcp # Commented out - Admin panel and HTTPS server
-      # - 443:443/tcp # Commented out - Admin panel and HTTPS server
-      # - 443:443/udp # Commented out - Admin panel and HTTPS server
-      - 3000:3000/tcp # Commented out - Admin panel and HTTPS server
-      - 853:853/tcp # Commented out - DNS-over-TLS server
-      #- 53:53/tcp # VPN DNS port (you can choose a different external port if desired)
-      #- 53:53/udp # VPN DNS port (you can choose a different external port if desired)
-      - 784:784/udp # Commented out - DNS-over-QUIC server
-      - 853:853/udp # Commented out - DNS-over-QUIC server
-      - 8853:8853/udp # Commented out - DNS-over-QUIC server
-      - 5443:5443/tcp # Commented out - DNSCrypt server
-      - 5443:5443/udp # Commented out - DNSCrypt server
+
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3030/ >/dev/null 2>&1 || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
-    #networks:
-      #- nginx-network
-    #dns:
-      #- 1.1.1.1
-      #- 8.8.8.8
-      #- 9.9.9.9
-    #extra_hosts:
-      #- "host.docker.internal:host-gateway"  # This helps when you need to resolve issues with local DNS
-#networks:
-  #nginx-network:
-    #external: true
+      retries: 5
+      start_period: 45s
