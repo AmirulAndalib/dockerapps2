@@ -6,7 +6,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Pacific/Auckland
-      - VERSION=latest
+      - VERSION=beta
       - PLEX_CLAIM=claim-vugVyw-5myDrPHqz-vdx
       - LIBVA_DRIVER_NAME=iHD
     devices:
