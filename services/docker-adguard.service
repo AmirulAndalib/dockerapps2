@@ -1,16 +1,26 @@
 [Unit]
-Description=adguardhome Docker Compose Service
-Requires=docker.service
-After=docker.service network-online.target
+Description=AdGuard Home Docker Compose Service
+Requires=docker.service unbound-nix.service
+After=docker.service network-online.target unbound-nix.service
+Wants=network-online.target
 
 [Service]
 Type=simple
 WorkingDirectory=/home/homelab/dockerapps/adguardhome
-ExecStartPre=/bin/sleep 20
+
+# Small delay so native Unbound is fully listening on 127.0.0.1:5335
+ExecStartPre=/bin/sleep 10
+
+# Run compose in foreground so systemd tracks it
 ExecStart=/usr/bin/docker compose up
+
+# Clean shutdown
 ExecStop=/usr/bin/docker compose down
+
 Restart=on-failure
 RestartSec=10
+TimeoutStartSec=120
+TimeoutStopSec=60
 
 [Install]
 WantedBy=multi-user.target
