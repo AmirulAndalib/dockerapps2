@@ -1,7 +1,7 @@
 services:
   crowdsec:
     network_mode: "host"
-    image: crowdsecurity/crowdsec:latest
+    image: crowdsecurity/crowdsec:dev
     container_name: crowdsec
     environment:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/sshd crowdsecurity/iptables"
