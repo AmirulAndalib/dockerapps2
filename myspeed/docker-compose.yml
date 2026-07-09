@@ -2,6 +2,7 @@ services:
   myspeed:
     image: germannewsmaker/myspeed:development
     container_name: myspeed
+    restart: unless-stopped
     #ports:
       #- "5216:5216"
     volumes:
@@ -20,6 +21,11 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
 

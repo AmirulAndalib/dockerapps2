@@ -2,6 +2,7 @@ services:
   mosquitto:
     image: eclipse-mosquitto:latest
     container_name: mosquitto
+    restart: unless-stopped
     environment:
       - PUID=1000
       - PGID=1000
@@ -24,6 +25,11 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
 

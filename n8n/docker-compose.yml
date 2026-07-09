@@ -48,6 +48,7 @@ services:
   n8n-postgres:
     image: postgres:latest
     container_name: n8n-postgres
+    restart: unless-stopped
     
 
     environment:
@@ -79,6 +80,7 @@ services:
   n8n-redis:
     image: redis:latest
     container_name: n8n-redis
+    restart: unless-stopped
     
 
     command:
@@ -113,6 +115,7 @@ services:
   n8n:
     image: docker.n8n.io/n8nio/n8n:next
     container_name: n8n
+    restart: unless-stopped
     
 
     env_file:
@@ -168,6 +171,7 @@ services:
   n8n-worker:
     image: docker.n8n.io/n8nio/n8n:next
     container_name: n8n-worker
+    restart: unless-stopped
     
 
     command: worker --concurrency=${N8N_WORKER_CONCURRENCY}
@@ -223,6 +227,7 @@ services:
   n8n-webhook:
     image: docker.n8n.io/n8nio/n8n:next
     container_name: n8n-webhook
+    restart: unless-stopped
     
 
     command: webhook
@@ -278,6 +283,7 @@ services:
   n8n-postgres-backup:
     image: postgres:latest
     container_name: n8n-postgres-backup
+    restart: unless-stopped
     
 
     environment:

@@ -2,6 +2,7 @@ services:
   uptime-kuma:
     image: louislam/uptime-kuma:nightly2
     container_name: uptime-kuma
+    restart: unless-stopped
 
     env_file:
       - .env
@@ -60,6 +61,7 @@ services:
   uptime-kuma-dockerproxy:
     image: ghcr.io/tecnativa/docker-socket-proxy:nightly
     container_name: uptime-kuma-dockerproxy
+    restart: unless-stopped
     
 
     environment:

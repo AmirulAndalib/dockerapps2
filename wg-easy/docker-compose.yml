@@ -2,6 +2,7 @@ services:
   wg-easy:
     image: ghcr.io/wg-easy/wg-easy:edge
     container_name: wg-easy
+    restart: unless-stopped
     
 
     environment:
@@ -52,6 +53,11 @@ services:
       - 8.8.8.8
       - 9.9.9.9
 
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
 

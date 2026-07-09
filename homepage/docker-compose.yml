@@ -2,6 +2,7 @@ services:
   homepage:
     image: ghcr.io/gethomepage/homepage:nightly
     container_name: homepage
+    restart: unless-stopped
 
     env_file:
       - .env
@@ -75,7 +76,7 @@ services:
         condition: service_started
 
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/healthcheck >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:3000/api/healthcheck) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:3000/api/healthcheck >/dev/null) || exit 1"]
       start_period: 30s
       interval: 60s
       timeout: 10s
@@ -100,6 +101,7 @@ services:
   dockerproxy:
     image: ghcr.io/tecnativa/docker-socket-proxy:nightly
     container_name: homepage-dockerproxy
+    restart: unless-stopped
     
 
     environment:

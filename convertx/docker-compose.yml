@@ -2,6 +2,7 @@ services:
   convertx:
     image: ghcr.io/c4illin/convertx:main
     container_name: convertx
+    restart: unless-stopped
     #ports:
       #- "3031:3000"
     environment:
@@ -33,6 +34,11 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
 

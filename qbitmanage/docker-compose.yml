@@ -2,6 +2,7 @@ services:
   qbitmanage:
     image: ghcr.io/hotio/qbitmanage:nightly
     container_name: qbitmanage
+    restart: unless-stopped
 
     environment:
       - PUID=1000

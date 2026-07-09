@@ -1,6 +1,7 @@
 services:
   downtify:
     container_name: downtify
+    restart: unless-stopped
     image: ghcr.io/henriquesebastiao/downtify:latest
     #ports:
       #- '8002:8000' # Host port 8000 is taken by PyLoad, using 8002
@@ -24,6 +25,11 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
 

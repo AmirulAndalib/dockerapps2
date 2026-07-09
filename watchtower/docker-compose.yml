@@ -2,6 +2,7 @@ services:
   watchtower:
     image: nickfedor/watchtower:latest-dev
     container_name: watchtower
+    restart: unless-stopped
 
     environment:
       - PUID=1000

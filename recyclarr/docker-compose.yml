@@ -2,6 +2,7 @@ services:
   recyclarr:
     image: ghcr.io/recyclarr/recyclarr:edge
     container_name: recyclarr
+    restart: unless-stopped
     user: "1000:1000"
 
     environment:

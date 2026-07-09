@@ -2,6 +2,7 @@ services:
   filebrowser:
     image: gtstef/filebrowser:beta
     container_name: filebrowser
+    restart: unless-stopped
 
     user: "1000:1000"
 
@@ -26,7 +27,7 @@ services:
     #   - "127.0.0.1:6969:80"
 
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:80/) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:80/ >/dev/null) || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

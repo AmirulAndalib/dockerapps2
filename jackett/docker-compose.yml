@@ -2,6 +2,7 @@ services:
   jackett:
     image: linuxserver/jackett:latest
     container_name: jackett
+    restart: unless-stopped
     environment:
       - PUID=1000
       - PGID=1000
@@ -19,6 +20,11 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
     dns:

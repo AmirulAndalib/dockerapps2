@@ -2,6 +2,7 @@ services:
   vert:
     image: ghcr.io/vert-sh/vert:latest
     container_name: vert
+    restart: unless-stopped
     #ports:
       #- "3002:80" # Port 3000 is reserved, 3001 taken by Dashdot
     environment:
@@ -9,7 +10,7 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:80/) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:80/ >/dev/null) || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -18,6 +19,11 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
 

@@ -2,6 +2,7 @@ services:
   prowlarr:
     image: linuxserver/prowlarr:nightly
     container_name: prowlarr
+    restart: unless-stopped
     environment:
       - PUID=1000
       - PGID=1000
@@ -12,11 +13,16 @@ services:
     #ports:
       #- 9696:9696
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:9696/ping > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "(command -v curl >/dev/null 2>&1 && curl -fsS -o /dev/null http://127.0.0.1:9696/ping) || (command -v wget >/dev/null 2>&1 && wget -qO- http://127.0.0.1:9696/ping >/dev/null) || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
     dns:

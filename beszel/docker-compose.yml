@@ -2,6 +2,7 @@ services:
   beszel:
     image: henrygd/beszel:dev
     container_name: beszel
+    restart: unless-stopped
     environment:
       - APP_URL=https://beszel.amirulandalib.eu.org
       - CHECK_UPDATES=true
@@ -24,6 +25,11 @@ services:
       - 1.1.1.1
       - 8.8.8.8
       - 9.9.9.9
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     networks:
       - nginx-network
     extra_hosts:
@@ -32,6 +38,7 @@ services:
   beszel-agent:
     image: henrygd/beszel-agent:dev
     container_name: beszel-agent
+    restart: unless-stopped
     network_mode: host
     privileged: true
     cap_add:
@@ -69,6 +76,11 @@ services:
       interval: 120s
       timeout: 5s
       retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 networks:
