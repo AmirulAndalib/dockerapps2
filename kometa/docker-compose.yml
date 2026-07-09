@@ -1,0 +1,46 @@
+services:
+  kometa:
+    image: kometateam/kometa:nightly
+    container_name: kometa
+    restart: unless-stopped
+    # Own the /config tree as homelab:homelab (matches recyclarr, the sibling scheduler).
+    user: "1000:1000"
+    environment:
+      - TZ=Pacific/Auckland
+      # Daily scheduled run. Kometa stays resident and wakes at these times.
+      # Deliberately 02:00 (NZ): the host reboots ~04:45-05:15, so the run must
+      # finish well before that window. Pipe-separate for multiple, e.g. "02:00|14:00".
+      - KOMETA_TIMES=02:00
+      # Keep the printed config write on so new defaults surface in config.yml.
+      # Set KOMETA_RUN=true only for a one-off immediate debug run.
+    volumes:
+      # Runtime config lives outside git (configs/ is .gitignored, backed up to Releases).
+      # config.yml + Collections/Overlays live here.
+      - /home/homelab/dockerapps/configs/kometa:/config
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    # Kometa is a scheduler with no HTTP endpoint, so a CMD-SHELL/HTTP probe would
+    # false-fail a healthy container. Liveness is tracked at the container level
+    # (same rationale as recyclarr). Uptime-Kuma monitors this as a Docker check.
+    healthcheck:
+      disable: true
+    labels:
+      - "homepage.group=Media Automation"
+      - "homepage.name=Kometa"
+      - "homepage.icon=kometa.png"
+      - "homepage.description=Plex collections, overlays & metadata automation"
+      - "homepage.server=local-docker"
+      - "homepage.container=kometa"
+      - "homepage.showStats=true"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+networks:
+  nginx-network:
+    external: true
