@@ -1,0 +1,49 @@
+services:
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:development
+    container_name: maintainerr
+    restart: unless-stopped
+    # Maintainerr runs as this uid:gid inside the container and writes /opt/data
+    # as that owner. configs/maintainerr must be chown 1000:1000 on the host.
+    user: "1000:1000"
+    environment:
+      - TZ=Pacific/Auckland
+      - UI_PORT=6246
+      # BASE_PATH intentionally unset: served at the root of maintainerr.<domain> via Pangolin.
+    volumes:
+      # Runtime data (sqlite + logs) lives outside git (configs/ is .gitignored, Release-backed).
+      - /home/homelab/dockerapps/configs/maintainerr:/opt/data
+    #ports:
+      #- 6246:6246
+    # Reaches Plex/Radarr/Sonarr/Seerr/Tautulli/qBittorrent by container name on nginx-network.
+    networks:
+      - nginx-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+    # Official image ships /opt/app/healthcheck.sh which honours BASE_PATH + UI_PORT
+    # and hits /api/health/ready (DB reachability).
+    healthcheck:
+      test: ["CMD", "/opt/app/healthcheck.sh"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    labels:
+      - "homepage.group=Media Automation"
+      - "homepage.name=Maintainerr"
+      - "homepage.icon=maintainerr.png"
+      - "homepage.href=https://maintainerr.amirulandalib.eu.org"
+      - "homepage.description=Rule-based Plex media cleanup & collections"
+      - "homepage.server=local-docker"
+      - "homepage.container=maintainerr"
+      - "homepage.showStats=true"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+networks:
+  nginx-network:
+    external: true
