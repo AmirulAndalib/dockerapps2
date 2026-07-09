@@ -7,8 +7,8 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Pacific/Auckland
-      - VERSION=beta
-      - PLEX_CLAIM=claim-vugVyw-5myDrPHqz-vdx
+      - VERSION=plexpass
+      - PLEX_CLAIM=claim-beTx35EbxwXvc6s5ixYa
       - LIBVA_DRIVER_NAME=iHD
     devices:
       - /dev/dri:/dev/dri
