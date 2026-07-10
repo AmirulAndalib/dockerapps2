@@ -12,8 +12,9 @@ services:
 
       - WEBUI_PORTS=8080/tcp
 
-      # Run qbitmanage every 5 minutes.
-      - QBT_SCHEDULE=5
+      # Run qbitmanage every 30 minutes (rem_orphaned disabled; noHL cleanup
+      # has a 1-day seeding grace, so a tight 5-min cadence is unnecessary).
+      - QBT_SCHEDULE=30
       - QBT_STARTUP_DELAY=0
       - QBT_CONFIG=config.yml
       - QBT_LOG_LEVEL=INFO
@@ -48,7 +49,7 @@ services:
       - "homepage.group=Downloads"
       - "homepage.name=qBit Manage"
       - "homepage.icon=qbittorrent.png"
-      - "homepage.description=qBittorrent no-hardlink cleanup and orphan cleanup"
+      - "homepage.description=qBittorrent library-mirrored no-hardlink cleanup"
       - "homepage.server=local-docker"
       - "homepage.container=qbitmanage"
       - "homepage.showStats=true"
