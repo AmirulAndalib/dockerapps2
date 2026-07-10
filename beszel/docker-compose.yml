@@ -36,7 +36,12 @@ services:
       - "host.docker.internal:host-gateway"
 
   beszel-agent:
-    image: henrygd/beszel-agent:dev
+    # Custom image: henrygd/beszel-agent-intel (bleeding-edge) + nvtop.
+    # intel_gpu_top only supports the legacy i915 driver and fails on this
+    # host's Intel "xe" driver (Panther Lake iGPU); nvtop reads it correctly
+    # and Beszel auto-selects it. See ./agent-nvtop/Dockerfile.
+    build: ./agent-nvtop
+    image: beszel-agent-nvtop:local
     container_name: beszel-agent
     restart: unless-stopped
     network_mode: host
@@ -63,7 +68,15 @@ services:
       KEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIeaxlZZMUCtrmiYNntWspPIXCczQ7d/ncrIhK9NiLka"
       LOG_LEVEL: info
       SYSTEM_NAME: AsusNuc16Pro
-      SKIP_GPU: true
+      # GPU monitoring enabled (nvtop reads the Intel xe iGPU).
+      SKIP_GPU: "false"
+      # Force nvtop. Beszel's default Intel collector is intel_gpu_top, which
+      # only supports the legacy i915 driver and fails on the "xe" driver, and
+      # Beszel won't fall back to nvtop while a vendor collector is present.
+      GPU_COLLECTOR: nvtop
+      # Root disk is the LVM logical volume (kernel name dm-1, mount /).
+      # Without this the containerized agent reports the root partition as 0%.
+      FILESYSTEM: dm-1
       MEM_CALC: htop
       DISK_USAGE_CACHE: 5m
       SMART_INTERVAL: 1h
