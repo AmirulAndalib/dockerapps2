@@ -1,0 +1,19 @@
+[Unit]
+Description=ImageMaid - clean Kometa overlay leftovers + Plex PhotoTranscoder cache
+Documentation=https://metamanager.wiki/en/latest/kometa/scripts/imagemaid/
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/homelab/dockerapps/imagemaid
+# 'remove' for the scheduled run; the wrapper gates on Kometa not running.
+ExecStart=/home/homelab/dockerapps/scripts/imagemaid-clean.sh remove
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=imagemaid-clean
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target

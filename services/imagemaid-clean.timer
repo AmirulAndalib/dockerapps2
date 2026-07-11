@@ -1,0 +1,14 @@
+[Unit]
+Description=Run ImageMaid daily (after Kometa) to clean overlay leftovers + transcoder cache
+Documentation=https://metamanager.wiki/en/latest/kometa/scripts/imagemaid/
+
+[Timer]
+# 07:00 NZ: after the 02:00 Kometa run and clear of the 04:45-05:15 reboot.
+# The wrapper additionally skips if Kometa happens to be running (autotrigger).
+OnCalendar=*-*-* 07:00:00
+RandomizedDelaySec=300
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
