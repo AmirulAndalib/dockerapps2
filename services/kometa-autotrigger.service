@@ -1,0 +1,19 @@
+[Unit]
+Description=Kometa near-instant overlays trigger (fires when Sonarr/Radarr import new media)
+Documentation=https://github.com/AmirulAndalib/dockerapps
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/homelab/dockerapps
+ExecStart=/home/homelab/dockerapps/scripts/kometa-autotrigger.sh
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kometa-autotrigger
+# A Kometa overlays run (debounce + MDBList/TMDb sync) can take several minutes.
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target
