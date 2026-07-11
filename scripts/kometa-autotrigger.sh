@@ -42,7 +42,22 @@ sleep "$DEBOUNCE"
 rm -f "$TRIG_DIR"/*.flag
 
 # Avoid double-running if a manual/scheduled Kometa run is already active.
-if docker exec kometa sh -lc 'pgrep -f "kometa.py --run" >/dev/null 2>&1'; then
+# The kometa image has no pgrep, and a naive /proc grep self-matches (the search
+# string is in the searcher's own cmdline), so use python and exclude our own PID.
+if docker exec kometa python3 -c '
+import os, sys
+me = os.getpid()
+for p in os.listdir("/proc"):
+    if not p.isdigit() or int(p) == me:
+        continue
+    try:
+        cmd = open("/proc/%s/cmdline" % p, "rb").read().replace(b"\x00", b" ").decode("utf8", "ignore")
+    except Exception:
+        continue
+    if "kometa.py --run" in cmd:
+        sys.exit(0)
+sys.exit(1)
+'; then
   log "a Kometa run is already active; re-queueing for next tick"
   : > "$TRIG_DIR/requeue.flag"
   exit 0
