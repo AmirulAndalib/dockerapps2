@@ -1,0 +1,44 @@
+services:
+  imagemaid:
+    # Kometa's companion cleaner. Kometa never deletes the old overlay images it
+    # replaces, and Plex caches poster transcodes; over time that bloats the Plex
+    # config dir (PhotoTranscoder was 200MB+). ImageMaid removes only Kometa
+    # overlay leftovers (OVERLAYS_ONLY) and cleans the PhotoTranscoder cache.
+    #
+    # Run-once tool: invoked by scripts/imagemaid-clean.sh (systemd timer), which
+    # first checks that Kometa is NOT running. Do not start this as a resident
+    # service. Use: docker compose run --rm imagemaid
+    image: kometateam/imagemaid:develop
+    container_name: imagemaid
+    env_file:
+      - .env            # PLEX_URL + PLEX_TOKEN (gitignored, host-specific)
+    environment:
+      - TZ=Pacific/Auckland
+      # MODE is overridden per-invocation by the wrapper (report -> move -> remove).
+      - MODE=report
+      # Scope: only remove Kometa overlay leftovers, leave all other art alone.
+      - OVERLAYS_ONLY=True
+      # Clean Plex's transcoded-poster cache (the stale-poster culprit).
+      - PHOTO_TRANSCODER=True
+      # Light Plex maintenance while we're here.
+      - EMPTY_TRASH=False
+      - CLEAN_BUNDLES=False
+      - OPTIMIZE_DB=False
+      - TIMEOUT=600
+      - NO_VERIFY_SSL=True
+    volumes:
+      - /home/homelab/dockerapps/configs/imagemaid:/config
+      # The Plex "Plex Media Server" dir (Cache, Metadata, Plug-in Support).
+      - "/home/homelab/dockerapps/configs/plex/Library/Application Support/Plex Media Server:/plex"
+    networks:
+      - nginx-network
+    restart: "no"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  nginx-network:
+    external: true
