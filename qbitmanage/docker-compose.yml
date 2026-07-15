@@ -12,8 +12,11 @@ services:
 
       - WEBUI_PORTS=8080/tcp
 
-      # Run qbitmanage every 30 minutes (rem_orphaned disabled; noHL cleanup
-      # has a 1-day seeding grace, so a tight 5-min cadence is unnecessary).
+      # Safety-net cadence only. Deletion after a Seerr/Radarr/Sonarr removal is
+      # driven by qbitmanage-trash-hardlink-clean.timer: it breaks the Arr
+      # recycle-bin hardlink within 2 min and restarts this container, which
+      # forces a run immediately (QBT_STARTUP_DELAY=0). noHL cleanup deletes on
+      # detection with no seeding grace, so this 30-min tick is just a backstop.
       - QBT_SCHEDULE=30
       - QBT_STARTUP_DELAY=0
       - QBT_CONFIG=config.yml
