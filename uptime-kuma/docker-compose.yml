@@ -51,13 +51,6 @@ services:
         max-size: "20m"
         max-file: "5"
 
-    labels:
-      - "homepage.group=Monitoring & Observability"
-      - "homepage.name=Uptime Kuma"
-      - "homepage.icon=uptime-kuma.png"
-      - "homepage.href=https://uptime-kuma.amirulandalib.eu.org"
-      - "homepage.description=Service uptime, status pages and notifications"
-
   uptime-kuma-dockerproxy:
     image: ghcr.io/tecnativa/docker-socket-proxy:nightly
     container_name: uptime-kuma-dockerproxy
