@@ -1,6 +1,6 @@
 services:
   wizarr:
-    image: ghcr.io/wizarrrr/wizarr:nightly
+    image: ghcr.io/wizarrrr/wizarr:dev
     container_name: wizarr
     restart: unless-stopped
 
