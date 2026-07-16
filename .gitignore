@@ -19,4 +19,5 @@ gha-creds-*.json
 pangolin/.env
 homepage/.env
 uptime-kuma/.env
+dockhand/.env
 tmp/
