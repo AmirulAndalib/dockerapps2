@@ -49,8 +49,9 @@ services:
       - 9.9.9.9
 
     labels:
-      - "homepage.group=Downloads"
+      - "homepage.group=Downloads & Indexers"
       - "homepage.name=qBit Manage"
+      - "homepage.href=https://qbitmanage.amirulandalib.eu.org"
       - "homepage.icon=qbittorrent.png"
       - "homepage.description=qBittorrent library-mirrored no-hardlink cleanup"
       - "homepage.server=local-docker"
