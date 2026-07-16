@@ -1,0 +1,48 @@
+services:
+  wizarr:
+    image: ghcr.io/wizarrrr/wizarr:nightly
+    container_name: wizarr
+    restart: unless-stopped
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+      # Built-in auth stays ON. The admin account is created on the first-run
+      # web setup. Set to true only when fronting Wizarr with an external auth
+      # provider (Authelia/Authentik).
+      - DISABLE_BUILTIN_AUTH=false
+
+    volumes:
+      # Self-contained: SQLite + all state under /data.
+      - /home/homelab/dockerapps/configs/wizarr/data:/data
+
+    # No host port on purpose. Reachable only over nginx-network.
+    # Pangolin/Traefik should target http://wizarr:5690.
+    expose:
+      - "5690"
+
+    networks:
+      - nginx-network
+
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 9.9.9.9
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:5690/ || wget -qO- http://127.0.0.1:5690/ >/dev/null 2>&1 || exit 1"]
+      start_period: 60s
+      interval: 60s
+      timeout: 10s
+      retries: 5
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  nginx-network:
+    external: true
