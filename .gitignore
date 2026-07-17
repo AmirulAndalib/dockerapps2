@@ -16,6 +16,9 @@ gha-creds-*.json
 *.bak
 .env
 *.env
+# .env backups (e.g. .env.bak.<timestamp>) contain secrets: never track them.
+.env.bak*
+*.env.bak*
 pangolin/.env
 homepage/.env
 uptime-kuma/.env
