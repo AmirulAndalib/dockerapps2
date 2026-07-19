@@ -136,8 +136,9 @@ services:
         condition: service_healthy
 
     networks:
-      - nginx-network
-      - n8n-internal
+      nginx-network:
+        ipv4_address: 172.18.100.41
+      n8n-internal:
 
     ports:
       - "5678:5678"
@@ -196,8 +197,9 @@ services:
         condition: service_healthy
 
     networks:
-      - n8n-internal
-      - nginx-network
+      n8n-internal:
+      nginx-network:
+        ipv4_address: 172.18.100.42
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -252,8 +254,9 @@ services:
         condition: service_healthy
 
     networks:
-      - nginx-network
-      - n8n-internal
+      nginx-network:
+        ipv4_address: 172.18.100.43
+      n8n-internal:
 
     extra_hosts:
       - "host.docker.internal:host-gateway"

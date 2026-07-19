@@ -23,7 +23,8 @@ services:
       - "5690"
 
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.34
 
     dns:
       - 1.1.1.1

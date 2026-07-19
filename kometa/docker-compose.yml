@@ -18,7 +18,8 @@ services:
       # config.yml + Collections/Overlays live here.
       - /home/homelab/dockerapps/configs/kometa:/config
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.32
     dns:
       - 1.1.1.1
       - 8.8.8.8

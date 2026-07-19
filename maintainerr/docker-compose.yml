@@ -17,7 +17,8 @@ services:
       #- 6246:6246
     # Reaches Plex/Radarr/Sonarr/Seerr/Tautulli/qBittorrent by container name on nginx-network.
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.37
     dns:
       - 1.1.1.1
       - 8.8.8.8

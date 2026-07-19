@@ -25,8 +25,9 @@ services:
       - "127.0.0.1:3001:3001"
 
     networks:
-      - nginx-network
-      - uptime-kuma-internal
+      nginx-network:
+        ipv4_address: 172.18.100.39
+      uptime-kuma-internal:
 
     depends_on:
       uptime-kuma-dockerproxy:

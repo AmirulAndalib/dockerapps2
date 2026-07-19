@@ -69,8 +69,9 @@ services:
       - 9.9.9.9
 
     networks:
-      - nginx-network
-      - homepage-internal
+      nginx-network:
+        ipv4_address: 172.18.100.40
+      homepage-internal:
 
     depends_on:
       dockerproxy:

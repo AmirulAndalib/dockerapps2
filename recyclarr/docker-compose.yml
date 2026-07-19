@@ -16,7 +16,8 @@ services:
       - /home/homelab/dockerapps/configs/recyclarr:/config
 
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.13
 
     dns:
       - 1.1.1.1

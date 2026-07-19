@@ -29,7 +29,8 @@ services:
         max-size: "10m"
         max-file: "5"
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.29
 
 networks:
   nginx-network:

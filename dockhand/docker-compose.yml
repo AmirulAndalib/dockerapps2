@@ -38,7 +38,8 @@ services:
       - "3000"
 
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.22
 
     dns:
       - 1.1.1.1

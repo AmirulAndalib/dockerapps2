@@ -39,7 +39,8 @@ services:
       - 9.9.9.9
 
     networks:
-      - nginx-network
+      nginx-network:
+        ipv4_address: 172.18.100.36
 
     logging:
       driver: json-file
