@@ -9,19 +9,19 @@ services:
       - PGID=1000
       - TZ=Pacific/Auckland
       - WATCHTOWER_CLEANUP=true
-      - WATCHTOWER_INCLUDE_STOPPED=true
-      - WATCHTOWER_INCLUDE_RESTARTING=true
-      - WATCHTOWER_REVIVE_STOPPED=true
-      - WATCHTOWER_NO_STARTUP_MESSAGE=true
-      - WATCHTOWER_LOG_LEVEL=debug
+      # NO_STARTUP_MESSAGE=false so the parsed schedule + monitored count are logged (verifiable).
+      - WATCHTOWER_NO_STARTUP_MESSAGE=false
+      - WATCHTOWER_LOG_LEVEL=info
 
     command:
+      # 6-field cron (sec min hour dom mon dow). The old 5-field "50 4 * * *"
+      # never parsed, so the daily run never armed. This = every day 04:50.
       - --schedule
-      - "50 4 * * *"
+      - "0 50 4 * * *"
+      # --cleanup removes old images after updating. The removed
+      # --include-restarting / --revive-stopped / --include-stopped flags were
+      # the aggressive recreation that broke homepage's compose network.
       - --cleanup
-      - --include-stopped
-      - --include-restarting
-      - --revive-stopped
 
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
