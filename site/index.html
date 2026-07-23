@@ -147,6 +147,7 @@
       <a href="#recovery">Recovery</a>
       <a href="#troubleshooting">Help</a>
     </div>
+    <a class="iconbtn" href="https://github.com/AmirulAndalib/dockerapps2" title="View on GitHub" aria-label="View on GitHub" style="display:flex;align-items:center;justify-content:center;text-decoration:none">&lt;&gt;</a>
     <button class="iconbtn" id="theme" title="Toggle theme" aria-label="Toggle theme">*</button>
   </div>
 </nav>
@@ -155,12 +156,13 @@
   <div class="wrap">
     <p class="eyebrow">Self-hosted homelab, kept as code</p>
     <h1>dockerapps</h1>
-    <p class="lead">A home server where every service is one folder with its own Docker Compose
-      file, run by systemd behind a reverse proxy. Config lives off git, so the whole box rebuilds
-      from a fresh operating system in an evening.</p>
+    <p class="lead">A home server where every service is one folder with its own Docker Compose file,
+      run by systemd behind a layered reverse proxy, always on the newest upstream builds. Config
+      lives off git, so the whole box rebuilds from a fresh operating system in an evening.</p>
     <div class="cta">
       <a class="btn primary" href="#stack">Explore the stack</a>
       <a class="btn" href="#setup">How to run it</a>
+      <a class="btn" href="https://github.com/AmirulAndalib/dockerapps2">View on GitHub</a>
     </div>
     <div class="statgrid">
       <div class="kpi"><div class="n" data-count="54">0</div><div class="l">services running</div></div>
@@ -286,8 +288,8 @@ sudo systemctl enable --now docker-beszel</code></pre>
         read it from a git-ignored .env, with an .env.example alongside to copy.</p></div>
       <div class="card"><h3>Config to Releases</h3><p>Config folders and databases stay out of git and get
         packed to GitHub Releases on a timer, so backups are versioned and history stays small.</p></div>
-      <div class="card"><h3>Dev tags with a net</h3><p>Many services track dev or nightly builds. Version
-        control and a tested restore make a bad build a quick revert, not a lost weekend.</p></div>
+      <div class="card"><h3>Always the latest</h3><p>Every service runs the newest upstream build, dev and
+        nightly included. Version control and a tested restore make a bad build a quick revert.</p></div>
     </div>
   </div>
 </section>
