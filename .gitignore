@@ -23,7 +23,6 @@ gha-creds-*.json
 *.bak
 tmp/
 
-# Local editor and agent config
-
+# Local editor config
 .vscode/
 .idea/
