@@ -4,131 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dockerapps</title>
-<meta name="description" content="A self-hosted homelab kept as code. One folder per service, run by systemd, fronted by a reverse proxy.">
+<meta name="description" content="A self-hosted homelab kept as code. Fifty-plus services, one folder each, run by systemd behind a reverse proxy. Rebuilds from a fresh OS in an evening.">
 <style>
   :root {
-    --bg: #0f1117;
-    --panel: #171a22;
-    --border: #262b36;
-    --text: #e6e8ee;
-    --muted: #9aa3b2;
-    --accent: #5aa9ff;
+    --bg: #0d1017; --bg2: #10141d; --panel: #161b26; --panel2: #1b2130;
+    --border: #263041; --text: #e8ebf2; --muted: #99a3b4; --soft: #c4ccda;
+    --accent: #6aa6ff; --accent2: #7ee0c0; --chip: #1e2634;
   }
   @media (prefers-color-scheme: light) {
     :root {
-      --bg: #f6f7f9;
-      --panel: #ffffff;
-      --border: #e2e5ea;
-      --text: #1a1d24;
-      --muted: #5b6472;
-      --accent: #1f6feb;
+      --bg: #f4f6fa; --bg2: #eef1f6; --panel: #ffffff; --panel2: #f7f9fc;
+      --border: #e0e5ee; --text: #141922; --muted: #5c6675; --soft: #384252;
+      --accent: #1f6feb; --accent2: #0f9e79; --chip: #eef2f8;
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
-  header h1 { font-size: 2.4rem; margin: 0 0 .4rem; letter-spacing: -0.02em; }
-  header p.tag { color: var(--muted); font-size: 1.15rem; margin: 0 0 2rem; }
-  h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; }
-  p { margin: 0 0 1rem; }
-  .lead { font-size: 1.05rem; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1rem;
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.hero {
+    background:
+      radial-gradient(900px 400px at 15% -10%, rgba(106,166,255,0.16), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(126,224,192,0.12), transparent 55%),
+      var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 0 3.5rem;
   }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem 1.1rem;
-  }
-  .card h3 { margin: 0 0 .35rem; font-size: 1rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
-  footer {
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: .9rem;
-  }
-  a { color: var(--accent); }
+  .eyebrow { color: var(--accent2); font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; font-size: .8rem; margin: 0 0 .8rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 1rem;
+    letter-spacing: -0.03em; }
+  .hero p.lead { font-size: 1.2rem; color: var(--soft); max-width: 46rem; margin: 0 0 2rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 999px;
+    padding: .45rem 1rem; font-size: .92rem; color: var(--muted); }
+  .stat b { color: var(--text); }
+
+  section { padding: 3.2rem 0; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 1.6rem; margin: 0 0 .4rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 1.8rem; max-width: 44rem; }
+  p { color: var(--soft); }
+
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .cat { background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.2rem 1.3rem; transition: transform .15s ease, border-color .15s ease; }
+  .cat:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .cat h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+  .cat .count { color: var(--muted); font-size: .82rem; margin: 0 0 .8rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag { background: var(--chip); border: 1px solid var(--border); border-radius: 7px;
+    padding: .2rem .55rem; font-size: .82rem; color: var(--soft); }
+
+  .principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .pr { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.3rem; }
+  .pr h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .pr p { margin: 0; font-size: .93rem; color: var(--muted); }
+
+  .story p { max-width: 46rem; margin: 0 0 1rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.4rem 0 0; }
+  .node { background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+    padding: .5rem .8rem; font-size: .88rem; }
+  .arrow { color: var(--muted); }
+
+  footer { padding: 2.6rem 0 3.4rem; color: var(--muted); font-size: .9rem; }
+  footer .wrap > p { margin: .3rem 0; }
 </style>
 </head>
 <body>
+
+<header class="hero">
   <div class="wrap">
-    <header>
-      <h1>dockerapps</h1>
-      <p class="tag">A self-hosted homelab, kept as code.</p>
-    </header>
+    <p class="eyebrow">Self-hosted homelab</p>
+    <h1>dockerapps</h1>
+    <p class="lead">A home server kept entirely as code. Fifty-plus services, one folder each,
+      run by systemd behind a reverse proxy. Config lives off git, so the whole box rebuilds
+      from a fresh operating system in an evening.</p>
+    <div class="stats">
+      <span class="stat"><b>50+</b> services</span>
+      <span class="stat"><b>1</b> folder per service</span>
+      <span class="stat"><b>Since 2021</b> on a Raspberry Pi</span>
+      <span class="stat"><b>Rebuilds</b> in an evening</span>
+    </div>
+  </div>
+</header>
 
-    <p class="lead">
-      This is a personal home server built one service at a time. Each service has
-      its own Docker Compose file, runs under its own systemd unit, and sits behind
-      a reverse proxy. Configuration and data stay off git, so the whole host
-      rebuilds from a fresh operating system in an evening.
-    </p>
-    <p>
-      It started in 2021 on a Raspberry Pi 4B, outgrew the board within months, and
-      moved to a proper x86 machine where it took its current shape. The idea never
-      changed, only the scale.
-    </p>
+<section class="story">
+  <div class="wrap">
+    <h2>How it started</h2>
+    <p class="sub">A spare board, one experiment, and a habit that never stopped growing.</p>
+    <p>It began in 2021 on a Raspberry Pi 4B. I flashed a card, sat it next to the router, and
+      started with network-wide DNS filtering. Self-hosting pulled me in fast. Then I hit the
+      wall every Pi owner hits. Four gigabytes of memory and an ARM board only stretch so far,
+      and a full media stack with transcoding will not fit.</p>
+    <p>So I moved to a proper x86 machine, and the setup took its current shape there. In 2023
+      it went into git for version history, off-machine backups, and quick rollbacks. When a
+      disk died, I reinstalled, cloned the repo, restored the config, and had everything running
+      again the same evening.</p>
+    <div class="flow">
+      <span class="node">Raspberry Pi 4B, 2021</span>
+      <span class="arrow">-&gt;</span>
+      <span class="node">x86 server</span>
+      <span class="arrow">-&gt;</span>
+      <span class="node">git, 2023</span>
+      <span class="arrow">-&gt;</span>
+      <span class="node">50+ services today</span>
+    </div>
+  </div>
+</section>
 
-    <h2>What runs here</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Media</h3>
-        <p>Library, requests, subtitles, indexers, and collection tools.</p>
+<section>
+  <div class="wrap">
+    <h2>The stack</h2>
+    <p class="sub">Everything running today, grouped by what it does.</p>
+    <div class="cats">
+      <div class="cat">
+        <h3>Media library and requests</h3>
+        <p class="count">13 services</p>
+        <div class="tags">
+          <span class="tag">Plex</span><span class="tag">Sonarr</span><span class="tag">Radarr</span>
+          <span class="tag">Bazarr</span><span class="tag">Prowlarr</span><span class="tag">Jackett</span>
+          <span class="tag">Overseerr</span><span class="tag">Maintainerr</span><span class="tag">Tautulli</span>
+          <span class="tag">Recyclarr</span><span class="tag">Kometa</span><span class="tag">ImageMaid</span>
+          <span class="tag">qbitmanage</span>
+        </div>
       </div>
-      <div class="card">
+      <div class="cat">
         <h3>Downloads</h3>
-        <p>Torrent clients, automation, and direct download helpers.</p>
+        <p class="count">8 services</p>
+        <div class="tags">
+          <span class="tag">qBittorrent</span><span class="tag">Deluge</span><span class="tag">Autobrr</span>
+          <span class="tag">MeTube</span><span class="tag">Gopeed</span><span class="tag">pyLoad</span>
+          <span class="tag">Downtify</span><span class="tag">Cobalt</span>
+        </div>
       </div>
-      <div class="card">
+      <div class="cat">
         <h3>Files and documents</h3>
-        <p>Personal cloud, file sharing, ebooks, conversions, and backups.</p>
+        <p class="count">9 services</p>
+        <div class="tags">
+          <span class="tag">Nextcloud</span><span class="tag">FileBrowser</span><span class="tag">Copyparty</span>
+          <span class="tag">Calibre-Web</span><span class="tag">ConvertX</span><span class="tag">Vert</span>
+          <span class="tag">BentoPDF</span><span class="tag">Enclosed</span><span class="tag">Duplicati</span>
+        </div>
       </div>
-      <div class="card">
+      <div class="cat">
         <h3>Home automation</h3>
-        <p>A smart-home hub, bridges, flows, and an MQTT broker.</p>
+        <p class="count">4 services</p>
+        <div class="tags">
+          <span class="tag">Home Assistant</span><span class="tag">Homebridge</span>
+          <span class="tag">Node-RED</span><span class="tag">Mosquitto</span>
+        </div>
       </div>
-      <div class="card">
+      <div class="cat">
         <h3>Networking and access</h3>
-        <p>Reverse proxy, edge, VPN, and network-wide DNS filtering.</p>
+        <p class="count">6 services</p>
+        <div class="tags">
+          <span class="tag">Pangolin</span><span class="tag">Nginx Proxy Manager</span>
+          <span class="tag">wg-easy</span><span class="tag">AdGuard Home</span>
+          <span class="tag">FlareSolverr</span><span class="tag">Byparr</span>
+        </div>
       </div>
-      <div class="card">
+      <div class="cat">
         <h3>Security</h3>
-        <p>Log-based banning and a single sign-on wall for weak apps.</p>
+        <p class="count">2 services</p>
+        <div class="tags">
+          <span class="tag">CrowdSec</span><span class="tag">Authelia</span>
+        </div>
       </div>
-      <div class="card">
-        <h3>Monitoring</h3>
-        <p>System health, uptime checks, and connection tracking.</p>
+      <div class="cat">
+        <h3>Monitoring and dashboards</h3>
+        <p class="count">11 services</p>
+        <div class="tags">
+          <span class="tag">Beszel</span><span class="tag">dash.</span><span class="tag">MySpeed</span>
+          <span class="tag">LibreSpeed</span><span class="tag">Uptime Kuma</span><span class="tag">Homarr</span>
+          <span class="tag">Homepage</span><span class="tag">HomeHub</span><span class="tag">Portainer</span>
+          <span class="tag">Dockhand</span><span class="tag">Watchtower</span>
+        </div>
       </div>
-      <div class="card">
+      <div class="cat">
         <h3>Automation</h3>
-        <p>Scheduled and event-driven workflows across the stack.</p>
+        <p class="count">1 service</p>
+        <div class="tags">
+          <span class="tag">n8n</span>
+        </div>
       </div>
     </div>
-
-    <h2>How it holds together</h2>
-    <p>
-      One Compose file per service keeps a mistake inside one service. One systemd
-      unit per service lets the host own start order and restarts. One shared
-      network with fixed addresses keeps the reverse proxy pointed at the right
-      place. Config lives in a backup, not in git, so the code history stays small
-      and the state stays recoverable.
-    </p>
-
-    <footer>
-      A personal project, shared as a reference. Paths, tags, and network ranges are
-      specific to my own host.
-    </footer>
   </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it holds together</h2>
+    <p class="sub">Four rules keep the whole thing predictable and quick to rebuild.</p>
+    <div class="principles">
+      <div class="pr">
+        <h3>One Compose file per service</h3>
+        <p>A mistake stays inside one service. You read a short focused file, not one giant file
+          with fifty services in it.</p>
+      </div>
+      <div class="pr">
+        <h3>One systemd unit per service</h3>
+        <p>The host owns start order, restart on failure, and boot timing, so a reboot brings
+          everything back in the right order on its own.</p>
+      </div>
+      <div class="pr">
+        <h3>One network, fixed addresses</h3>
+        <p>Every service pins a static address on a shared network, so the reverse proxy always
+          finds it in the same place after a rebuild.</p>
+      </div>
+      <div class="pr">
+        <h3>Config out of git</h3>
+        <p>State and secrets live in a backup on GitHub Releases, not in commits, so the history
+          stays small and safe and the state stays recoverable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Choices worth noting</h2>
+    <p class="sub">A few decisions that shaped the setup.</p>
+    <div class="principles">
+      <div class="pr">
+        <h3>Bleeding-edge on purpose</h3>
+        <p>Many services track dev, nightly, or edge builds. Version control and a tested restore
+          make a bad build cost minutes, not a weekend.</p>
+      </div>
+      <div class="pr">
+        <h3>A layered edge</h3>
+        <p>Pangolin fronts Traefik with CrowdSec filtering, AdGuard cleans DNS, and Authelia guards
+          apps with weak auth of their own.</p>
+      </div>
+      <div class="pr">
+        <h3>Private return path</h3>
+        <p>WireGuard through wg-easy gives a way back into the network from anywhere, so admin
+          pages never face the open internet.</p>
+      </div>
+      <div class="pr">
+        <h3>Backups over uptime</h3>
+        <p>A running service is worth nothing without a restore path. The config backup job came
+          straight out of a disk that died.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>A personal project, shared as a reference. Paths, tags, and network ranges are specific
+      to my own host, so read a compose file before you run it.</p>
+    <p>Built and rebuilt since 2021, one service at a time.</p>
+  </div>
+</footer>
+
 </body>
 </html>
