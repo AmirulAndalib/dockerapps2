@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dockerapps</title>
+<meta name="description" content="A self-hosted homelab kept as code. One folder per service, run by systemd, fronted by a reverse proxy.">
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a22;
+    --border: #262b36;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #5aa9ff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --border: #e2e5ea;
+      --text: #1a1d24;
+      --muted: #5b6472;
+      --accent: #1f6feb;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+  header h1 { font-size: 2.4rem; margin: 0 0 .4rem; letter-spacing: -0.02em; }
+  header p.tag { color: var(--muted); font-size: 1.15rem; margin: 0 0 2rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; }
+  p { margin: 0 0 1rem; }
+  .lead { font-size: 1.05rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+  }
+  .card h3 { margin: 0 0 .35rem; font-size: 1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>dockerapps</h1>
+      <p class="tag">A self-hosted homelab, kept as code.</p>
+    </header>
+
+    <p class="lead">
+      This is a personal home server built one service at a time. Each service has
+      its own Docker Compose file, runs under its own systemd unit, and sits behind
+      a reverse proxy. Configuration and data stay off git, so the whole host
+      rebuilds from a fresh operating system in an evening.
+    </p>
+    <p>
+      It started in 2021 on a Raspberry Pi 4B, outgrew the board within months, and
+      moved to a proper x86 machine where it took its current shape. The idea never
+      changed, only the scale.
+    </p>
+
+    <h2>What runs here</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Media</h3>
+        <p>Library, requests, subtitles, indexers, and collection tools.</p>
+      </div>
+      <div class="card">
+        <h3>Downloads</h3>
+        <p>Torrent clients, automation, and direct download helpers.</p>
+      </div>
+      <div class="card">
+        <h3>Files and documents</h3>
+        <p>Personal cloud, file sharing, ebooks, conversions, and backups.</p>
+      </div>
+      <div class="card">
+        <h3>Home automation</h3>
+        <p>A smart-home hub, bridges, flows, and an MQTT broker.</p>
+      </div>
+      <div class="card">
+        <h3>Networking and access</h3>
+        <p>Reverse proxy, edge, VPN, and network-wide DNS filtering.</p>
+      </div>
+      <div class="card">
+        <h3>Security</h3>
+        <p>Log-based banning and a single sign-on wall for weak apps.</p>
+      </div>
+      <div class="card">
+        <h3>Monitoring</h3>
+        <p>System health, uptime checks, and connection tracking.</p>
+      </div>
+      <div class="card">
+        <h3>Automation</h3>
+        <p>Scheduled and event-driven workflows across the stack.</p>
+      </div>
+    </div>
+
+    <h2>How it holds together</h2>
+    <p>
+      One Compose file per service keeps a mistake inside one service. One systemd
+      unit per service lets the host own start order and restarts. One shared
+      network with fixed addresses keeps the reverse proxy pointed at the right
+      place. Config lives in a backup, not in git, so the code history stays small
+      and the state stays recoverable.
+    </p>
+
+    <footer>
+      A personal project, shared as a reference. Paths, tags, and network ranges are
+      specific to my own host.
+    </footer>
+  </div>
+</body>
+</html>
