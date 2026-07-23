@@ -1,6 +1,6 @@
 [Unit]
 Description=Poll for Kometa overlay triggers (near-instant overlays on new media)
-Documentation=https://github.com/AmirulAndalib/dockerapps
+Documentation=https://github.com/AmirulAndalib/dockerapps2
 
 [Timer]
 # Start shortly after boot, then check every 2 minutes. The watcher only does

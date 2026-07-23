@@ -1,6 +1,6 @@
 [Unit]
 Description=Kometa near-instant overlays trigger (fires when Sonarr/Radarr import new media)
-Documentation=https://github.com/AmirulAndalib/dockerapps
+Documentation=https://github.com/AmirulAndalib/dockerapps2
 Requires=docker.service
 After=docker.service
 
