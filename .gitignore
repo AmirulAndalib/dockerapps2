@@ -1,26 +1,29 @@
-# Configs are backed up to GitHub Releases, not git commits
+# Config and data live outside git and are backed up separately
 /configs/
 
-# Gemini
-.gemini/
-
-# GHA credentials
-gha-creds-*.json
-
-# Logs
-*.log
-/log.txt
-
-# Temporary files
-*.tmp
-*.bak
+# Secrets: never commit .env files or their backups
 .env
 *.env
-# .env backups (e.g. .env.bak.<timestamp>) contain secrets: never track them.
 .env.bak*
 *.env.bak*
 pangolin/.env
 homepage/.env
 uptime-kuma/.env
 dockhand/.env
+
+# GitHub Actions credentials
+gha-creds-*.json
+
+# Logs
+*.log
+/log.txt
+
+# Temporary and backup files
+*.tmp
+*.bak
 tmp/
+
+# Local editor and agent config
+
+.vscode/
+.idea/

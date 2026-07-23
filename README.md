@@ -98,7 +98,7 @@ One Compose file per service, so a mistake stays inside one service. One systemd
 unit per service, so the host owns start order, restart, and boot timing instead
 of a fragile all-in-one file. One shared Docker network with fixed addresses, so
 the reverse proxy always finds each service in the same place. Config and data
-kept out of git and backed up to GitHub Releases, so the code history stays small
+kept out of git and backed up separately, so the code history stays small
 while the state stays versioned somewhere sensible.
 
 ## Repository layout
@@ -176,7 +176,7 @@ Install and enable one like this:
     sudo systemctl enable --now docker-beszel
 
 A separate config-backup.timer runs on a schedule and calls a unit that packs the
-config folders and pushes them to GitHub Releases. The host owns the whole
+config folders and pushes them to an off-site backup. The host owns the whole
 lifecycle, so a reboot brings the entire homelab back in the right order without a
 single manual step from me.
 
@@ -293,7 +293,7 @@ databases and binaries, and secrets, which live in ignored .env files. The
 .gitignore keeps both out, so the repo stays small and safe to share.
 
 Config still needs a backup, so a timer packs the config folders and uploads them
-to GitHub Releases as versioned assets. This keeps the git history light and the
+to a versioned off-site backup. This keeps the git history light and the
 state recoverable at the same time. A restore is a download and an unpack, not a
 hunt through old commits. The split matters. Code belongs in git because it is
 small and diffs well. State belongs in a backup because it is large and binary.
@@ -340,7 +340,7 @@ that tells me when something is wrong before anyone else notices.
 ## Disaster recovery
 
 This is the part that matters most, and it is short by design. The whole homelab
-rebuilds from three things: this repo, the config backup on GitHub Releases, and a
+rebuilds from three things: this repo, your config backup, and a
 fresh Docker host. Install the operating system and Docker, clone the repo, restore
 the config folders from the latest release, create the shared network, and enable
 the systemd units. The stacks come up in order and the setup is back. I have run

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dockerapps</title>
+<meta name="description" content="A self-hosted homelab kept as code. Fifty-plus services, one folder each, run by systemd behind a reverse proxy. Rebuilds from a fresh OS in an evening.">
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#0f131c; --panel:#141a26; --panel2:#182031; --border:#242f42;
+    --text:#e9edf5; --muted:#95a1b4; --soft:#c3ccdb; --accent:#6aa6ff; --accent2:#63e6be;
+    --chip:#1b2434; --nav:rgba(11,14,20,.78);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0e14; --bg2:#0f131c; --panel:#141a26; --panel2:#182031; --border:#242f42;
+    --text:#e9edf5; --muted:#95a1b4; --soft:#c3ccdb; --accent:#6aa6ff; --accent2:#63e6be;
+    --chip:#1b2434; --nav:rgba(11,14,20,.78);
+  }
+  :root[data-theme="light"]{
+    --bg:#f5f7fb; --bg2:#eef2f8; --panel:#ffffff; --panel2:#f6f9fd; --border:#e2e8f2;
+    --text:#101722; --muted:#5a6577; --soft:#37424f; --accent:#1f6feb; --accent2:#0d9b74;
+    --chip:#eef3fa; --nav:rgba(255,255,255,.82);
+  }
+  @media (prefers-color-scheme:light){
+    :root:not([data-theme]){
+      --bg:#f5f7fb; --bg2:#eef2f8; --panel:#ffffff; --panel2:#f6f9fd; --border:#e2e8f2;
+      --text:#101722; --muted:#5a6577; --soft:#37424f; --accent:#1f6feb; --accent2:#0d9b74;
+      --chip:#eef3fa; --nav:rgba(255,255,255,.82);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 1.25rem}
+  h2{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.02em;margin:0 0 .35rem}
+  .sub{color:var(--muted);margin:0 0 1.9rem;max-width:46rem}
+  p{color:var(--soft)}
+
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:var(--nav);border-bottom:1px solid var(--border)}
+  nav .row{display:flex;align-items:center;gap:.7rem;height:58px}
+  nav .brand{font-weight:700;letter-spacing:-.01em}
+  nav .links{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+  nav .links a{color:var(--muted);padding:.35rem .6rem;border-radius:8px;font-size:.9rem}
+  nav .links a:hover{color:var(--text);text-decoration:none;background:var(--chip)}
+  nav .links a.active{color:var(--text);background:var(--chip)}
+  .iconbtn{background:var(--chip);border:1px solid var(--border);color:var(--text);
+    height:36px;min-width:36px;padding:0 .5rem;border-radius:9px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font-size:.85rem}
+  .iconbtn:hover{text-decoration:none;border-color:var(--accent)}
+  @media(max-width:760px){nav .links{display:none}}
+
+  header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+    padding:5.5rem 0 4rem;background:var(--bg2)}
+  header.hero::before{content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(760px 380px at 12% -10%,rgba(106,166,255,.20),transparent 60%),
+      radial-gradient(620px 360px at 100% 0%,rgba(99,230,190,.16),transparent 55%);
+    animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,10px,0)}}
+  header.hero .wrap{position:relative;z-index:1}
+  .eyebrow{color:var(--accent2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    font-size:.78rem;margin:0 0 .8rem}
+  h1{font-size:clamp(2.5rem,7vw,4rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 1rem}
+  .hero .lead{font-size:1.2rem;color:var(--soft);max-width:47rem;margin:0 0 2rem}
+  .cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem}
+  .btn{border:1px solid var(--border);background:var(--panel);color:var(--text);
+    padding:.6rem 1.05rem;border-radius:10px;font-size:.95rem;font-weight:500;display:inline-flex;
+    align-items:center;gap:.4rem}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04121f;
+    border:0;font-weight:600}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+  .kpi{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:1rem 1.1rem}
+  .kpi .n{font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+  .kpi .l{color:var(--muted);font-size:.85rem}
+
+  section{padding:3.6rem 0;border-bottom:1px solid var(--border)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.4rem}
+  .node{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:.5rem .85rem;font-size:.88rem}
+  .node.edge{border-color:var(--accent)}
+  .arrow{color:var(--muted)}
+
+  pre{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+    padding:1rem 1.1rem;overflow-x:auto;position:relative;font-size:.9rem}
+  pre code{white-space:pre;color:var(--soft);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .copy{position:absolute;top:.55rem;right:.55rem;background:var(--chip);border:1px solid var(--border);
+    color:var(--muted);border-radius:8px;padding:.25rem .5rem;font-size:.75rem;cursor:pointer}
+  .copy:hover{color:var(--text)}
+  .tree{white-space:pre;color:var(--muted)}
+  .tree b{color:var(--text)}
+
+  .grid{display:grid;gap:1rem}
+  .g4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.15rem 1.25rem}
+  .card h3{margin:0 0 .4rem;font-size:1.02rem}
+  .card p{margin:0;color:var(--muted);font-size:.92rem}
+
+  .tools{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+  #search{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--border);
+    color:var(--text);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+  .filters{display:flex;gap:.4rem;flex-wrap:wrap}
+  .filter{background:var(--chip);border:1px solid var(--border);color:var(--muted);
+    border-radius:999px;padding:.35rem .8rem;font-size:.85rem;cursor:pointer}
+  .filter.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04121f;border:0}
+  #svcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+  a.svc{display:block;background:var(--panel);border:1px solid var(--border);border-radius:12px;
+    padding:.9rem 1rem;color:inherit;transition:transform .14s ease,border-color .14s ease}
+  a.svc:hover{transform:translateY(-3px);border-color:var(--accent);text-decoration:none}
+  .svc .top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .svc h4{margin:0;font-size:.98rem;display:flex;align-items:center;gap:.35rem}
+  .svc h4 .ext{color:var(--muted);font-size:.75rem}
+  .svc .cat{font-size:.7rem;color:var(--muted);background:var(--chip);border:1px solid var(--border);
+    border-radius:6px;padding:.1rem .4rem;white-space:nowrap}
+  .svc p{margin:.35rem 0 0;font-size:.85rem;color:var(--muted)}
+  .empty{color:var(--muted);padding:1rem 0}
+
+  details{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+    padding:.2rem 1.1rem;margin-bottom:.7rem}
+  summary{cursor:pointer;padding:.85rem 0;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";color:var(--accent2);font-weight:700}
+  details[open] summary::before{content:"- "}
+  details p{margin:0 0 .9rem;color:var(--muted);font-size:.93rem}
+
+  footer{padding:2.8rem 0 3.6rem;color:var(--muted);font-size:.9rem}
+  footer p{margin:.3rem 0}
+  svg{display:block}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="wrap row">
+    <span class="brand">dockerapps</span>
+    <div class="links">
+      <a href="#story">Story</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#stack">Stack</a>
+      <a href="#setup">Setup</a>
+      <a href="#security">Security</a>
+      <a href="#recovery">Recovery</a>
+      <a href="#troubleshooting">Help</a>
+    </div>
+    <a class="iconbtn" href="https://github.com/AmirulAndalib/dockerapps2" target="_blank" rel="noopener">GitHub</a>
+    <button class="iconbtn" id="theme" title="Toggle light and dark" aria-label="Toggle light and dark"></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Self-hosted homelab, kept as code</p>
+    <h1>dockerapps</h1>
+    <p class="lead">A home server where every service is one folder with its own Docker Compose file,
+      run by systemd behind a layered reverse proxy, always on the newest upstream builds. Config lives
+      off git, so the whole box rebuilds from a fresh operating system in an evening.</p>
+    <div class="cta">
+      <a class="btn primary" href="#stack">Explore the stack</a>
+      <a class="btn" href="#setup">How to run it</a>
+      <a class="btn" href="https://github.com/AmirulAndalib/dockerapps2" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+    <div class="statgrid">
+      <div class="kpi"><div class="n" data-count="54">0</div><div class="l">services running</div></div>
+      <div class="kpi"><div class="n" data-count="8">0</div><div class="l">categories</div></div>
+      <div class="kpi"><div class="n" data-count="2021">0</div><div class="l">started on a Pi</div></div>
+      <div class="kpi"><div class="n" data-count="1">0</div><div class="l">evening to rebuild</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap reveal">
+    <h2>How it started</h2>
+    <p class="sub">A spare board, one experiment, and a habit that never stopped growing.</p>
+    <p>It began in 2021 on a Raspberry Pi 4B. I flashed a card, sat it next to the router, and started
+      with network-wide DNS filtering. Self-hosting pulled me in fast, so I kept adding a torrent client,
+      a dashboard, a small media server to test.</p>
+    <p>Then I hit the wall every Pi owner hits. Four gigabytes of memory and an ARM board only stretch so
+      far. A full media stack with transcoding, an Arr suite, and a database or two will not sit on a Pi 4B
+      at once, and some images had no ARM build at all. The microSD card was slow, and one wore out and took
+      a weekend of config with it.</p>
+    <p>So I moved to a proper x86 machine and the setup took its current shape there. In 2023 it went into
+      git for version history, off-machine backups, and quick rollbacks. When a disk died, I reinstalled,
+      cloned the repo, restored my config, and had everything running again the same evening. That night is
+      why the repo exists in the shape it does.</p>
+    <div class="flow">
+      <span class="node">Raspberry Pi 4B, 2021</span><span class="arrow">-&gt;</span>
+      <span class="node">x86 server</span><span class="arrow">-&gt;</span>
+      <span class="node">git, 2023</span><span class="arrow">-&gt;</span>
+      <span class="node">54 services today</span>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap reveal">
+    <h2>Architecture</h2>
+    <p class="sub">Any one service is easy to change and hard to break by touching another. The host rebuilds
+      from git plus a config backup, with no hidden state on the box.</p>
+    <div class="grid g4">
+      <div class="card"><h3>One Compose file per service</h3><p>A mistake stays inside one service. You read a
+        short focused file, not one giant file with fifty services in it.</p></div>
+      <div class="card"><h3>One systemd unit per service</h3><p>The host owns start order, restart on failure,
+        and boot timing, so a reboot brings everything back in the right order on its own.</p></div>
+      <div class="card"><h3>One network, fixed addresses</h3><p>Every service pins a static address on a shared
+        network, so the reverse proxy always finds it in the same place after a rebuild.</p></div>
+      <div class="card"><h3>State out of git</h3><p>Config, data, and secrets stay out of git and get backed up
+        separately, so the code history stays small and safe and the state stays recoverable.</p></div>
+    </div>
+
+    <h2 style="margin-top:2.6rem">Repository layout</h2>
+    <p class="sub">Each top-level folder is one service. The rest is the glue that runs the host.</p>
+    <pre><code class="tree"><b>dockerapps/</b>
+  <b>&lt;service&gt;/</b>
+    docker-compose.yml       # the service definition
+    .env.example             # only where the service needs secrets
+  <b>services/</b>
+    docker-&lt;service&gt;.service  # a systemd unit per service
+    config-backup.service    # packs and uploads config
+    config-backup.timer      # runs the backup on a schedule
+  <b>scripts/</b>
+    backup-configs-to-release.sh
+    kometa-autotrigger.sh
+    qbitmanage-clean-trash-hardlinks.sh
+    update-traefik-plugins.sh
+  .gitignore                 # keeps configs, data, and secrets out of git</code></pre>
+
+    <h2 style="margin-top:2.6rem">How a request travels</h2>
+    <p class="sub">Two paths, one for the house and one for the public internet.</p>
+    <p style="margin-bottom:.2rem"><b>From inside the house</b></p>
+    <div class="flow">
+      <span class="node">Device</span><span class="arrow">-&gt;</span>
+      <span class="node">AdGuard DNS</span><span class="arrow">-&gt;</span>
+      <span class="node">Nginx Proxy Manager</span><span class="arrow">-&gt;</span>
+      <span class="node">Service on nginx-network</span>
+    </div>
+    <p style="margin:1.1rem 0 .2rem"><b>From the public internet</b></p>
+    <div class="flow">
+      <span class="node edge">Pangolin</span><span class="arrow">-&gt;</span>
+      <span class="node edge">Traefik + CrowdSec</span><span class="arrow">-&gt;</span>
+      <span class="node">Nginx Proxy Manager</span><span class="arrow">-&gt;</span>
+      <span class="node">Service</span>
+    </div>
+    <p style="margin-top:1rem">Away from home, a WireGuard tunnel through wg-easy joins the LAN, so admin pages
+      never face the open internet at all.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap reveal">
+    <h2>The stack</h2>
+    <p class="sub">All 54 services, searchable and grouped. Type to filter, pick a category, or click a card to
+      open the project.</p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search services, for example plex or dns or backup">
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="svcgrid" style="margin-top:1.2rem"></div>
+    <p class="empty" id="empty" hidden>No service matches that search.</p>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap reveal">
+    <h2>Getting started</h2>
+    <p class="sub">A Linux host with Docker Engine and the Compose plugin is all you need. The units assume the
+      repo lives at /home/homelab/dockerapps, so match that path or edit the units.</p>
+    <p>Clone the repo and create the shared network:</p>
+    <pre><code>git clone https://github.com/AmirulAndalib/dockerapps2.git
+cd dockerapps2
+docker network create --subnet 172.18.100.0/24 nginx-network</code></pre>
+    <p>Start a single service by hand to check it:</p>
+    <pre><code>cd beszel
+cp .env.example .env    # only where an .env.example exists
+docker compose up -d</code></pre>
+    <p>Run that same service under systemd so it starts on boot:</p>
+    <pre><code>sudo cp services/docker-beszel.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now docker-beszel</code></pre>
+
+    <h2 style="margin-top:2.6rem">Secrets, state, and updates</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Secrets in .env</h3><p>No real secret is committed. Services that need one read it
+        from a git-ignored .env, with an .env.example alongside to copy.</p></div>
+      <div class="card"><h3>State stays out of git</h3><p>Config folders and databases live outside git and get
+        backed up separately, so the history stays small and the state stays recoverable.</p></div>
+      <div class="card"><h3>Always the latest</h3><p>Every service runs the newest upstream build. Version control
+        and a tested restore make a bad update a quick revert.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap reveal">
+    <h2>The security model</h2>
+    <p class="sub">Layered, not a single wall, because any one layer fails eventually.</p>
+    <div class="grid g3">
+      <div class="card"><h3>The edge</h3><p>Pangolin fronts Traefik and keeps public entry off the raw host.</p></div>
+      <div class="card"><h3>Reputation</h3><p>CrowdSec reads logs across services and bans hosts that probe or brute force.</p></div>
+      <div class="card"><h3>DNS</h3><p>AdGuard Home filters ads, trackers, and bad domains for the whole network.</p></div>
+      <div class="card"><h3>Access</h3><p>Authelia puts a login in front of apps with weak auth of their own.</p></div>
+      <div class="card"><h3>Return path</h3><p>wg-easy gives a WireGuard tunnel home, so admin ports never face the internet.</p></div>
+      <div class="card"><h3>Blocked visitors</h3><p>A custom block page is served instead of a raw error, so a probe learns nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recovery">
+  <div class="wrap reveal">
+    <h2>Disaster recovery</h2>
+    <p class="sub">Short by design. The homelab rebuilds from three things: the repo, your config backup, and a
+      fresh Docker host.</p>
+    <pre><code># 1. install the operating system and Docker
+# 2. clone the repo
+git clone https://github.com/AmirulAndalib/dockerapps2.git
+# 3. restore your config and data from your backup
+# 4. recreate the shared network
+docker network create --subnet 172.18.100.0/24 nginx-network
+# 5. enable the systemd units, and the stacks come up in order</code></pre>
+    <p>I have run exactly this after a disk failure. It turned a lost weekend into an evening of routine work.</p>
+
+    <h2 style="margin-top:2.6rem">Experiments worth stealing</h2>
+    <div class="grid g4">
+      <div class="card"><h3>Near-instant overlays</h3><p>A watcher fires Kometa the moment Sonarr or Radarr imports,
+        so posters update as media lands, not on a slow schedule.</p></div>
+      <div class="card"><h3>Torrent hygiene</h3><p>qbitmanage tags and cleans on a schedule, and a helper preserves
+        the trash directories the Arr apps rely on.</p></div>
+      <div class="card"><h3>GPU-aware monitoring</h3><p>Beszel reads Intel Xe GPU stats through an nvtop agent, so the
+        dashboard shows real transcoding load.</p></div>
+      <div class="card"><h3>Self-updating edge</h3><p>A script refreshes the Traefik plugins Pangolin uses, so the edge
+        stays current without a manual rebuild.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="troubleshooting">
+  <div class="wrap reveal">
+    <h2>Troubleshooting</h2>
+    <p class="sub">The four problems that come up most, and the fix for each.</p>
+    <details><summary>A service is unreachable through the proxy</summary>
+      <p>Check the container is on nginx-network and holds its pinned address, then check the proxy host points at
+        that address. Nine times out of ten the container came up before the network existed, so create the network first.</p></details>
+    <details><summary>A stack did not start after a reboot</summary>
+      <p>Check the unit with systemctl status docker-&lt;service&gt;. The usual cause is Docker not being ready yet,
+        which the start delay in the unit is there to cover.</p></details>
+    <details><summary>An update broke a service</summary>
+      <p>Revert the compose change in git, pull the previous image tag, and bring the stack back up. Keep the change
+        small so the rollback is small.</p></details>
+    <details><summary>A secret is not being read</summary>
+      <p>Confirm the .env file sits next to the compose file, the variable names match, and there are no stray spaces
+        around the equals sign.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>A personal project, shared as a reference. Paths, tags, and network ranges are specific to my own host, so read
+      a compose file before you run it.</p>
+    <p>Built and rebuilt since 2021, one service at a time. <a href="https://github.com/AmirulAndalib/dockerapps2" target="_blank" rel="noopener">Source on GitHub</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("theme");
+  var SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
+  var MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function eff(){var t=root.getAttribute("data-theme");
+    return t?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}
+  function paint(){btn.innerHTML=eff()==="dark"?SUN:MOON;}
+  var saved=localStorage.getItem("theme");
+  if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);
+  paint();
+  btn.addEventListener("click",function(){
+    var next=eff()==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);localStorage.setItem("theme",next);paint();});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+    if(!localStorage.getItem("theme"))paint();});
+
+  var bar=document.getElementById("bar");
+  addEventListener("scroll",function(){var h=document.documentElement;
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";},{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+
+  function run(el){var end=+el.getAttribute("data-count"),t0=null,d=1100;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1);
+      el.textContent=Math.floor(p*end).toString();if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);}
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){run(e.target);cio.unobserve(e.target);}});},{threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
+
+  var links=[].slice.call(document.querySelectorAll("nav .links a")),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    links.forEach(function(a){a.classList.remove("active");});
+    if(map[e.target.id])map[e.target.id].classList.add("active");}});},
+    {rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("section[id]").forEach(function(s){sio.observe(s);});
+
+  document.querySelectorAll("pre").forEach(function(pre){
+    if(pre.querySelector(".tree"))return;
+    var b=document.createElement("button");b.className="copy";b.textContent="copy";
+    b.addEventListener("click",function(){navigator.clipboard.writeText(pre.querySelector("code").innerText)
+      .then(function(){b.textContent="copied";setTimeout(function(){b.textContent="copy";},1400);});});
+    pre.appendChild(b);});
+
+  var services=[
+    ["Plex","Media","Serves the media library to every screen in the house.","https://github.com/plexinc/pms-docker"],
+    ["Sonarr","Media","Manages TV and hands grabs to the download clients.","https://github.com/Sonarr/Sonarr"],
+    ["Radarr","Media","Manages films and hands grabs to the download clients.","https://github.com/Radarr/Radarr"],
+    ["Bazarr","Media","Fetches and keeps subtitles in sync.","https://github.com/morpheus65535/bazarr"],
+    ["Prowlarr","Media","Feeds indexers to the Arr apps from one place.","https://github.com/Prowlarr/Prowlarr"],
+    ["Jackett","Media","Extra indexer proxy for trackers the Arr apps use.","https://github.com/Jackett/Jackett"],
+    ["Overseerr","Media","Takes media requests from the family.","https://github.com/sct/overseerr"],
+    ["Maintainerr","Media","Prunes stale media by rules you set once.","https://github.com/jorenn92/Maintainerr"],
+    ["Tautulli","Media","Tracks Plex playback and stats.","https://github.com/Tautulli/Tautulli"],
+    ["Recyclarr","Media","Syncs community quality profiles into the Arr apps.","https://github.com/recyclarr/recyclarr"],
+    ["Kometa","Media","Builds collections and poster overlays.","https://github.com/Kometa-Team/Kometa"],
+    ["ImageMaid","Media","Clears the poster clutter Kometa leaves behind.","https://github.com/Kometa-Team/ImageMaid"],
+    ["qbitmanage","Media","Tags, cleans, and enforces rules on the torrent client.","https://github.com/StuffAnThings/qbit_manage"],
+    ["qBittorrent","Downloads","The main torrent client.","https://github.com/qbittorrent/qBittorrent"],
+    ["Deluge","Downloads","A second torrent client.","https://github.com/deluge-torrent/deluge"],
+    ["Autobrr","Downloads","Automates grabs from trackers the moment they match.","https://github.com/autobrr/autobrr"],
+    ["MeTube","Downloads","Web front end for yt-dlp downloads.","https://github.com/alexta69/metube"],
+    ["Gopeed","Downloads","A multi-protocol download manager.","https://github.com/GopeedLab/gopeed"],
+    ["pyLoad","Downloads","A queued direct download manager.","https://github.com/pyload/pyload"],
+    ["Downtify","Downloads","Pulls tracks from the web.","https://github.com/henriquesebastiao/downtify"],
+    ["Cobalt","Downloads","A clean media downloader for links.","https://github.com/imputnet/cobalt"],
+    ["Nextcloud","Files","Personal cloud for files, calendar, and contacts.","https://github.com/nextcloud/all-in-one"],
+    ["FileBrowser","Files","Quick web access to folders.","https://github.com/filebrowser/filebrowser"],
+    ["Copyparty","Files","Fast file sharing and upload.","https://github.com/9001/copyparty"],
+    ["Calibre-Web","Files","Serves the ebook library.","https://github.com/janeczku/calibre-web"],
+    ["ConvertX","Files","Converts files between formats in the browser.","https://github.com/C4illin/ConvertX"],
+    ["Vert","Files","Another format converter.","https://github.com/VERT-sh/VERT"],
+    ["BentoPDF","Files","PDF tools in the browser.","https://github.com/alam00000/bentopdf"],
+    ["Enclosed","Files","Secure, self-destructing notes.","https://github.com/CorentinTh/enclosed"],
+    ["Duplicati","Files","Scheduled encrypted backups.","https://github.com/duplicati/duplicati"],
+    ["Home Assistant","Home","The hub that ties the smart home together.","https://github.com/home-assistant/core"],
+    ["Homebridge","Home","Bridges devices into HomeKit.","https://github.com/homebridge/homebridge"],
+    ["Node-RED","Home","Wires up flows and automations.","https://github.com/node-red/node-red"],
+    ["Mosquitto","Home","The MQTT broker the sensors speak to.","https://github.com/eclipse/mosquitto"],
+    ["Pangolin","Networking","Manages the public edge in front of Traefik.","https://github.com/fosrl/pangolin"],
+    ["Nginx Proxy Manager","Networking","The internal reverse proxy and certificates.","https://github.com/NginxProxyManager/nginx-proxy-manager"],
+    ["wg-easy","Networking","Runs the WireGuard VPN back into the network.","https://github.com/wg-easy/wg-easy"],
+    ["AdGuard Home","Networking","Network-wide DNS filtering.","https://github.com/AdguardTeam/AdGuardHome"],
+    ["FlareSolverr","Networking","Solves challenges some indexers throw up.","https://github.com/FlareSolverr/FlareSolverr"],
+    ["Byparr","Networking","A challenge solver, alternative to FlareSolverr.","https://github.com/ThePhaseless/Byparr"],
+    ["CrowdSec","Security","Reads logs and bans hosts that misbehave.","https://github.com/crowdsecurity/crowdsec"],
+    ["Authelia","Security","A single login wall for apps with weak auth.","https://github.com/authelia/authelia"],
+    ["Beszel","Monitoring","Lightweight system health, including GPU load.","https://github.com/henrygd/beszel"],
+    ["dash.","Monitoring","A real-time server resource dashboard.","https://github.com/MauriceNino/dashdot"],
+    ["MySpeed","Monitoring","Tracks internet speed over time.","https://github.com/gnmyt/myspeed"],
+    ["LibreSpeed","Monitoring","A self-hosted speed test.","https://github.com/librespeed/speedtest"],
+    ["Uptime Kuma","Monitoring","Pings services and alerts on outages.","https://github.com/louislam/uptime-kuma"],
+    ["Homarr","Monitoring","An app dashboard and landing page.","https://github.com/homarr-labs/homarr"],
+    ["Homepage","Monitoring","A fast static landing dashboard.","https://github.com/gethomepage/homepage"],
+    ["HomeHub","Monitoring","Another landing dashboard.","https://github.com/surajverma/homehub"],
+    ["Portainer","Monitoring","Manage containers from the browser.","https://github.com/portainer/portainer"],
+    ["Dockhand","Monitoring","Docker management and image updates.","https://hub.docker.com/r/fnsys/dockhand"],
+    ["Watchtower","Monitoring","Keeps images current where that is safe.","https://github.com/containrrr/watchtower"],
+    ["n8n","Automation","Scheduled and event-driven workflows across the stack.","https://github.com/n8n-io/n8n"]
+  ];
+  var cats=["All"];services.forEach(function(s){if(cats.indexOf(s[1])<0)cats.push(s[1]);});
+  var fbox=document.getElementById("filters"),grid=document.getElementById("svcgrid"),
+      empty=document.getElementById("empty"),search=document.getElementById("search"),active="All",q="";
+  cats.forEach(function(c){var b=document.createElement("button");
+    b.className="filter"+(c==="All"?" on":"");b.textContent=c;
+    b.addEventListener("click",function(){active=c;
+      [].forEach.call(fbox.children,function(x){x.classList.remove("on");});
+      b.classList.add("on");draw();});fbox.appendChild(b);});
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function draw(){var html="",n=0;
+    services.forEach(function(s){
+      var okc=active==="All"||s[1]===active;
+      var oks=!q||(s[0]+" "+s[2]).toLowerCase().indexOf(q)>-1;
+      if(okc&&oks){n++;
+        html+='<a class="svc" href="'+s[3]+'" target="_blank" rel="noopener">'+
+          '<div class="top"><h4>'+esc(s[0])+' <span class="ext">&#8599;</span></h4>'+
+          '<span class="cat">'+esc(s[1])+'</span></div><p>'+esc(s[2])+'</p></a>';}});
+    grid.innerHTML=html;empty.hidden=n>0;}
+  search.addEventListener("input",function(){q=search.value.trim().toLowerCase();draw();});
+  draw();
+})();
+</script>
+</body>
+</html>
