@@ -42,11 +42,11 @@ if ! command -v gh &> /dev/null; then
 fi
 echo -e "${GREEN}✓${NC} GitHub CLI installed"
 
-# Check gh auth (as raspberrypi user)
+# Check gh auth (as homelab user)
 echo -e "${BLUE}▶${NC} Checking GitHub authentication..."
-if ! sudo -u raspberrypi gh auth status &> /dev/null; then
+if ! sudo -u homelab gh auth status &> /dev/null; then
     echo -e "${YELLOW}Please authenticate with GitHub:${NC}"
-    sudo -u raspberrypi gh auth login
+    sudo -u homelab gh auth login
 fi
 echo -e "${GREEN}✓${NC} GitHub CLI authenticated"
 
@@ -72,7 +72,7 @@ echo -e "${GREEN}✓${NC} Systemd files installed"
 # Create log file
 echo -e "${BLUE}▶${NC} Setting up log file..."
 touch /var/log/config-backup.log
-chown raspberrypi:raspberrypi /var/log/config-backup.log
+chown homelab:homelab /var/log/config-backup.log
 echo -e "${GREEN}✓${NC} Log file ready"
 
 # Enable timer
@@ -84,7 +84,7 @@ echo -e "${GREEN}✓${NC} Timer enabled"
 # Run first backup
 echo ""
 echo -e "${BLUE}▶${NC} Running first backup..."
-sudo -u raspberrypi "$SCRIPT_DIR/backup-configs-to-release.sh" || true
+sudo -u homelab "$SCRIPT_DIR/backup-configs-to-release.sh" || true
 
 echo ""
 echo -e "${BOLD}${GREEN}╔══════════════════════════════════════════════════════════════╗${NC}"
@@ -95,7 +95,7 @@ echo -e "${BOLD}Schedule:${NC} Every 4 hours (00:00, 04:00, 08:00, 12:00, 16:00,
 echo ""
 echo -e "${BOLD}Commands:${NC}"
 echo "  • Check timer:     systemctl status config-backup.timer"
-echo "  • Run now:         sudo -u raspberrypi $SCRIPT_DIR/backup-configs-to-release.sh"
+echo "  • Run now:         sudo -u homelab $SCRIPT_DIR/backup-configs-to-release.sh"
 echo "  • View logs:       tail -f /var/log/config-backup.log"
 echo "  • View releases:   gh release list --repo AmirulAndalib/dockerapps"
 echo ""

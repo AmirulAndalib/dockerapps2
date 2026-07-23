@@ -6,8 +6,8 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=raspberrypi
-Group=raspberrypi
+User=homelab
+Group=homelab
 
 WorkingDirectory=/home/homelab/dockerapps
 ExecStart=/home/homelab/dockerapps/scripts/backup-configs-to-release.sh
