@@ -7,13 +7,26 @@ x-n8n-common-env: &n8n-common-env
   N8N_PORT: "${N8N_PORT}"
 
   N8N_EDITOR_BASE_URL: "${N8N_EDITOR_BASE_URL}"
-  WEBHOOK_URL: "${WEBHOOK_URL}"
+  # Renamed from deprecated WEBHOOK_URL. The root .env key must be renamed to
+  # N8N_WEBHOOK_URL in the same deploy or this resolves to an empty base URL.
+  N8N_WEBHOOK_URL: "${N8N_WEBHOOK_URL}"
   N8N_PROXY_HOPS: "${N8N_PROXY_HOPS}"
 
   N8N_SECURE_COOKIE: "${N8N_SECURE_COOKIE}"
   N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "${N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS}"
-  N8N_RUNNERS_ENABLED: "${N8N_RUNNERS_ENABLED}"
   N8N_ENCRYPTION_KEY: "${N8N_ENCRYPTION_KEY}"
+
+  # Task runners are always-on in n8n v2; N8N_RUNNERS_ENABLED is removed here and
+  # from the root .env (it now only emits a deprecation warning). The explicit
+  # values below pin current behaviour so n8n's upcoming default changes (task
+  # timeout 300->60s, compression limits, unverified-package default) don't
+  # silently alter this instance on a future image bump.
+  N8N_RUNNERS_TASK_TIMEOUT: "300"
+  N8N_UNVERIFIED_PACKAGES_ENABLED: "true"
+  # Scaling mode: route manual ("Execute workflow") runs to workers, not main.
+  OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS: "true"
+  N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES: "2147483648"
+  N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES: "5000"
 
   N8N_DIAGNOSTICS_ENABLED: "${N8N_DIAGNOSTICS_ENABLED}"
   N8N_PERSONALIZATION_ENABLED: "${N8N_PERSONALIZATION_ENABLED}"
